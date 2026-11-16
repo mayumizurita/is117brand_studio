@@ -1,8 +1,10 @@
-# IS117 Brand Studio
+# Cotton Fold — IS117 Brand Studio
+
+**Research checkpoint, November 15, 2026:** [T-shirt record: Research](SPEC.md#research) · [Published documentation](https://mayumizurita.github.io/is117brand_studio/research.html) · [Research feedback issue](https://github.com/mayumizurita/is117brand_studio/issues/3). Existing Cotton Fold identity reused; personas and product claims remain unvalidated; class-peer feedback is outstanding.
 
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
 
-This template starts with a working, deliberately neutral storefront. Your audience, name, promise, logo, voice, and visual direction are **not chosen yet**. You make the decisions; the agent helps you explore, build, check, and revise them.
+Cotton Fold now has an implemented storefront, live style guide and two visual explorations. The setup instructions below are retained from the starter; consult SPEC.md for current decisions and evidence.
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 

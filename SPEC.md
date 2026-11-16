@@ -6,10 +6,52 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: BRAND-001 storefront, live guide, size guide, and two ethical applications implemented; review and merge decision pending.
-- Current feature: `BRAND-001` — first branded storefront and live style guide.
-- Status: Commit `ba4f256` is local on `feature/brand-001-storefront-styleguide`; learner reports issue #1 is open. Push and PR are pending SSH write access.
-- Next small action: Restore SSH write access, then push the feature branch and open its PR.
+- Stage: BRAND-001 merged in [PR #2](https://github.com/mayumizurita/is117brand_studio/pull/2) on November 3, 2026; research checkpoint updated November 15.
+- Current feature: Research documentation; existing storefront behavior retained.
+- Status: source comparison and audience rationale documented; class-peer feedback outstanding in [issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3). PR #2 has no submitted reviews; merge is not evidence of peer approval.
+- Next small action: obtain actual class-peer feedback and record the response/revision.
+
+## Research
+
+Updated November 15, 2026 (America/New_York). **Idea:** Cotton Fold, an easy everyday white tee for students. This checkpoint reuses the existing Brand Studio audience, Innocent character, voice and postmodern direction; it does not establish product quality or customer demand. [Published research](https://mayumizurita.github.io/is117brand_studio/research.html).
+
+### Three clothing websites: evidence → design decision
+
+Original US product pages opened November 15, 2026; prior project screenshots/audits were recorded November 11. These are observations of website content, not independent tests of garments. Products differ in gendered sizing and fabric weight, so this is a presentation comparison, not a like-for-like quality ranking. Prices and checkout were not reverified today.
+
+| Original source / accessed                                                                                                                | Specific observation                                                                                                                                                                                                 | What it suggests for Cotton Fold (interpretation / proposed action)                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [UNIQLO women's Crew Neck T-Shirt](https://www.uniqlo.com/us/en/products/E424873-000/00), Nov. 15, 2026                                   | Describes interlock cotton and a balanced regular fit; lists 100% cotton and cold washing. Delivery/returns text discloses $7.99 standard shipping, a $99 free-shipping threshold and customer-paid return shipping. | Put verified fabric/care and fit details near size selection; disclose delivery and return costs before a future purchase. Cotton Fold has no verified garment measurements or shipping policy yet. |
+| [H&M men's Regular Fit T-shirt](https://www2.hm.com/en_us/productpage.0685816001.html), Nov. 15, 2026                                     | Description & fit gives model height (185 cm) and size (M); Material & Care lists 100% cotton. Delivery and Payment states a $5.99 mail-return fee and free in-store returns.                                        | Pair actual garment measurements with contextual fit photos when available; place return conditions beside the product facts. A model's size alone cannot establish the visitor's fit.              |
+| [Hanes women's Perfect-T, OSL04](https://www.hanes.com/products/hanes-perfect-t-women-s-short-sleeve-cotton-t-shirt/osl04), Nov. 15, 2026 | Describes a slimmer, longer silhouette and advises sizing up for a roomier fit. The page has size-guide access; the shipping banner conditions free shipping on Rewards membership and a $50 order.                  | Explain fit in plain language and label any membership/offer conditions explicitly. Do not copy the competitor's fit recommendation or material claims onto our unverified tee.                     |
+
+Existing November 11 audits add context: UNIQLO's corrected E07/E08 log supersedes its wrong-item cart observation; H&M stopped at an email gate; Hanes reached checkout without submitting personal data. Their estimates are historical, not current checkout results. Relevant audit logs and screenshots are preserved under this repository's [research evidence](public/evidence/research/) for inspection.
+
+### Two possible brand positions
+
+- **A — Easy everyday student essential (recommended checkpoint position):** approachable, low-pressure help choosing a plain tee for repeated everyday use. UNIQLO and H&M show how concrete fit/care details support that decision. Keep Cotton Fold's existing gentle, effortless, youthful voice; affordability, softness and durability remain unverified rather than promises.
+- **B — Premium wardrobe staple:** emphasize craftsmanship and lasting quality through restrained presentation and detailed product evidence. UNIQLO's fabric/proportion explanation illustrates the information this position would need. Cotton Fold lacks manufacturing, durability and quality evidence, and the existing pastel design alone cannot establish premium value.
+
+### Two persona hypotheses — assumptions, not interviews
+
+- **Primary assumption: everyday student.** Wears a small rotation of tees and washes them frequently; wants a simple choice for class and quick mornings. Worries about fit, shrinkage and value. The page should help compare actual size and fabric/care facts. This extends the existing Brand Studio card; these needs have not been validated with customers.
+- **Secondary assumption: gift buyer.** Wants a white tee a recipient will enjoy; worries about choosing the wrong size. The page should make sizing limits and eventual exchange/return terms clear. The gift situation comes from the existing card; the size concern is an added hypothesis, not reported feedback.
+
+**Target choice and rationale:** prioritize the everyday student in position A, retaining the existing direction. All three sites supply decision-useful fit or material information, which supports prioritizing those details for this task. This matches the existing student's everyday-wear scenario more directly than premium storytelling. The sample does not prove that students prefer this look, will buy, or accept a particular price; the audience choice remains a research-informed hypothesis.
+
+### Visual look, brand character and honest persuasion
+
+Reuse the [paired Brand Studio explorations](public/explorations/index.html), [design notes](docs/explorations/brand-001-directions.md), [live style guide](public/styleguide.html) and single-color Cotton Fold SVG. Keep the selected postmodern pastel collage, offset type shadow and tilted product card, with Georgia display type and Trebuchet/Arial body text. Preserve clear hierarchy and a readable ground for product facts and size selection. These artifacts and their prior choices are existing work; youthful appeal and a friendly impression remain hypotheses.
+
+The **Innocent** is the brand's gentle, effortless, youthful character, not a claim about buyers' personalities. Reciprocity is the existing free measuring guidance without signup; it must continue to disclose that garment dimensions are unavailable. Liking is the friendly visual voice; no conversion effect has been measured. Do not invent reviews, scarcity, quality guarantees or sustainability. The existing “made to be lived in” promise implies durability without evidence: treat it as provisional and review before real selling. Keep the demo bag clearly a demo.
+
+### Feedback, revision and planned checks
+
+[Existing feedback/work issue #1](https://github.com/mayumizurita/is117brand_studio/issues/1) contains the owner's implementation plan, not class-peer feedback. No actual peer feedback was available there or in its comments when checked November 15. [Research feedback issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3) tracks this missing step. **Outstanding:** obtain a class review, record the actual question/comment, the student's response, and either the revision or a reason to keep the approach. No reviewer approval is claimed.
+
+**Revision in this checkpoint:** connected three original sources to proposed features; compared everyday and premium positions; retained the existing student/postmodern direction provisionally; made product and persona uncertainties explicit. This is an AI-assisted research/documentation revision, not a response to invented peer feedback.
+
+**Planned, not completed:** ask a class peer whether the pastel composition helps a student find size/material information or distracts from it; record their answer in the issue and revise/recheck accordingly. Obtain real garment measurements and material/care evidence before writing fit or durability claims. Check actual students' priorities before treating the persona or price sensitivity as validated. No new customer interviews, garment tests or usability study were performed.
 
 ## Product boundary
 
