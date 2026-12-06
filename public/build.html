@@ -216,7 +216,7 @@
         valid value. Placing the order checks four required inputs: size,
         quantity, delivery and the demo box. The first missing one gets focus
         and an error message, and nothing is saved. A valid order gets a
-        reference such as <code>CF-20261206-36HC</code> and is added to the
+        reference such as <code>CF-20261206-72GH</code> and is added to the
         <code>cottonfold:orders</code> array with
         <code>localStorage.setItem</code>. On every page load, the script reads
         that array back with <code>JSON.parse</code> and lists each reference
@@ -231,6 +231,45 @@
         price, delivery and version). They were added so the history can show
         which version placed each order.
       </p>
+      <h2>Design revision: soft look (December 6)</h2>
+      <p>
+        After the first build, the learner said both versions looked “very
+        plain” and then asked for “more of a soft look,” sharing two reference
+        photos. The learner chose to soften both versions and use the photos
+        (decision card, December 6).
+      </p>
+      <ul>
+        <li>
+          <strong>Version A:</strong> warm cream and sand palette with dustier
+          blush, lilac and sage; blurred soft shadows instead of hard offset
+          ones; no tilted cards; white-satin photo behind the shirt;
+          morning-light photo faded behind the “Why Cotton Fold” section.
+        </li>
+        <li>
+          <strong>Version B:</strong> the same warm palette and photos, kept as
+          a square-edged grid with a muted clay accent instead of red.
+        </li>
+        <li>
+          <strong>Shared tokens changed:</strong> <code>--color-*</code> values
+          in <a href="styles.css">styles.css</a>, so the live style guide
+          updates too.
+        </li>
+        <li>
+          <strong>Images:</strong>
+          <a href="assets/photos/satin.webp">satin.webp</a> and
+          <a href="assets/photos/morning-light.webp">morning-light.webp</a>,
+          supplied by the learner. File names match Unsplash photo IDs
+          <code>photo-1594734415578-00fc9540929b</code> and
+          <code>photo-1529047033375-f402d3da24ca</code>.
+          <strong>Source and license: pending learner confirmation.</strong> The
+          Unsplash License allows free use without attribution, but the exact
+          source should be confirmed before launch.
+        </li>
+        <li>
+          <strong>Check:</strong> all 26 browser tests, including the axe
+          color-contrast scan, still pass after the change.
+        </li>
+      </ul>
       <h2>Check results</h2>
       <p>
         Automated checks run by the AI on December 6 against the local server
@@ -333,15 +372,16 @@
         </tbody>
       </table>
       <p>
-        Full run: format, lint and 7 server tests passed; 24 browser tests
-        passed. A passing axe scan is not full accessibility proof.
+        Full run: format, lint and 7 server tests passed; 26 browser tests
+        passed (both store versions plus page checks for every store page and
+        this build record). A passing axe scan is not full accessibility proof.
       </p>
       <p>
         <strong
           >Local save-and-reload example (AI run, local server, not the
           published site):</strong
         >
-        Version B, size M × 2, reference <code>CF-20261206-36HC</code>, total
+        Version B, size M × 2, reference <code>CF-20261206-72GH</code>, total
         $56.00, still listed after reload (<a
           href="evidence/build/version-b-history-after-reload.png"
           >screenshot</a

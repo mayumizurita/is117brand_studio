@@ -1,22 +1,24 @@
 /* Shared brand tokens. Change these after you agree on your brand direction.
    Both the storefront and the live style guide use this file. */
 :root {
-  --color-paper: #fffaf3;
-  --color-ink: #403847;
-  --color-muted: #62596a;
-  --color-line: #ded6e3;
-  --color-accent: #f5d987;
-  --color-soft: #f3e9df;
+  --color-paper: #fbf7f1;
+  --color-ink: #4a3f3a;
+  --color-muted: #6b5f57;
+  --color-line: #e6ddd3;
+  --color-accent: #f1e3c6;
+  --color-soft: #f3ebe2;
   --color-white: #fff;
   --color-danger: #922f3b;
-  --color-coral: #f1a58f;
-  --color-mint: #b8ded3;
-  --color-lilac: #c9b9e2;
-  --color-blush: #f8e8dd;
-  --color-sage: #dcece4;
+  --color-coral: #e9c2b2;
+  --color-mint: #cfe1d8;
+  --color-lilac: #ddd2e6;
+  --color-blush: #f6ebe4;
+  --color-sage: #e5eee8;
   --font-body: "Trebuchet MS", arial, sans-serif;
   --font-display: georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, sfmono-regular, consolas, monospace;
+  --shadow-soft: 0 18px 40px -20px rgb(74 63 58 / 28%);
+  --shadow-lift: 0 10px 24px -14px rgb(74 63 58 / 35%);
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -273,12 +275,14 @@ p + p {
   top: 1.5rem;
   overflow: hidden;
   border-radius: 1.5rem;
-  background: linear-gradient(
-    135deg,
-    var(--color-blush) 0 45%,
-    var(--color-lilac) 45% 72%,
-    var(--color-sage) 72%
-  );
+  background:
+    linear-gradient(
+      160deg,
+      rgb(246 235 228 / 55%),
+      rgb(221 210 230 / 45%) 60%,
+      rgb(229 238 232 / 55%)
+    ),
+    url("assets/photos/satin.webp") center / cover;
 }
 
 .visual-label {
@@ -296,10 +300,9 @@ p + p {
   height: auto;
   margin: 2.8rem auto 1rem;
   aspect-ratio: 800 / 880;
-  transform: rotate(1deg);
   border-radius: 1rem;
   background: var(--color-paper);
-  box-shadow: 10px 10px 0 var(--color-mint);
+  box-shadow: var(--shadow-soft);
   object-fit: contain;
 }
 
@@ -331,7 +334,7 @@ p + p {
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.06em;
-  text-shadow: 3px 3px 0 var(--color-lilac);
+  text-shadow: 0 4px 18px rgb(221 210 230 / 90%);
 }
 
 .product-intro {
@@ -479,7 +482,7 @@ legend {
   background: var(--color-ink);
   border-color: var(--color-ink);
   color: var(--color-paper);
-  box-shadow: 3px 3px 0 var(--color-coral);
+  box-shadow: var(--shadow-lift);
 }
 
 .size-option input:hover + span {
@@ -532,7 +535,7 @@ legend {
 }
 
 .button-primary:hover {
-  background: #62596a;
+  background: var(--color-muted);
   color: var(--color-white);
 }
 
@@ -556,14 +559,14 @@ legend {
 }
 
 .choose-size-button:hover {
-  background: #62596a;
+  background: var(--color-muted);
   color: var(--color-white);
 }
 
 .add-button {
   width: 100%;
   margin-top: 1.4rem;
-  box-shadow: 5px 5px 0 var(--color-coral);
+  box-shadow: var(--shadow-soft);
 }
 
 .demo-disclaimer {
@@ -1164,7 +1167,7 @@ legend {
 .order-summary {
   border: 0;
   background: var(--color-blush);
-  box-shadow: 6px 6px 0 var(--color-mint);
+  box-shadow: var(--shadow-soft);
 }
 
 .summary-total dd {
@@ -1174,8 +1177,7 @@ legend {
 }
 
 .add-button:active {
-  box-shadow: 2px 2px 0 var(--color-coral);
-  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-lift);
 }
 
 .perk-list {
@@ -1206,8 +1208,12 @@ legend {
 .feature-strip {
   display: grid;
   gap: 2rem;
-  padding-block: 4rem;
-  border-top: 1px solid var(--color-line);
+  padding: 4rem clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 2rem;
+  background:
+    linear-gradient(rgb(251 247 241 / 78%), rgb(251 247 241 / 88%)),
+    url("assets/photos/morning-light.webp") center 30% / cover;
+  margin-block: 1rem 3rem;
 }
 
 .feature-cards {
@@ -1223,19 +1229,18 @@ legend {
   padding: 1.6rem;
   border-radius: 1.5rem;
   background: var(--color-blush);
-  box-shadow: 6px 6px 0 var(--color-mint);
+  box-shadow: var(--shadow-soft);
   font-size: 0.85rem;
 }
 
 .feature-card:nth-child(2) {
   background: var(--color-lilac);
-  box-shadow: 6px 6px 0 var(--color-accent);
-  transform: rotate(-1deg);
+  box-shadow: var(--shadow-soft);
 }
 
 .feature-card:nth-child(3) {
   background: var(--color-sage);
-  box-shadow: 6px 6px 0 var(--color-coral);
+  box-shadow: var(--shadow-soft);
 }
 
 .feature-card h3 {
@@ -1287,10 +1292,6 @@ legend {
   .feature-cards,
   .help-list {
     grid-template-columns: 1fr;
-  }
-
-  .feature-card:nth-child(2) {
-    transform: none;
   }
 }
 
