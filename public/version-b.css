@@ -79,3 +79,65 @@
   gap: 1rem;
   margin-top: 1.4rem;
 }
+
+/* Version B polish: grid, rules and one red accent instead of pastel layers */
+.version-b .product-information h1 {
+  text-shadow: none;
+}
+
+.version-b .size-option span {
+  border-radius: 0;
+}
+
+.version-b .size-option input:checked + span {
+  box-shadow: inset 0 -4px 0 #ba3b2c;
+}
+
+.version-b .order-summary {
+  border-top: 4px solid var(--color-ink);
+  background: var(--color-white);
+  box-shadow: none;
+}
+
+.version-b .add-button {
+  box-shadow: none;
+}
+
+.version-b .add-button:active {
+  transform: none;
+}
+
+.version-b .perk-list li {
+  border-radius: 0;
+  border-left: 3px solid #ba3b2c;
+  background: var(--color-white);
+}
+
+.version-b .feature-card {
+  border-top: 4px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-white);
+  box-shadow: none;
+  transform: none;
+}
+
+.version-b .feature-number {
+  color: #ba3b2c;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.version-b .help-list div,
+.version-b .bag-items li {
+  border-radius: 0;
+}
+
+.version-b .starter-notice {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.version-b .step-indicator li[aria-current="step"] {
+  background: var(--color-white);
+}

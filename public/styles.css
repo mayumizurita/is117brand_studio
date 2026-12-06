@@ -269,7 +269,8 @@ p + p {
 }
 
 .product-visual {
-  position: relative;
+  position: sticky;
+  top: 1.5rem;
   overflow: hidden;
   border-radius: 1.5rem;
   background: linear-gradient(
@@ -330,6 +331,7 @@ p + p {
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.06em;
+  text-shadow: 3px 3px 0 var(--color-lilac);
 }
 
 .product-intro {
@@ -477,6 +479,7 @@ legend {
   background: var(--color-ink);
   border-color: var(--color-ink);
   color: var(--color-paper);
+  box-shadow: 3px 3px 0 var(--color-coral);
 }
 
 .size-option input:hover + span {
@@ -560,6 +563,7 @@ legend {
 .add-button {
   width: 100%;
   margin-top: 1.4rem;
+  box-shadow: 5px 5px 0 var(--color-coral);
 }
 
 .demo-disclaimer {
@@ -630,6 +634,11 @@ legend {
   padding-block: 0.55rem;
   border-bottom: 1px solid var(--color-line);
   font-size: 0.78rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-white);
 }
 
 .text-button {
@@ -1083,7 +1092,6 @@ legend {
   margin: 0.6rem 0 0;
 }
 
-.help-list div,
 .order-summary dl div,
 .confirmation dl div {
   display: flex;
@@ -1094,7 +1102,6 @@ legend {
   font-size: 0.8rem;
 }
 
-.help-list dd,
 .order-summary dd,
 .confirmation dd {
   margin: 0;
@@ -1149,10 +1156,142 @@ legend {
 
 .help-list dt {
   color: var(--color-muted);
+  font-weight: 700;
+}
+
+/* Store polish: Version A pastel postmodern details (Version B overrides in version-b.css) */
+
+.order-summary {
+  border: 0;
+  background: var(--color-blush);
+  box-shadow: 6px 6px 0 var(--color-mint);
+}
+
+.summary-total dd {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.add-button:active {
+  box-shadow: 2px 2px 0 var(--color-coral);
+  transform: translate(3px, 3px);
+}
+
+.perk-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perk-list li {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-sage);
+  font-size: 0.72rem;
+  font-weight: 550;
+}
+
+.perk-list li:nth-child(2) {
+  background: var(--color-blush);
+}
+
+.perk-list li:nth-child(3) {
+  background: var(--color-lilac);
+}
+
+.feature-strip {
+  display: grid;
+  gap: 2rem;
+  padding-block: 4rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-card {
+  padding: 1.6rem;
+  border-radius: 1.5rem;
+  background: var(--color-blush);
+  box-shadow: 6px 6px 0 var(--color-mint);
+  font-size: 0.85rem;
+}
+
+.feature-card:nth-child(2) {
+  background: var(--color-lilac);
+  box-shadow: 6px 6px 0 var(--color-accent);
+  transform: rotate(-1deg);
+}
+
+.feature-card:nth-child(3) {
+  background: var(--color-sage);
+  box-shadow: 6px 6px 0 var(--color-coral);
+}
+
+.feature-card h3 {
+  margin-block: 0.8rem 0.5rem;
+}
+
+.feature-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.help-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.help-list > * {
+  display: block;
+  padding: 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-white);
 }
 
 .help-list dd {
   max-width: 34rem;
+  margin: 0.4rem 0 0;
+  text-align: left;
+}
+
+#history,
+#help {
+  align-items: start;
+}
+
+#help {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (width <= 760px) {
+  .product-visual {
+    position: relative;
+    top: auto;
+  }
+
+  .feature-cards,
+  .help-list {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card:nth-child(2) {
+    transform: none;
+  }
 }
 
 @media (width >= 1600px) {
