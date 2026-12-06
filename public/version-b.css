@@ -1,0 +1,81 @@
+/* Version B: modernist route (after Josef Müller-Brockmann, Der Film, 1960).
+   Reuses styles.css components and changes only tokens and layout. */
+.version-b {
+  --color-paper: #f7f6f1;
+  --color-ink: #171818;
+  --color-muted: #555752;
+  --color-line: #d2d2cb;
+  --color-soft: #e8eae1;
+  --color-sage: #e8eae1;
+  --font-body: arial, helvetica, sans-serif;
+  --font-display: arial, helvetica, sans-serif;
+}
+
+.version-b .product-visual {
+  border-radius: 0;
+  background: var(--color-soft);
+}
+
+.version-b .shirt-image {
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.version-b h1,
+.version-b h2 {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.version-b .button-primary,
+.version-b .choose-size-button,
+.version-b .order-summary,
+.version-b .confirmation,
+.version-b .quantity-input {
+  border-radius: 0;
+}
+
+.version-b .button-primary:hover {
+  background: #ba3b2c;
+}
+
+.step-indicator {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.step-indicator li {
+  flex: 1;
+  border-top: 3px solid var(--color-line);
+  padding-top: 0.4rem;
+  color: var(--color-muted);
+}
+
+.step-indicator li[aria-current="step"] {
+  border-top-color: #ba3b2c;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.step-heading {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}

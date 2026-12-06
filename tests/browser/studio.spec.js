@@ -1,69 +1,13 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("negative: choosing no size explains the problem and keeps the bag empty", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
-    .click();
-  await expect(page.locator("#size-error")).toBeVisible();
-  await expect(page.locator("#size-error")).not.toBeEmpty();
-  await expect(page.locator("#bag-count")).toHaveText("0");
-});
-
-test("positive: a shopper can choose sizes, add items, and empty the demo bag", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.locator('input[name="size"][value="M"]').check();
-  await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
-    .click();
-  await expect(page.locator("#bag-count")).toHaveText("1");
-  await expect(page.locator("#bag-status")).toContainText("M");
-  await page.locator('input[name="size"][value="L"]').check();
-  await page
-    .getByRole("button", { name: "Add to demo bag", exact: true })
-    .click();
-  await expect(page.locator("#bag-count")).toHaveText("2");
-  await page
-    .getByRole("button", { name: "Empty demo bag", exact: true })
-    .click();
-  await expect(page.locator("#bag-count")).toHaveText("0");
-  await page.reload();
-  await expect(page.locator("#bag-count")).toHaveText("0");
-});
-
-test("keyboard: the skip link reaches main and the size controls work without a mouse", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.keyboard.press("Tab");
-  const skip = page.getByRole("link", { name: /skip/i });
-  await expect(skip).toBeFocused();
-  await page.keyboard.press("Enter");
-  // Focus a native radio, then use its real keyboard behavior and the next control.
-  await page.locator('input[name="size"][value="S"]').focus();
-  await page.keyboard.press("Space");
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
-  await page.keyboard.press("Tab");
-  const sizeGuide = page.getByText("Size guide", { exact: true });
-  await expect(sizeGuide).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page.locator(".size-guide")).toHaveAttribute("open", "");
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
-  await expect(
-    page.getByRole("button", { name: "Add to demo bag", exact: true }),
-  ).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#bag-count")).toHaveText("1");
-});
-
-for (const route of ["/", "/styleguide.html", "/studio.html"]) {
+for (const route of [
+  "/",
+  "/version-b.html",
+  "/build.html",
+  "/styleguide.html",
+  "/studio.html",
+]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {

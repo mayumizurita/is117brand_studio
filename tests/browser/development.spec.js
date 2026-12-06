@@ -42,16 +42,18 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await plain.goto(`http://127.0.0.1:${preview.address().port}`);
     const originalTitle = await plain.title();
     await page.locator('input[name="size"][value="M"]').check();
-    await page
-      .getByRole("button", { name: "Add to demo bag", exact: true })
-      .click();
-    await expect(page.locator("#bag-count")).toHaveText("1");
+    await page.locator("#quantity").fill("3");
+    await expect(page.locator("[data-summary-total]").first()).toHaveText(
+      "$84.00",
+    );
 
     await save("index.html", (html) =>
       html.replace("</title>", " — saved HTML</title>"),
     );
     await expect(page).toHaveTitle(`${originalTitle} — saved HTML`);
-    await expect(page.locator("#bag-count")).toHaveText("0");
+    await expect(page.locator("[data-summary-total]").first()).toHaveText(
+      "$28.00",
+    );
 
     await save(
       "styles.css",
@@ -66,7 +68,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     ).toBe("saved-css");
 
     await save(
-      "shop.js",
+      "store.js",
       (script) =>
         `${script}\ndocument.documentElement.dataset.reloadProof = "saved-js";\n`,
     );

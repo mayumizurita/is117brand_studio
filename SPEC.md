@@ -7,7 +7,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 ## Current stage
 
 - Stage: BRAND-001 merged in [PR #2](https://github.com/mayumizurita/is117brand_studio/pull/2) on November 3, 2026; research checkpoint updated November 15.
-- Current feature: Plan documentation (drafted December 6, learner review pending); existing storefront behavior retained.
+- Current feature: Build A/B (two working store versions, December 6); plan documentation (drafted December 6, learner review pending); existing storefront behavior retained.
 - Status: source comparison and audience rationale documented; class-peer feedback outstanding in [issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3). PR #2 has no submitted reviews; merge is not evidence of peer approval.
 - Next small action: obtain class-peer feedback on the plan (issue #4) and research (issue #3); plan items reviewed December 6.
 
@@ -154,6 +154,100 @@ Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](h
 | _None received yet_        |                                                        |     |                                |                   |
 
 Process: review each comment with the AI assistant, decide, and explain why. Reference the issue number in the commit or pull request (for example, “Revise US-4 check, refs #4”). Ask the reviewer to retry before closing the issue. If waiting on a reviewer, record the request date here and contact Professor Williams.
+
+## Build A/B
+
+Built December 6, 2026 (America/New_York) from the [Plan](#plan). [Published build record](https://mayumizurita.github.io/is117brand_studio/build.html).
+
+**Build update**
+
+- **Choice:** Two working versions of the same store, sharing one script, one stylesheet, one product record and one order history. **Launch version:** _Not chosen yet. Learner decides after the classmate test below._
+- **Evidence:** Plan user stories US-1 to US-5; automated browser checks below; screenshots in [public/evidence/build](public/evidence/build/).
+- **Check:** Same task in both versions: choose size M, quantity 2, check the $56.00 total, place a demo order, reload, find the reference and total in order history.
+- **Result and next step:** Both versions pass the automated checks locally. Next: learner runs the published save-and-reload check, then a classmate tries both versions without coaching.
+
+### Links
+
+| What                    | Link                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Version A: one page     | [mayumizurita.github.io/is117brand_studio/](https://mayumizurita.github.io/is117brand_studio/)                                                                      |
+| Version B: step by step | [mayumizurita.github.io/is117brand_studio/version-b.html](https://mayumizurita.github.io/is117brand_studio/version-b.html)                                          |
+| Repository              | [github.com/mayumizurita/is117brand_studio](https://github.com/mayumizurita/is117brand_studio)                                                                      |
+| Setup                   | [README → Start here](README.md#start-here): `npm ci`, then `npm run dev`, then open `http://127.0.0.1:5173`. `npm run check` runs every check.                     |
+| Shared code             | [store.js](public/store.js) (state, total, validation, saving, history), [styles.css](public/styles.css); Version B adds only [version-b.css](public/version-b.css) |
+| Tests                   | [store.spec.js](tests/browser/store.spec.js), [studio.spec.js](tests/browser/studio.spec.js)                                                                        |
+
+### What stays the same and what changes
+
+- **Same in both:** the white tee, headline, copy, $28 fictional price, sizes S–XL, quantity 1–10, fit and care notes, delivery choices, demo checkbox, confirmation, help section, and the `cottonfold:orders` history. An order placed in A also appears in B's history, because both read the same saved data.
+- **Changes:** Version A shows size, fit notes, quantity, live total and checkout on one page, in the postmodern pastel look. Version B splits the same fields into three steps (size and quantity → review → checkout) with a step indicator, in the modernist look from the [modernist exploration](public/explorations/modernist.html). It hides the fit notes behind a toggle to keep step 1 short.
+- **Limit:** layout and look both change, so this is a combined design comparison, not an isolated experiment. A preference does not prove sales.
+
+### How it works
+
+When the shopper picks a size or types a quantity, `store.js` updates its `state` object and re-renders the order summary, so the total changes right away (2 × $28 = $56.00). A quantity outside 1–10, or one that is not a whole number, shows “Enter a whole number from 1 to 10” and the total keeps its last valid value. Placing the order checks four required inputs: size, quantity, delivery and the demo box. The first missing one gets focus and an error message, and nothing is saved. A valid order gets a reference such as `CF-20261206-4PW6` and is added to the `cottonfold:orders` array with `localStorage.setItem`. On every page load, the script reads that array back with `JSON.parse` and lists each reference and total under “Your demo orders.” Broken saved data shows an empty list instead of an error. “Clear demo history” runs `localStorage.removeItem`.
+
+**Saved per order:** reference, size, quantity, unit price, total, delivery choice, version (A or B) and time. No name, email, address or card. This is three more fields than the plan listed (unit price, delivery and version). They were added so the history can show which version placed each order.
+
+### Check results
+
+Automated checks run by the AI on December 6 against the local server (`node server.mjs`) in Chromium. CI repeats them on every push.
+
+| Story / check                | Input                                                          | Expected                                                                          | Version A | Version B |
+| ---------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- | --------- |
+| US-1 no size                 | Place order (A) or Continue (B) with no size                   | “Choose a size” error, focus on S, nothing saved                                  | Pass      | Pass      |
+| US-2 total                   | M, quantity 2, then 3                                          | $56.00, then $84.00                                                               | Pass      | Pass      |
+| US-2 invalid quantity        | 0, 11, empty                                                   | Error shown; total stays $84.00                                                   | Pass      | Pass      |
+| US-3 checkout inputs         | M × 2, no delivery, demo box unticked                          | Two errors; no confirmation; nothing saved                                        | Pass      | Pass      |
+| US-3 + US-4 order and reload | M × 2, standard delivery, demo box, place order, reload        | Reference `CF-YYYYMMDD-XXXX` and $56.00 in history after reload; clear empties it | Pass      | Pass      |
+| US-4 broken data             | `cottonfold:orders` set to invalid JSON, reload                | Empty history, no page error                                                      | Pass      | Pass      |
+| US-5 help                    | Header → Help                                                  | Contact, delivery and returns shown                                               | Pass      | Pass      |
+| Keyboard                     | Space/arrows for size, ArrowUp for quantity, Enter for buttons | Order placed; focus moves to confirmation                                         | Pass      | Pass      |
+| Phone width                  | 375px                                                          | No sideways scrolling                                                             | Pass      | Pass      |
+| Automated accessibility      | axe WCAG 2.1 AA scan                                           | No violations                                                                     | Pass      | Pass      |
+| Shared history               | Order in A, open B                                             | B lists the Version A order                                                       | Pass      | Pass      |
+
+Full run: format, lint and 7 server tests passed; 26 browser tests passed (both store versions plus page checks for every store page and this build record). A passing axe scan is not full accessibility proof.
+
+**Local save-and-reload example (AI run, local server, not the published site):** Version B, size M × 2, reference `CF-20261206-4PW6`, total $56.00, still listed after reload ([screenshot](public/evidence/build/version-b-history-after-reload.png)).
+
+**Published save-and-reload check (learner to run on GitHub Pages):**
+
+| Version | Published link | Reference | Total | After reload in the same browser |
+| ------- | -------------- | --------- | ----- | -------------------------------- |
+| A       | _Not run yet_  |           |       |                                  |
+| B       | _Not run yet_  |           |       |                                  |
+
+**Manual checks (learner):** phone, real device: _Not run yet_ · keyboard only (Tab, Shift+Tab, Enter, Space): _Not run yet_
+
+### Screenshots
+
+| Version A: one page                                                                                                                               | Version B: step by step                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| ![Version A desktop: pastel one-page store with size, quantity, order summary and checkout together](public/evidence/build/version-a-desktop.png) | ![Version B desktop: modernist store showing step 1 of 3, size and quantity](public/evidence/build/version-b-desktop.png) |
+| ![Version A at phone width](public/evidence/build/version-a-phone.png)                                                                            | ![Version B at phone width](public/evidence/build/version-b-phone.png)                                                    |
+
+### Classmate test (no coaching)
+
+Requested in [issue #6](https://github.com/mayumizurita/is117brand_studio/issues/6).
+
+**Task given:** “Buy one white tee in size M, quantity 2, using the demo checkout. Then tell me the order reference.” Same task in both versions; record observations before explaining anything.
+
+| Field                              | Version A     | Version B     |
+| ---------------------------------- | ------------- | ------------- |
+| Reviewer and date                  | _Not run yet_ | _Not run yet_ |
+| Reached confirmation without help? |               |               |
+| Quantity and total they ended with |               |               |
+| Where they hesitated or got stuck  |               |               |
+| What they said                     |               |               |
+
+**Launch choice:** _Not chosen yet._ Learner picks A or B after the classmate test and explains why, using what the classmate did.
+
+### GitHub feedback log
+
+| Feedback (issue, reviewer) | Decision: fix / investigate / save for later / decline | Why | Commit or PR | Reviewer retried? |
+| -------------------------- | ------------------------------------------------------ | --- | ------------ | ----------------- |
+| _None received yet_        |                                                        |     |              |                   |
 
 ## Product boundary
 
