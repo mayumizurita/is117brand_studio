@@ -7,9 +7,9 @@ This is the durable agreement between the learner and agent. Keep it concise and
 ## Current stage
 
 - Stage: BRAND-001 merged in [PR #2](https://github.com/mayumizurita/is117brand_studio/pull/2) on November 3, 2026; research checkpoint updated November 15.
-- Current feature: Research documentation; existing storefront behavior retained.
+- Current feature: Plan documentation (drafted December 6, learner review pending); existing storefront behavior retained.
 - Status: source comparison and audience rationale documented; class-peer feedback outstanding in [issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3). PR #2 has no submitted reviews; merge is not evidence of peer approval.
-- Next small action: obtain actual class-peer feedback and record the response/revision.
+- Next small action: obtain class-peer feedback on the plan (issue #4) and research (issue #3); learner to review the remaining proposed plan items.
 
 ## Research
 
@@ -52,6 +52,107 @@ The **Innocent** is the brand's gentle, effortless, youthful character, not a cl
 **Revision in this checkpoint:** connected three original sources to proposed features; compared everyday and premium positions; retained the existing student/postmodern direction provisionally; made product and persona uncertainties explicit. This is an AI-assisted research/documentation revision, not a response to invented peer feedback.
 
 **Planned, not completed:** ask a class peer whether the pastel composition helps a student find size/material information or distracts from it; record their answer in the issue and revise/recheck accordingly. Obtain real garment measurements and material/care evidence before writing fit or durability claims. Check actual students' priorities before treating the persona or price sensitivity as validated. No new customer interviews, garment tests or usability study were performed.
+
+## Plan
+
+Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](https://keithwilliams.org/is117-demo-days/process/project-plan/). **AI-drafted from the Research section. Items marked _Proposed_ wait for the learner's review and revision; nothing here is built yet.** [Published plan](https://mayumizurita.github.io/is117brand_studio/plan.html).
+
+**Links:** [repository](https://github.com/mayumizurita/is117brand_studio) · [live store](https://mayumizurita.github.io/is117brand_studio/) · [published plan page](https://mayumizurita.github.io/is117brand_studio/plan.html) · [research](#research) · peer feedback: [research issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3) and [plan feedback issue #4](https://github.com/mayumizurita/is117brand_studio/issues/4).
+
+**Plan update**
+
+- **Choice:** Version A, a one-page postmodern store, is the planned launch direction; Version B, a step-by-step modernist store, is the alternate. Both sell the same tee at the same fictional $28 demo price. _Proposed._
+- **Evidence:** [Research](#research). UNIQLO, H&M and Hanes all put fit and fabric details near size choice; the everyday student is the primary audience hypothesis.
+- **Check:** User stories US-1 to US-5 below, each with an observable result; save-and-reload test on the published site.
+- **Result and next step:** Not built yet. Next: learner reviews each _Proposed_ item, then Build starts with US-1 to US-4.
+
+### 1. Main task, two versions and user stories
+
+**Brand brief** (from Research; link, not repeat): audience and need: everyday student who washes the same few tees often and wants to pick the right size without guessing · promise: “A white tee made to be lived in, not saved for later” (durability unverified) · Innocent archetype; gentle, effortless, youthful · visual source: April Greiman, _Your Turn, My Turn_ (1983), translated into pastel layers and a tilted product card · [logo](public/assets/cotton-fold-logo.svg) and [live style guide](public/styleguide.html).
+
+**Two honest persuasion elements and their limits**
+
+- **Reciprocity:** free measuring steps beside the size picker, no signup. Limit: garment measurements are not available yet, so it cannot recommend a size.
+- **Liking:** the gentle “Easy, from the start” voice and soft colors. Limit: a friendly tone is a hypothesis; no reviews, scarcity or countdowns are added.
+
+**Main task:** choose a size and quantity, check the total, and place a demo order that is still there after a reload.
+
+**Two ways to arrange the same task** (same tee, price, headline and wording) _Proposed_
+
+|                       | Version A: one page (planned launch)                                | Version B: step by step (alternate)                                                |
+| --------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Arrangement           | Size, fit notes, quantity, live total and demo checkout on one page | Product page → review bag page → demo checkout page                                |
+| Look                  | Postmodern pastel route (learner's chosen direction)                | Modernist route from the existing exploration (Müller-Brockmann, _Der Film_, 1960) |
+| Serves the student by | Fewer clicks on a phone between classes                             | One decision per screen; facts easier to scan                                      |
+| Risk                  | Decoration could pull attention from size and fabric facts          | More steps; may feel slower                                                        |
+
+**User stories and checks** (all orders are fake; no payment or personal details)
+
+| #    | Story                                                                                                                       | Check: what we expect to happen                                                                                                                                                                                                       |
+| ---- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US-1 | As an everyday student, I want fit and care notes next to the size choices, so I can pick a size without guessing.          | Measuring steps and “garment measurements not available yet” are visible beside the sizes. Placing an order with no size shows “Choose a size” and saves nothing.                                                                     |
+| US-2 | As a student, I want to choose a quantity and see the total before I order, so I can check the price.                       | Size M, quantity 2 shows $56.00; quantity 3 shows $84.00. Quantity only accepts 1–10.                                                                                                                                                 |
+| US-3 | As a student, I want to finish a demo checkout and get a confirmation, so I know the order went through.                    | Required inputs (size, quantity, fictional delivery choice, “I understand this is a demo” box) are checked. Confirmation shows a reference like `CF-20261206-4K7Q`, size, quantity and total, labeled “Demo order, no payment taken.” |
+| US-4 | As a student, I want my order to still appear after I reload, so I don't lose my reference.                                 | On the published site: place an order, copy the reference, reload. “Your demo orders” shows the same reference and total. “Clear demo history” empties it.                                                                            |
+| US-5 | As a student, I want to find contact, delivery and return information, so I know what would happen if the shirt didn't fit. | A Help section with the fictional business's contact, delivery and returns, all labeled as demo policies, is reachable from the header in both versions.                                                                              |
+
+**Build first:** US-1 to US-4 in Version A, then the same task in Version B. **Saved for later:** size recommendations from real garment measurements (needs data we don't have), plus deferred extras such as more colors, real payment and accounts.
+
+### 2. How to build it
+
+- **Frameworks compared with AI:** [Next.js static export](https://nextjs.org/docs/app/guides/static-exports) can publish to GitHub Pages but needs a build step and React. [SvelteKit with adapter-static](https://svelte.dev/docs/kit/adapter-static) can too, but needs `prerender = true` and `paths.base` set to the repo name for a GitHub Pages subpath.
+- **Choice (learner chose the AI recommendation, December 6):** keep the existing plain HTML, CSS and JavaScript for this store. The repo already has passing checks and a Pages workflow, and the store needs one page of interactivity that the browser already provides. **Tradeoff:** no reusable components; the page must be updated by hand in `shop.js` when state changes.
+- **Libraries:** none expected. The browser already provides form validation (`required`, `min`, `max`), `localStorage` and `crypto.getRandomValues` for the reference.
+- **AI claim checked:** AI said a Next.js static export cannot use server features. The [official docs](https://nextjs.org/docs/app/guides/static-exports#unsupported-features) confirm that Server Actions, cookies, redirects and request-based Route Handlers are unsupported, and that `localStorage` can only be used in the browser (inside `useEffect`). Checked December 6, 2026.
+- **React idea (draft from the learner's own take, December 6; learner to revise):** Learner's take on the [React documentary](https://www.youtube.com/watch?v=8pDqJVdNa44): “the challenges of creating React, like live updates and such.” Applied to Cotton Fold: the hard part React tackled was keeping a page up to date when information changes. That changing information is **state**. In my store, the shopper's size and quantity are state, and the total and demo order summary have to update right away when they change. If I pick quantity 2, the total must change from $28 to $56 without reloading. The order summary is a **component**, one reusable piece that shows the same way in both versions. Without React, my `shop.js` has to update the total myself every time the size or quantity changes, which is the tradeoff of not using a framework. _(Wording drafted by AI from the learner's sentence.)_
+
+### 3. Hosting and storage
+
+- **Hosting:** GitHub Pages through the existing “Check and publish” workflow. Publish early and check links and images from the public URL.
+- **What is saved:** one array under the key `cottonfold:orders`. Each fake order holds `reference`, `size`, `quantity`, `total` and `placedAt`. The total is calculated in code (`quantity × 28`), not read from the page.
+- **How JavaScript saves it:** on confirmation, `shop.js` adds the order to the array and runs `localStorage.setItem("cottonfold:orders", JSON.stringify(orders))`.
+- **How it comes back after reload:** on every page load, `shop.js` reads `JSON.parse(localStorage.getItem("cottonfold:orders") ?? "[]")` and lists each reference and total under “Your demo orders.” Broken or missing data shows an empty list instead of an error.
+- **What persists:** only in the same browser. A different browser, a private window, or clearing site data shows no history.
+- **How to clear it:** the “Clear demo history” button runs `localStorage.removeItem("cottonfold:orders")`. Clearing site data in browser settings also works.
+- **Optional, later:** Shopify, Stripe and Vercel for a real store. Not used in the class demo.
+
+### 4. Mobile, accessibility and privacy
+
+- **Task tested:** the main task above, in both versions.
+- **Phone check:** on a real phone and at 390px in DevTools. Pass: text readable without zoom, buttons easy to tap, nothing important off-screen.
+- **Keyboard check:** only Tab, Shift+Tab, Enter and Space. Pass: every control reachable in order with a visible focus outline at all times.
+- **Also checked:** form labels, color contrast and image descriptions, using the [W3C Easy Checks](https://www.w3.org/WAI/test-evaluate/easy-checks/).
+- **Likely mistake and recovery:** placing an order without a size. The site should show “Choose a size” next to the sizes, move focus there, and keep the quantity already chosen.
+- **Permissions:** the logo and shirt SVGs are original to this project. Georgia, Trebuchet MS and Arial are system fonts loaded from the visitor's device, not files we distribute.
+- **Data minimization:** the demo stores only the five order fields above; no name, email, address or card. Before collecting real customer data, research which details are truly needed, how to explain their use, and when to delete them, using the EU data-protection principles.
+
+### 5. Discovery and measurement
+
+- **Page title:** “Cotton Fold | Easy everyday white tee for students”
+- **Meta description:** “A soft, simple white tee for class days and quick mornings. Pick your size with fit and care notes beside it. Demo store.”
+- **Channel and post:** Instagram, where students share outfits. Sample post: “The plain white tee for every class day. Pick your size in a minute. (Class demo store)”
+- **Link preview:** title and description as above, with the tilted white-tee card on the pastel background as the image. The link opens the Version A store.
+- **Action after clicking:** choose a size and place a demo order.
+- **Measurement:** a classmate tries the demo checkout without help. Record whether they reach the confirmation unaided and where they hesitate. Installing Plausible or Google Analytics is optional and not planned.
+
+### AI review and classmate feedback
+
+| Decision reviewed one at a time | AI suggestion               | Learner's revision                                                     |
+| ------------------------------- | --------------------------- | ---------------------------------------------------------------------- |
+| Two versions                    | A one page, B step by step  | _Not reviewed yet_                                                     |
+| Framework                       | Plain HTML/JS, no framework | Learner chose plain HTML, CSS and JavaScript, as recommended (Dec. 6). |
+| User stories                    | US-1 to US-5                | Learner kept all five stories (Dec. 6).                                |
+| Demo price and quantity         | $28, quantity 1–10          | _Not reviewed yet_                                                     |
+
+**Classmate feedback:** _Pending._ Requested in [plan feedback issue #4](https://github.com/mayumizurita/is117brand_studio/issues/4): a classmate explains US-4 and how they would test it. Record their explanation, what was unclear, and the plan revision.
+
+**GitHub feedback log** (each comment gets one decision, with a reason)
+
+| Feedback (issue, reviewer) | Decision: fix / investigate / save for later / decline | Why | Commit or PR (links the issue) | Reviewer retried? |
+| -------------------------- | ------------------------------------------------------ | --- | ------------------------------ | ----------------- |
+| _None received yet_        |                                                        |     |                                |                   |
+
+Process: review each comment with the AI assistant, decide, and explain why. Reference the issue number in the commit or pull request (for example, “Revise US-4 check, refs #4”). Ask the reviewer to retry before closing the issue. If waiting on a reviewer, record the request date here and contact Professor Williams.
 
 ## Product boundary
 
