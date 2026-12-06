@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cotton Fold — Plan checkpoint</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font:
+          1rem/1.65 Arial,
+          sans-serif;
+        color: #242329;
+        background: #fffcf7;
+        margin: 0;
+      }
+      main,
+      nav {
+        max-width: 64rem;
+        margin: auto;
+        padding: 1.5rem;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.25;
+      }
+      a {
+        color: #533485;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #bcb4c5;
+        padding: 0.7rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      a:focus-visible {
+        outline: 3px solid #533485;
+        outline-offset: 3px;
+      }
+      @media (max-width: 600px) {
+        table,
+        tbody,
+        tr,
+        td,
+        th {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          margin-bottom: 1rem;
+        }
+        td {
+          overflow-wrap: anywhere;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Project navigation">
+      <a href="index.html">Storefront</a> ·
+      <a href="styleguide.html">Style guide</a> ·
+      <a href="research.html">Research</a> ·
+      <a
+        href="https://github.com/mayumizurita/is117brand_studio/blob/main/SPEC.md#plan"
+        >T-shirt project record</a
+      >
+    </nav>
+    <main>
+      <h1>Plan — Cotton Fold</h1>
+      <p>
+        Drafted December 6, 2026 (America/New_York) following the
+        <a
+          href="https://keithwilliams.org/is117-demo-days/process/project-plan/"
+          >Project Plan Guide</a
+        >.
+        <strong
+          >AI-drafted from the Research section. The learner reviewed each AI
+          suggestion on December 6 (see the review table below); nothing here is
+          built yet.</strong
+        >
+        <a href="plan.html">Published plan</a>.
+      </p>
+      <p>
+        <strong>Links:</strong>
+        <a href="https://github.com/mayumizurita/is117brand_studio"
+          >repository</a
+        >
+        ·
+        <a href="https://mayumizurita.github.io/is117brand_studio/"
+          >live store</a
+        >
+        · <a href="plan.html">published plan page</a> ·
+        <a href="research.html">research</a> · peer feedback:
+        <a href="https://github.com/mayumizurita/is117brand_studio/issues/3"
+          >research issue #3</a
+        >
+        and
+        <a href="https://github.com/mayumizurita/is117brand_studio/issues/4"
+          >plan feedback issue #4</a
+        >.
+      </p>
+      <p><strong>Plan update</strong></p>
+      <ul>
+        <li>
+          <strong>Choice:</strong> Version A, a one-page postmodern store, is
+          the planned launch direction; Version B, a step-by-step modernist
+          store, is the alternate. Both sell the same tee at the same fictional
+          $28 demo price (reviewed and kept by the learner).
+        </li>
+        <li>
+          <strong>Evidence:</strong> <a href="research.html">Research</a>.
+          UNIQLO, H&amp;M and Hanes all put fit and fabric details near size
+          choice; the everyday student is the primary audience hypothesis.
+        </li>
+        <li>
+          <strong>Check:</strong> User stories US-1 to US-5 below, each with an
+          observable result; save-and-reload test on the published site.
+        </li>
+        <li>
+          <strong>Result and next step:</strong> Not built yet. Plan reviewed by
+          the learner. Next: classmate feedback on issue #4, then Build starts
+          with US-1 to US-4.
+        </li>
+      </ul>
+      <h2>1. Main task, two versions and user stories</h2>
+      <p>
+        <strong>Brand brief</strong> (from Research; link, not repeat): audience
+        and need: everyday student who washes the same few tees often and wants
+        to pick the right size without guessing · promise: “A white tee made to
+        be lived in, not saved for later” (durability unverified) · Innocent
+        archetype; gentle, effortless, youthful · visual source: April Greiman,
+        <em>Your Turn, My Turn</em> (1983), translated into pastel layers and a
+        tilted product card · <a href="assets/cotton-fold-logo.svg">logo</a> and
+        <a href="styleguide.html">live style guide</a>.
+      </p>
+      <p><strong>Two honest persuasion elements and their limits</strong></p>
+      <ul>
+        <li>
+          <strong>Reciprocity:</strong> free measuring steps beside the size
+          picker, no signup. Limit: garment measurements are not available yet,
+          so it cannot recommend a size.
+        </li>
+        <li>
+          <strong>Liking:</strong> the gentle “Easy, from the start” voice and
+          soft colors. Limit: a friendly tone is a hypothesis; no reviews,
+          scarcity or countdowns are added.
+        </li>
+      </ul>
+      <p>
+        <strong>Main task:</strong> choose a size and quantity, check the total,
+        and place a demo order that is still there after a reload.
+      </p>
+      <p>
+        <strong>Two ways to arrange the same task</strong> (same tee, price,
+        headline and wording)
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Version A: one page (planned launch)</th>
+            <th>Version B: step by step (alternate)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Arrangement</td>
+            <td>
+              Size, fit notes, quantity, live total and demo checkout on one
+              page
+            </td>
+            <td>Product page → review bag page → demo checkout page</td>
+          </tr>
+          <tr>
+            <td>Look</td>
+            <td>Postmodern pastel route (learner&#39;s chosen direction)</td>
+            <td>
+              Modernist route from the existing exploration (Müller-Brockmann,
+              <em>Der Film</em>, 1960)
+            </td>
+          </tr>
+          <tr>
+            <td>Serves the student by</td>
+            <td>Fewer clicks on a phone between classes</td>
+            <td>One decision per screen; facts easier to scan</td>
+          </tr>
+          <tr>
+            <td>Risk</td>
+            <td>Decoration could pull attention from size and fabric facts</td>
+            <td>More steps; may feel slower</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>User stories and checks</strong> (all orders are fake; no
+        payment or personal details)
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Story</th>
+            <th>Check: what we expect to happen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>US-1</td>
+            <td>
+              As an everyday student, I want fit and care notes next to the size
+              choices, so I can pick a size without guessing.
+            </td>
+            <td>
+              Measuring steps and “garment measurements not available yet” are
+              visible beside the sizes. Placing an order with no size shows
+              “Choose a size” and saves nothing.
+            </td>
+          </tr>
+          <tr>
+            <td>US-2</td>
+            <td>
+              As a student, I want to choose a quantity and see the total before
+              I order, so I can check the price.
+            </td>
+            <td>
+              Size M, quantity 2 shows $56.00; quantity 3 shows $84.00. Quantity
+              only accepts 1–10.
+            </td>
+          </tr>
+          <tr>
+            <td>US-3</td>
+            <td>
+              As a student, I want to finish a demo checkout and get a
+              confirmation, so I know the order went through.
+            </td>
+            <td>
+              Required inputs (size, quantity, fictional delivery choice, “I
+              understand this is a demo” box) are checked. Confirmation shows a
+              reference like <code>CF-20261206-4K7Q</code>, size, quantity and
+              total, labeled “Demo order, no payment taken.”
+            </td>
+          </tr>
+          <tr>
+            <td>US-4</td>
+            <td>
+              As a student, I want my order to still appear after I reload, so I
+              don&#39;t lose my reference.
+            </td>
+            <td>
+              On the published site: place an order, copy the reference, reload.
+              “Your demo orders” shows the same reference and total. “Clear demo
+              history” empties it.
+            </td>
+          </tr>
+          <tr>
+            <td>US-5</td>
+            <td>
+              As a student, I want to find contact, delivery and return
+              information, so I know what would happen if the shirt didn&#39;t
+              fit.
+            </td>
+            <td>
+              A Help section with the fictional business&#39;s contact, delivery
+              and returns, all labeled as demo policies, is reachable from the
+              header in both versions.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Build first:</strong> US-1 to US-4 in Version A, then the same
+        task in Version B. <strong>Saved for later:</strong> size
+        recommendations from real garment measurements (needs data we don&#39;t
+        have), plus deferred extras such as more colors, real payment and
+        accounts.
+      </p>
+      <h2>2. How to build it</h2>
+      <ul>
+        <li>
+          <strong>Frameworks compared with AI:</strong>
+          <a href="https://nextjs.org/docs/app/guides/static-exports"
+            >Next.js static export</a
+          >
+          can publish to GitHub Pages but needs a build step and React.
+          <a href="https://svelte.dev/docs/kit/adapter-static"
+            >SvelteKit with adapter-static</a
+          >
+          can too, but needs <code>prerender = true</code> and
+          <code>paths.base</code> set to the repo name for a GitHub Pages
+          subpath.
+        </li>
+        <li>
+          <strong
+            >Choice (learner chose the AI recommendation, December 6):</strong
+          >
+          keep the existing plain HTML, CSS and JavaScript for this store. The
+          repo already has passing checks and a Pages workflow, and the store
+          needs one page of interactivity that the browser already provides.
+          <strong>Tradeoff:</strong> no reusable components; the page must be
+          updated by hand in <code>shop.js</code> when state changes.
+        </li>
+        <li>
+          <strong>Libraries:</strong> none expected. The browser already
+          provides form validation (<code>required</code>, <code>min</code>,
+          <code>max</code>), <code>localStorage</code> and
+          <code>crypto.getRandomValues</code> for the reference.
+        </li>
+        <li>
+          <strong>AI claim checked:</strong> AI said a Next.js static export
+          cannot use server features. The
+          <a
+            href="https://nextjs.org/docs/app/guides/static-exports#unsupported-features"
+            >official docs</a
+          >
+          confirm that Server Actions, cookies, redirects and request-based
+          Route Handlers are unsupported, and that <code>localStorage</code> can
+          only be used in the browser (inside <code>useEffect</code>). Checked
+          December 6, 2026.
+        </li>
+        <li>
+          <strong
+            >React idea (from the learner&#39;s own take, December 6; AI-drafted
+            wording reviewed and kept by the learner):</strong
+          >
+          Learner&#39;s take on the
+          <a href="https://www.youtube.com/watch?v=8pDqJVdNa44"
+            >React documentary</a
+          >: “the challenges of creating React, like live updates and such.”
+          Applied to Cotton Fold: the hard part React tackled was keeping a page
+          up to date when information changes. That changing information is
+          <strong>state</strong>. In my store, the shopper&#39;s size and
+          quantity are state, and the total and demo order summary have to
+          update right away when they change. If I pick quantity 2, the total
+          must change from $28 to $56 without reloading. The order summary is a
+          <strong>component</strong>, one reusable piece that shows the same way
+          in both versions. Without React, my <code>shop.js</code> has to update
+          the total myself every time the size or quantity changes, which is the
+          tradeoff of not using a framework.
+          <em>(Wording drafted by AI from the learner&#39;s sentence.)</em>
+        </li>
+      </ul>
+      <h2>3. Hosting and storage</h2>
+      <ul>
+        <li>
+          <strong>Hosting:</strong> GitHub Pages through the existing “Check and
+          publish” workflow. Publish early and check links and images from the
+          public URL.
+        </li>
+        <li>
+          <strong>What is saved:</strong> one array under the key
+          <code>cottonfold:orders</code>. Each fake order holds
+          <code>reference</code>, <code>size</code>, <code>quantity</code>,
+          <code>total</code> and <code>placedAt</code>. The total is calculated
+          in code (<code>quantity × 28</code>), not read from the page.
+        </li>
+        <li>
+          <strong>How JavaScript saves it:</strong> on confirmation,
+          <code>shop.js</code> adds the order to the array and runs
+          <code
+            >localStorage.setItem(&quot;cottonfold:orders&quot;,
+            JSON.stringify(orders))</code
+          >.
+        </li>
+        <li>
+          <strong>How it comes back after reload:</strong> on every page load,
+          <code>shop.js</code> reads
+          <code
+            >JSON.parse(localStorage.getItem(&quot;cottonfold:orders&quot;) ??
+            &quot;[]&quot;)</code
+          >
+          and lists each reference and total under “Your demo orders.” Broken or
+          missing data shows an empty list instead of an error.
+        </li>
+        <li>
+          <strong>What persists:</strong> only in the same browser. A different
+          browser, a private window, or clearing site data shows no history.
+        </li>
+        <li>
+          <strong>How to clear it:</strong> the “Clear demo history” button runs
+          <code>localStorage.removeItem(&quot;cottonfold:orders&quot;)</code>.
+          Clearing site data in browser settings also works.
+        </li>
+        <li>
+          <strong>Optional, later:</strong> Shopify, Stripe and Vercel for a
+          real store. Not used in the class demo.
+        </li>
+      </ul>
+      <h2>4. Mobile, accessibility and privacy</h2>
+      <ul>
+        <li>
+          <strong>Task tested:</strong> the main task above, in both versions.
+        </li>
+        <li>
+          <strong>Phone check:</strong> on a real phone and at 390px in
+          DevTools. Pass: text readable without zoom, buttons easy to tap,
+          nothing important off-screen.
+        </li>
+        <li>
+          <strong>Keyboard check:</strong> only Tab, Shift+Tab, Enter and Space.
+          Pass: every control reachable in order with a visible focus outline at
+          all times.
+        </li>
+        <li>
+          <strong>Also checked:</strong> form labels, color contrast and image
+          descriptions, using the
+          <a href="https://www.w3.org/WAI/test-evaluate/easy-checks/"
+            >W3C Easy Checks</a
+          >.
+        </li>
+        <li>
+          <strong>Likely mistake and recovery:</strong> placing an order without
+          a size. The site should show “Choose a size” next to the sizes, move
+          focus there, and keep the quantity already chosen.
+        </li>
+        <li>
+          <strong>Permissions:</strong> the logo and shirt SVGs are original to
+          this project. Georgia, Trebuchet MS and Arial are system fonts loaded
+          from the visitor&#39;s device, not files we distribute.
+        </li>
+        <li>
+          <strong>Data minimization:</strong> the demo stores only the five
+          order fields above; no name, email, address or card. Before collecting
+          real customer data, research which details are truly needed, how to
+          explain their use, and when to delete them, using the EU
+          data-protection principles.
+        </li>
+      </ul>
+      <h2>5. Discovery and measurement</h2>
+      <ul>
+        <li>
+          <strong>Page title:</strong> “Cotton Fold | Easy everyday white tee
+          for students”
+        </li>
+        <li>
+          <strong>Meta description:</strong> “A soft, simple white tee for class
+          days and quick mornings. Pick your size with fit and care notes beside
+          it. Demo store.”
+        </li>
+        <li>
+          <strong>Channel and post:</strong> Instagram, where students share
+          outfits. Sample post: “The plain white tee for every class day. Pick
+          your size in a minute. (Class demo store)”
+        </li>
+        <li>
+          <strong>Link preview:</strong> title and description as above, with
+          the tilted white-tee card on the pastel background as the image. The
+          link opens the Version A store.
+        </li>
+        <li>
+          <strong>Action after clicking:</strong> choose a size and place a demo
+          order.
+        </li>
+        <li>
+          <strong>Measurement:</strong> a classmate tries the demo checkout
+          without help. Record whether they reach the confirmation unaided and
+          where they hesitate. Installing Plausible or Google Analytics is
+          optional and not planned.
+        </li>
+      </ul>
+      <h2>AI review and classmate feedback</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Decision reviewed one at a time</th>
+            <th>AI suggestion</th>
+            <th>Learner&#39;s revision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Two versions</td>
+            <td>A one page, B step by step</td>
+            <td>Learner reviewed and kept (Dec. 6).</td>
+          </tr>
+          <tr>
+            <td>Framework</td>
+            <td>Plain HTML/JS, no framework</td>
+            <td>
+              Learner chose plain HTML, CSS and JavaScript, as recommended (Dec.
+              6).
+            </td>
+          </tr>
+          <tr>
+            <td>User stories</td>
+            <td>US-1 to US-5</td>
+            <td>Learner kept all five stories (Dec. 6).</td>
+          </tr>
+          <tr>
+            <td>Demo price and quantity</td>
+            <td>$28, quantity 1–10</td>
+            <td>Learner reviewed and kept (Dec. 6).</td>
+          </tr>
+          <tr>
+            <td>React paragraph</td>
+            <td>Wording drafted from the learner&#39;s sentence</td>
+            <td>Learner reviewed and kept as written (Dec. 6).</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Classmate feedback:</strong> <em>Pending.</em> Requested in
+        <a href="https://github.com/mayumizurita/is117brand_studio/issues/4"
+          >plan feedback issue #4</a
+        >: a classmate explains US-4 and how they would test it. Record their
+        explanation, what was unclear, and the plan revision.
+      </p>
+      <p>
+        <strong>GitHub feedback log</strong> (each comment gets one decision,
+        with a reason)
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Feedback (issue, reviewer)</th>
+            <th>Decision: fix / investigate / save for later / decline</th>
+            <th>Why</th>
+            <th>Commit or PR (links the issue)</th>
+            <th>Reviewer retried?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>None received yet</em></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Process: review each comment with the AI assistant, decide, and explain
+        why. Reference the issue number in the commit or pull request (for
+        example, “Revise US-4 check, refs #4”). Ask the reviewer to retry before
+        closing the issue. If waiting on a reviewer, record the request date
+        here and contact Professor Williams.
+      </p>
+    </main>
+  </body>
+</html>

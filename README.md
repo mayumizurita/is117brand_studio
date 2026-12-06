@@ -1,5 +1,7 @@
 # Cotton Fold — IS117 Brand Studio
 
+**Plan checkpoint, December 6, 2026 (draft, learner review pending):** [T-shirt record: Plan](SPEC.md#plan) · [Published plan](https://mayumizurita.github.io/is117brand_studio/plan.html).
+
 **Research checkpoint, November 15, 2026:** [T-shirt record: Research](SPEC.md#research) · [Published documentation](https://mayumizurita.github.io/is117brand_studio/research.html) · [Research feedback issue](https://github.com/mayumizurita/is117brand_studio/issues/3). Existing Cotton Fold identity reused; personas and product claims remain unvalidated; class-peer feedback is outstanding.
 
 **The same white T-shirt can carry very different meanings.** Develop a brand for it with an AI collaborator, then make those decisions visible in a professional website and a live style guide.
