@@ -9,7 +9,7 @@ This is the durable agreement between the learner and agent. Keep it concise and
 - Stage: BRAND-001 merged in [PR #2](https://github.com/mayumizurita/is117brand_studio/pull/2) on November 3, 2026; research checkpoint updated November 15.
 - Current feature: Plan documentation (drafted December 6, learner review pending); existing storefront behavior retained.
 - Status: source comparison and audience rationale documented; class-peer feedback outstanding in [issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3). PR #2 has no submitted reviews; merge is not evidence of peer approval.
-- Next small action: obtain class-peer feedback on the plan (issue #4) and research (issue #3); learner to review the remaining proposed plan items.
+- Next small action: obtain class-peer feedback on the plan (issue #4) and research (issue #3); plan items reviewed December 6.
 
 ## Research
 
@@ -55,16 +55,16 @@ The **Innocent** is the brand's gentle, effortless, youthful character, not a cl
 
 ## Plan
 
-Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](https://keithwilliams.org/is117-demo-days/process/project-plan/). **AI-drafted from the Research section. Items marked _Proposed_ wait for the learner's review and revision; nothing here is built yet.** [Published plan](https://mayumizurita.github.io/is117brand_studio/plan.html).
+Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](https://keithwilliams.org/is117-demo-days/process/project-plan/). **AI-drafted from the Research section. The learner reviewed each AI suggestion on December 6 (see the review table below); nothing here is built yet.** [Published plan](https://mayumizurita.github.io/is117brand_studio/plan.html).
 
 **Links:** [repository](https://github.com/mayumizurita/is117brand_studio) · [live store](https://mayumizurita.github.io/is117brand_studio/) · [published plan page](https://mayumizurita.github.io/is117brand_studio/plan.html) · [research](#research) · peer feedback: [research issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3) and [plan feedback issue #4](https://github.com/mayumizurita/is117brand_studio/issues/4).
 
 **Plan update**
 
-- **Choice:** Version A, a one-page postmodern store, is the planned launch direction; Version B, a step-by-step modernist store, is the alternate. Both sell the same tee at the same fictional $28 demo price. _Proposed._
+- **Choice:** Version A, a one-page postmodern store, is the planned launch direction; Version B, a step-by-step modernist store, is the alternate. Both sell the same tee at the same fictional $28 demo price (reviewed and kept by the learner).
 - **Evidence:** [Research](#research). UNIQLO, H&M and Hanes all put fit and fabric details near size choice; the everyday student is the primary audience hypothesis.
 - **Check:** User stories US-1 to US-5 below, each with an observable result; save-and-reload test on the published site.
-- **Result and next step:** Not built yet. Next: learner reviews each _Proposed_ item, then Build starts with US-1 to US-4.
+- **Result and next step:** Not built yet. Plan reviewed by the learner. Next: classmate feedback on issue #4, then Build starts with US-1 to US-4.
 
 ### 1. Main task, two versions and user stories
 
@@ -77,7 +77,7 @@ Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](h
 
 **Main task:** choose a size and quantity, check the total, and place a demo order that is still there after a reload.
 
-**Two ways to arrange the same task** (same tee, price, headline and wording) _Proposed_
+**Two ways to arrange the same task** (same tee, price, headline and wording)
 
 |                       | Version A: one page (planned launch)                                | Version B: step by step (alternate)                                                |
 | --------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -104,7 +104,7 @@ Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](h
 - **Choice (learner chose the AI recommendation, December 6):** keep the existing plain HTML, CSS and JavaScript for this store. The repo already has passing checks and a Pages workflow, and the store needs one page of interactivity that the browser already provides. **Tradeoff:** no reusable components; the page must be updated by hand in `shop.js` when state changes.
 - **Libraries:** none expected. The browser already provides form validation (`required`, `min`, `max`), `localStorage` and `crypto.getRandomValues` for the reference.
 - **AI claim checked:** AI said a Next.js static export cannot use server features. The [official docs](https://nextjs.org/docs/app/guides/static-exports#unsupported-features) confirm that Server Actions, cookies, redirects and request-based Route Handlers are unsupported, and that `localStorage` can only be used in the browser (inside `useEffect`). Checked December 6, 2026.
-- **React idea (draft from the learner's own take, December 6; learner to revise):** Learner's take on the [React documentary](https://www.youtube.com/watch?v=8pDqJVdNa44): “the challenges of creating React, like live updates and such.” Applied to Cotton Fold: the hard part React tackled was keeping a page up to date when information changes. That changing information is **state**. In my store, the shopper's size and quantity are state, and the total and demo order summary have to update right away when they change. If I pick quantity 2, the total must change from $28 to $56 without reloading. The order summary is a **component**, one reusable piece that shows the same way in both versions. Without React, my `shop.js` has to update the total myself every time the size or quantity changes, which is the tradeoff of not using a framework. _(Wording drafted by AI from the learner's sentence.)_
+- **React idea (from the learner's own take, December 6; AI-drafted wording reviewed and kept by the learner):** Learner's take on the [React documentary](https://www.youtube.com/watch?v=8pDqJVdNa44): “the challenges of creating React, like live updates and such.” Applied to Cotton Fold: the hard part React tackled was keeping a page up to date when information changes. That changing information is **state**. In my store, the shopper's size and quantity are state, and the total and demo order summary have to update right away when they change. If I pick quantity 2, the total must change from $28 to $56 without reloading. The order summary is a **component**, one reusable piece that shows the same way in both versions. Without React, my `shop.js` has to update the total myself every time the size or quantity changes, which is the tradeoff of not using a framework. _(Wording drafted by AI from the learner's sentence.)_
 
 ### 3. Hosting and storage
 
@@ -137,12 +137,13 @@ Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](h
 
 ### AI review and classmate feedback
 
-| Decision reviewed one at a time | AI suggestion               | Learner's revision                                                     |
-| ------------------------------- | --------------------------- | ---------------------------------------------------------------------- |
-| Two versions                    | A one page, B step by step  | _Not reviewed yet_                                                     |
-| Framework                       | Plain HTML/JS, no framework | Learner chose plain HTML, CSS and JavaScript, as recommended (Dec. 6). |
-| User stories                    | US-1 to US-5                | Learner kept all five stories (Dec. 6).                                |
-| Demo price and quantity         | $28, quantity 1–10          | _Not reviewed yet_                                                     |
+| Decision reviewed one at a time | AI suggestion                               | Learner's revision                                                     |
+| ------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------- |
+| Two versions                    | A one page, B step by step                  | Learner reviewed and kept (Dec. 6).                                    |
+| Framework                       | Plain HTML/JS, no framework                 | Learner chose plain HTML, CSS and JavaScript, as recommended (Dec. 6). |
+| User stories                    | US-1 to US-5                                | Learner kept all five stories (Dec. 6).                                |
+| Demo price and quantity         | $28, quantity 1–10                          | Learner reviewed and kept (Dec. 6).                                    |
+| React paragraph                 | Wording drafted from the learner's sentence | Learner reviewed and kept as written (Dec. 6).                         |
 
 **Classmate feedback:** _Pending._ Requested in [plan feedback issue #4](https://github.com/mayumizurita/is117brand_studio/issues/4): a classmate explains US-4 and how they would test it. Record their explanation, what was unclear, and the plan revision.
 
