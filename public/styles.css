@@ -1,22 +1,24 @@
 /* Shared brand tokens. Change these after you agree on your brand direction.
    Both the storefront and the live style guide use this file. */
 :root {
-  --color-paper: #fffaf3;
-  --color-ink: #403847;
-  --color-muted: #62596a;
-  --color-line: #ded6e3;
-  --color-accent: #f5d987;
-  --color-soft: #f3e9df;
+  --color-paper: #fdfbf8;
+  --color-ink: #3b3430;
+  --color-muted: #6b6058;
+  --color-line: #ebe3d9;
+  --color-accent: #efdcb8;
+  --color-soft: #f4ece2;
   --color-white: #fff;
   --color-danger: #922f3b;
-  --color-coral: #f1a58f;
-  --color-mint: #b8ded3;
-  --color-lilac: #c9b9e2;
-  --color-blush: #f8e8dd;
-  --color-sage: #dcece4;
+  --color-coral: #e8c9b8;
+  --color-mint: #d3e3da;
+  --color-lilac: #e0d7ea;
+  --color-blush: #f5e9e2;
+  --color-sage: #e3ece6;
   --font-body: "Trebuchet MS", arial, sans-serif;
-  --font-display: georgia, "Times New Roman", serif;
+  --font-display: fraunces, georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, sfmono-regular, consolas, monospace;
+  --shadow-soft: 0 18px 40px -20px rgb(74 63 58 / 28%);
+  --shadow-lift: 0 10px 24px -14px rgb(74 63 58 / 35%);
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -105,6 +107,9 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 550;
+  font-variation-settings:
+    "SOFT" 100,
+    "opsz" 72;
 }
 
 h1 {
@@ -269,15 +274,13 @@ p + p {
 }
 
 .product-visual {
-  position: relative;
+  position: sticky;
+  top: 1.5rem;
+  margin: 0;
   overflow: hidden;
-  border-radius: 1.5rem;
-  background: linear-gradient(
-    135deg,
-    var(--color-blush) 0 45%,
-    var(--color-lilac) 45% 72%,
-    var(--color-sage) 72%
-  );
+  border-radius: 2rem 2rem 0.75rem 0.75rem;
+  background: #ebebe8;
+  box-shadow: var(--shadow-soft);
 }
 
 .visual-label {
@@ -291,15 +294,10 @@ p + p {
 }
 
 .shirt-image {
-  width: 84%;
+  width: 100%;
   height: auto;
-  margin: 2.8rem auto 1rem;
-  aspect-ratio: 800 / 880;
-  transform: rotate(1deg);
-  border-radius: 1rem;
-  background: var(--color-paper);
-  box-shadow: 10px 10px 0 var(--color-mint);
-  object-fit: contain;
+  aspect-ratio: 819 / 1024;
+  object-fit: cover;
 }
 
 .image-caption {
@@ -330,6 +328,7 @@ p + p {
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.06em;
+  text-shadow: 0 4px 18px rgb(221 210 230 / 90%);
 }
 
 .product-intro {
@@ -477,6 +476,7 @@ legend {
   background: var(--color-ink);
   border-color: var(--color-ink);
   color: var(--color-paper);
+  box-shadow: var(--shadow-lift);
 }
 
 .size-option input:hover + span {
@@ -529,7 +529,7 @@ legend {
 }
 
 .button-primary:hover {
-  background: #62596a;
+  background: var(--color-muted);
   color: var(--color-white);
 }
 
@@ -553,13 +553,14 @@ legend {
 }
 
 .choose-size-button:hover {
-  background: #62596a;
+  background: var(--color-muted);
   color: var(--color-white);
 }
 
 .add-button {
   width: 100%;
   margin-top: 1.4rem;
+  box-shadow: var(--shadow-soft);
 }
 
 .demo-disclaimer {
@@ -630,9 +631,15 @@ legend {
   padding-block: 0.55rem;
   border-bottom: 1px solid var(--color-line);
   font-size: 0.78rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-white);
 }
 
 .text-button {
+  min-height: 2.75rem;
   padding: 0.5rem 0;
   border: 0;
   background: transparent;
@@ -1033,6 +1040,338 @@ legend {
   white-space: nowrap;
 }
 
+/* Store: quantity, summary, checkout, confirmation, history and help (shared by Version A and B) */
+.field-group {
+  margin-top: 1.4rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 550;
+}
+
+.quantity-input {
+  width: 6rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.quantity-input[aria-invalid="true"],
+.choice [aria-invalid="true"] {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+.order-summary,
+.confirmation {
+  margin-top: 1.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--color-white);
+}
+
+.order-summary .summary-title,
+.confirmation h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.order-summary dl,
+.confirmation dl,
+.help-list {
+  margin: 0.6rem 0 0;
+}
+
+.order-summary dl div,
+.confirmation dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.8rem;
+}
+
+.order-summary dd,
+.confirmation dd {
+  margin: 0;
+  text-align: right;
+}
+
+.summary-total {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.order-summary + fieldset {
+  margin-top: 1.4rem;
+}
+
+.choice-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 0.82rem;
+}
+
+.choice [type="radio"],
+.choice [type="checkbox"] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  accent-color: var(--color-ink);
+}
+
+.confirmation {
+  background:
+    linear-gradient(rgb(253 251 248 / 82%), rgb(253 251 248 / 82%)),
+    url("assets/photos/satin.webp") center / cover;
+}
+
+.confirmation h2:focus-visible,
+.step-heading:focus-visible {
+  outline-offset: 4px;
+}
+
+.history-reference {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.help-list dt {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+/* Store polish: Version A pastel postmodern details (Version B overrides in version-b.css) */
+
+.order-summary {
+  border: 0;
+  background: var(--color-blush);
+  box-shadow: var(--shadow-soft);
+}
+
+.summary-total dd {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.add-button:active {
+  box-shadow: var(--shadow-lift);
+}
+
+.perk-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perk-list li {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-sage);
+  font-size: 0.72rem;
+  font-weight: 550;
+}
+
+.perk-list li:nth-child(2) {
+  background: var(--color-blush);
+}
+
+.perk-list li:nth-child(3) {
+  background: var(--color-lilac);
+}
+
+.feature-strip {
+  font-size: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 2rem 4rem;
+  align-items: start;
+  margin-block: 1rem 3rem;
+  padding: 3.5rem clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 0.75rem 2rem;
+  background: var(--color-soft);
+}
+
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-card {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-coral);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.feature-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.help-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.help-list > * {
+  display: block;
+  padding: 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-white);
+}
+
+.help-list dd {
+  max-width: 34rem;
+  margin: 0.4rem 0 0;
+  text-align: left;
+}
+
+#history,
+#help {
+  align-items: start;
+}
+
+#help {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (width <= 760px) {
+  .product-visual {
+    position: relative;
+    top: auto;
+  }
+
+  .feature-strip,
+  .feature-cards,
+  .help-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Morning-light redesign: hero, product name, notes */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(26rem, 72vh, 44rem);
+  overflow: hidden;
+  background:
+    linear-gradient(
+      100deg,
+      rgb(253 251 248 / 94%) 0 34%,
+      rgb(253 251 248 / 55%) 62%,
+      rgb(239 220 184 / 20%)
+    ),
+    url("assets/photos/morning-light.webp") right 35% / cover;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    rgb(239 220 184 / 45%) 58%,
+    transparent 76%
+  );
+  content: "";
+  pointer-events: none;
+  animation: morning-light 2.4s ease-out both;
+}
+
+@keyframes morning-light {
+  from {
+    opacity: 0;
+    transform: translateX(-8%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 5rem 4.5rem;
+}
+
+.hero h1 {
+  max-width: 11ch;
+  font-size: clamp(3.4rem, 8vw, 7.4rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.hero-intro {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.hero-action {
+  margin-top: 2rem;
+  padding-inline: 1.8rem;
+}
+
+.version-note {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.product-name {
+  margin-top: 0.4rem;
+  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+  font-weight: 400;
+}
+
+.image-note,
+.section-note {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.image-note {
+  padding: 0.7rem 1.2rem;
+  background: var(--color-paper);
+}
+
+.section-note {
+  margin-top: 0.6rem;
+}
+
 @media (width >= 1600px) {
   .product-section {
     gap: 8rem;
@@ -1160,9 +1499,7 @@ legend {
   }
 
   .shirt-image {
-    width: 88%;
-    max-height: 530px;
-    margin-block: 2.5rem 1rem;
+    max-height: 520px;
   }
 
   .product-information {
@@ -1386,6 +1723,10 @@ legend {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero::after {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

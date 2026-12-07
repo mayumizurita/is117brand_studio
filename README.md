@@ -1,5 +1,7 @@
 # Cotton Fold — IS117 Brand Studio
 
+**Build A/B checkpoint, December 6, 2026:** [T-shirt record: Build A/B](SPEC.md#build-ab) · [Version A](https://mayumizurita.github.io/is117brand_studio/) · [Version B](https://mayumizurita.github.io/is117brand_studio/version-b.html) · [Published build record](https://mayumizurita.github.io/is117brand_studio/build.html). Classmate test and launch choice pending.
+
 **Plan checkpoint, December 6, 2026 (draft, learner review pending):** [T-shirt record: Plan](SPEC.md#plan) · [Published plan](https://mayumizurita.github.io/is117brand_studio/plan.html).
 
 **Research checkpoint, November 15, 2026:** [T-shirt record: Research](SPEC.md#research) · [Published documentation](https://mayumizurita.github.io/is117brand_studio/research.html) · [Research feedback issue](https://github.com/mayumizurita/is117brand_studio/issues/3). Existing Cotton Fold identity reused; personas and product claims remain unvalidated; class-peer feedback is outstanding.

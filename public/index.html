@@ -5,20 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Cotton Fold is an everyday white T-shirt brand concept, with a gentle and youthful point of view."
+      content="A soft, simple white tee for class days and quick mornings. Pick your size with fit and care notes beside it. Demo store."
     />
-    <title>Cotton Fold - Easy, from the start</title>
+    <title>Cotton Fold | Easy everyday white tee for students</title>
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&amp;display=swap"
+    />
     <link rel="stylesheet" href="styles.css" />
-    <script src="shop.js" defer></script>
+    <script src="store.js" defer></script>
   </head>
-  <body>
+  <body data-version="A">
     <a class="skip-link" href="#main">Skip to content</a>
     <aside class="starter-notice" aria-label="Brand note">
       <span><strong>Cotton Fold.</strong> Easy, from the start.</span>
-      <a href="styleguide.html"
-        >Style guide <span aria-hidden="true">↗</span></a
-      >
+      <a href="styleguide.html">Style guide</a>
     </aside>
     <header class="site-header wrap">
       <a
@@ -34,57 +38,61 @@
       /></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html" aria-current="page">Shop</a>
-        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="version-b.html">Version B</a>
+        <a class="nav-link" href="#help">Help</a>
       </nav>
-      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
-        >Demo bag <span id="bag-count" class="bag-count">0</span></a
+      <a class="bag-link" href="#history"
+        >Order history <span class="bag-count" data-history-count>0</span></a
       >
     </header>
 
     <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy wrap">
+          <h1 id="hero-title">Plain white, made for every day</h1>
+          <p class="hero-intro">
+            Easy, from the start. A soft white tee for slow mornings and quick
+            ones.
+          </p>
+          <a class="button button-primary hero-action" href="#order-form"
+            >Choose your size</a
+          >
+        </div>
+      </section>
+
       <section class="product-section wrap" aria-labelledby="product-title">
-        <div class="product-visual">
-          <div class="visual-label">
-            <span>001 / Cotton Fold</span><span>White tee / demo</span>
-          </div>
+        <figure class="product-visual">
           <img
             class="shirt-image"
-            src="assets/white-shirt.svg"
-            alt="Plain white, unbranded short-sleeved T-shirt"
-            width="800"
-            height="880"
+            src="assets/photos/white-tee.webp"
+            alt="Plain white crew-neck T-shirt on a wooden hanger"
+            width="819"
+            height="1024"
             fetchpriority="high"
           />
-          <div class="image-caption">
-            <span>A white tee for easy days.</span
-            ><span aria-hidden="true">↙</span>
-          </div>
-        </div>
+          <figcaption class="image-note">
+            AI-generated concept image, not a photo of real stock.
+          </figcaption>
+        </figure>
         <div class="product-information">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Cotton Fold /
-            demo concept
-          </p>
-          <h1 id="product-title">Plain white,<br />made for every day</h1>
-          <p class="product-intro">Easy, from the start.</p>
-          <p class="muted product-description">
-            A simple white tee for easy days and quick mornings.
+          <p class="version-note">Version A: everything on one page</p>
+          <h2 id="product-title" class="product-name">
+            The everyday white tee
+          </h2>
+          <p class="product-description">
+            One plain white tee for class days and quick mornings. Fit and care
+            notes sit next to the sizes.
           </p>
           <div class="price-row">
             <p class="price">$28 <span>USD</span></p>
             <span class="micro-label">Fictional demo price</span>
           </div>
-          <a
-            class="button button-secondary choose-size-button"
-            href="#product-form"
-          >
-            Choose your size <span aria-hidden="true">&#8595;</span>
-          </a>
-          <form id="product-form" class="product-form" novalidate>
+          <form id="order-form" class="product-form" novalidate>
             <fieldset aria-describedby="size-help size-error">
-              <legend>Choose a size</legend>
+              <legend>1. Choose a size</legend>
               <p id="size-help" class="field-help">
-                Demo sizes: S, M, L, and XL.
+                Demo sizes: S, M, L, and XL. Use the free measuring steps below
+                to compare with a tee you already own.
               </p>
               <div class="size-options">
                 <label class="size-option"
@@ -108,17 +116,14 @@
                   ></label
                 >
               </div>
-              <p id="size-error" class="field-error" role="alert" hidden>
-                Choose a size before adding the shirt to your demo bag.
+              <p id="size-error" class="field-error" hidden>
+                Choose a size before placing your demo order.
               </p>
             </fieldset>
-            <details class="size-guide">
-              <summary>Size guide</summary>
+            <details class="size-guide" open>
+              <summary>Fit and care notes</summary>
               <div class="size-guide-content">
-                <p>
-                  Compare a T-shirt you already like with the garment
-                  measurements when those are available.
-                </p>
+                <p>Measure a T-shirt you already like:</p>
                 <ol>
                   <li>Lay a similar T-shirt flat on a level surface.</li>
                   <li>
@@ -126,22 +131,136 @@
                     seam, then from the top of the shoulder to the bottom hem.
                   </li>
                   <li>
-                    Compare those measurements with the product size chart.
+                    Compare those measurements with the product size chart when
+                    one is published.
                   </li>
                 </ol>
                 <p class="size-guide-note">
-                  This demo has no garment measurements, so its S, M, L, and XL
-                  choices cannot confirm fit or recommend a size.
+                  This demo has no garment measurements or fabric data yet, so
+                  it cannot confirm fit or recommend a size.
                 </p>
               </div>
             </details>
+
+            <div class="field-group">
+              <label class="field-label" for="quantity">2. Quantity</label>
+              <p id="quantity-help" class="field-help">From 1 to 10.</p>
+              <input
+                id="quantity"
+                class="quantity-input"
+                name="quantity"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                required
+                aria-describedby="quantity-help quantity-error"
+              />
+              <p id="quantity-error" class="field-error" hidden>
+                Enter a whole number from 1 to 10.
+              </p>
+            </div>
+
+            <section class="order-summary" aria-labelledby="summary-title">
+              <h2 id="summary-title" class="summary-title">Order summary</h2>
+              <dl>
+                <div>
+                  <dt>Size</dt>
+                  <dd data-summary-size>Not chosen yet</dd>
+                </div>
+                <div>
+                  <dt>Quantity</dt>
+                  <dd data-summary-quantity>1</dd>
+                </div>
+                <div>
+                  <dt>Price each</dt>
+                  <dd>$28.00</dd>
+                </div>
+                <div class="summary-total">
+                  <dt>Total</dt>
+                  <dd data-summary-total aria-live="polite">$28.00</dd>
+                </div>
+              </dl>
+            </section>
+
+            <fieldset aria-describedby="delivery-error">
+              <legend>3. Delivery (fictional)</legend>
+              <div class="choice-list">
+                <label class="choice"
+                  ><input type="radio" name="delivery" value="standard" />
+                  Standard delivery, 5–7 business days (free, fictional)</label
+                >
+                <label class="choice"
+                  ><input type="radio" name="delivery" value="pickup" /> Campus
+                  pickup (free, fictional)</label
+                >
+              </div>
+              <p id="delivery-error" class="field-error" hidden>
+                Choose a delivery option.
+              </p>
+            </fieldset>
+
+            <div class="field-group">
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="demo-ack"
+                  aria-describedby="demo-error"
+                />
+                I understand this is a demo order: no payment, no shipping, and
+                no personal details collected.</label
+              >
+              <p id="demo-error" class="field-error" hidden>
+                Tick the box to confirm this is a demo order.
+              </p>
+            </div>
+
             <button class="button button-primary add-button" type="submit">
-              Add to demo bag <span aria-hidden="true">↗</span>
+              Place demo order
             </button>
+            <ul class="perk-list">
+              <li>Free measuring guide, no signup</li>
+              <li>Free delivery (fictional)</li>
+              <li>30-day size swap (fictional)</li>
+            </ul>
           </form>
+
+          <section
+            id="confirmation"
+            class="confirmation"
+            aria-labelledby="confirm-title"
+            hidden
+          >
+            <h2 id="confirm-title" tabindex="-1" data-confirm-heading>
+              Demo order placed
+            </h2>
+            <p class="micro-label">Demo order, no payment taken.</p>
+            <dl>
+              <div>
+                <dt>Reference</dt>
+                <dd id="confirm-reference" class="history-reference"></dd>
+              </div>
+              <div>
+                <dt>Order</dt>
+                <dd id="confirm-summary"></dd>
+              </div>
+              <div>
+                <dt>Total</dt>
+                <dd id="confirm-total"></dd>
+              </div>
+            </dl>
+            <p id="confirm-storage" class="field-help"></p>
+            <button id="new-order" class="text-button" type="button">
+              Start another demo order
+            </button>
+          </section>
+
           <p class="demo-disclaimer">
-            A classroom interaction, using fictional product data. No order,
-            payment, or personal information is collected.
+            A classroom demo store with fictional product data. Orders are saved
+            only in this browser. No payment or personal information is
+            collected.
           </p>
           <dl class="product-facts">
             <div>
@@ -154,47 +273,107 @@
             </div>
             <div>
               <dt>Fabric details</dt>
-              <dd>Not supplied</dd>
+              <dd>Not supplied yet</dd>
             </div>
           </dl>
         </div>
       </section>
 
+      <section class="feature-strip wrap" aria-labelledby="why-title">
+        <div class="feature-intro">
+          <h2 id="why-title">A tee that keeps it simple</h2>
+        </div>
+        <ul class="feature-cards">
+          <li class="feature-card">
+            <h3>Fit notes beside every size</h3>
+            <p>
+              Measuring steps sit right next to the size buttons, so you can
+              check before you choose.
+            </p>
+          </li>
+          <li class="feature-card">
+            <h3>Easy, from the start</h3>
+            <p>
+              One plain white tee. Pick a size and quantity, see the total, and
+              you are done.
+            </p>
+          </li>
+          <li class="feature-card">
+            <h3>An honest demo</h3>
+            <p>
+              Prices, delivery and returns are fictional and labeled. No payment
+              or personal details are asked for.
+            </p>
+          </li>
+        </ul>
+      </section>
+
       <section
-        id="demo-bag"
+        id="history"
         class="bag-section wrap"
-        aria-labelledby="bag-title"
+        aria-labelledby="history-title"
       >
         <div>
-          <p class="eyebrow">A small working interaction</p>
-          <h2 id="bag-title">Your demo bag.</h2>
+          <h2 id="history-title">Your demo orders</h2>
+          <p class="section-note">Saved in this browser only.</p>
         </div>
         <div class="bag-details">
+          <p id="history-empty" class="bag-message">
+            No demo orders yet. Place one above, then reload to see it here.
+          </p>
+          <ol id="order-history" class="bag-items"></ol>
+          <button id="clear-history" class="text-button" type="button" disabled>
+            Clear demo history
+          </button>
           <p
-            id="bag-status"
-            class="bag-message"
+            id="history-status"
+            class="field-help"
             role="status"
             aria-live="polite"
-            aria-atomic="true"
-          >
-            Your demo bag is empty. Choose a size to try it.
-          </p>
-          <ul id="bag-items" class="bag-items"></ul>
-          <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
-          </button>
+          ></p>
           <p class="field-help">
-            The bag resets when this page reloads. There is no checkout.
+            History uses this browser's local storage. A different browser, a
+            private window, or clearing site data shows an empty list.
           </p>
         </div>
+      </section>
+
+      <section id="help" class="bag-section wrap" aria-labelledby="help-title">
+        <div>
+          <h2 id="help-title">Help</h2>
+          <p class="section-note">Details for a fictional business.</p>
+        </div>
+        <dl class="help-list">
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              hello@cottonfold.example (fictional address; messages are not
+              read).
+            </dd>
+          </div>
+          <div>
+            <dt>Delivery</dt>
+            <dd>
+              Fictional policy: free standard delivery in 5–7 business days, or
+              free campus pickup. Nothing ships from this demo.
+            </dd>
+          </div>
+          <div>
+            <dt>Returns</dt>
+            <dd>
+              Fictional policy: unworn tees can be returned within 30 days for a
+              different size. No real returns are accepted.
+            </dd>
+          </div>
+        </dl>
       </section>
     </main>
 
     <footer class="site-footer wrap">
       <p>Cotton Fold <span class="footer-separator"> / </span> Brand concept</p>
       <p class="footer-tagline">A gentle start to an everyday look.</p>
-      <a href="https://github.com/kaw393939/is117-brand-studio#readme"
-        >Project README <span aria-hidden="true">↗</span></a
+      <a href="https://github.com/mayumizurita/is117brand_studio#readme"
+        >Project README</a
       >
     </footer>
   </body>

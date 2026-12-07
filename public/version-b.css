@@ -1,0 +1,165 @@
+/* Version B: modernist route (after Josef Müller-Brockmann, Der Film, 1960).
+   Reuses styles.css components and changes only tokens and layout. */
+.version-b {
+  --color-paper: #faf8f5;
+  --color-ink: #2f2a27;
+  --color-muted: #625953;
+  --color-line: #ddd5cc;
+  --color-soft: #efe9e1;
+  --color-sage: #efe9e1;
+  --color-rule: #6f5f53;
+  --font-body: arial, helvetica, sans-serif;
+  --font-display: arial, helvetica, sans-serif;
+}
+
+.version-b .product-visual {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.version-b .shirt-image {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.version-b h1,
+.version-b h2 {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.version-b .button-primary,
+.version-b .choose-size-button,
+.version-b .order-summary,
+.version-b .confirmation,
+.version-b .quantity-input {
+  border-radius: 0;
+}
+
+.version-b .button-primary:hover {
+  background: var(--color-rule);
+  color: var(--color-white);
+}
+
+.step-indicator {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.step-indicator li {
+  flex: 1;
+  border-top: 3px solid var(--color-line);
+  padding-top: 0.4rem;
+  color: var(--color-muted);
+}
+
+.step-indicator li[aria-current="step"] {
+  border-top-color: var(--color-rule);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.step-heading {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+/* Version B polish: grid, rules and one red accent instead of pastel layers */
+.version-b .product-information h1 {
+  text-shadow: none;
+}
+
+.version-b .size-option span {
+  border-radius: 0;
+}
+
+.version-b .size-option input:checked + span {
+  box-shadow: inset 0 -4px 0 var(--color-rule);
+}
+
+.version-b .order-summary {
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-white);
+  box-shadow: none;
+}
+
+.version-b .add-button {
+  box-shadow: none;
+}
+
+.version-b .add-button:active {
+  transform: none;
+}
+
+.version-b .perk-list li {
+  border-radius: 0;
+  border-left: 3px solid var(--color-rule);
+  background: var(--color-white);
+}
+
+.version-b .help-list > *,
+.version-b .bag-items li {
+  border-radius: 0;
+}
+
+.version-b .starter-notice {
+  background: var(--color-soft);
+}
+
+.version-b .step-indicator li[aria-current="step"] {
+  background: var(--color-white);
+}
+
+/* Version B hero: copy on a calm wall, the morning light framed as a panel */
+.version-b .hero {
+  background: var(--color-soft);
+}
+
+.version-b .hero::before {
+  position: absolute;
+  inset: 2.5rem 3rem 2.5rem 56%;
+  background: url("assets/photos/morning-light.webp") center 35% / cover;
+  content: "";
+}
+
+.version-b .hero::after {
+  display: none;
+}
+
+.version-b .hero h1 {
+  max-width: 9ch;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.version-b .feature-strip {
+  border-radius: 0;
+  background: var(--color-white);
+}
+
+.version-b .feature-card {
+  border-top: 2px solid var(--color-ink);
+}
+
+@media (width <= 760px) {
+  .version-b .hero::before {
+    display: none;
+  }
+}

@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cotton Fold — Build A/B</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font:
+          1rem/1.65 Arial,
+          sans-serif;
+        color: #242329;
+        background: #fffcf7;
+        margin: 0;
+      }
+      main,
+      nav {
+        max-width: 64rem;
+        margin: auto;
+        padding: 1.5rem;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.25;
+      }
+      a {
+        color: #533485;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+      td,
+      th {
+        border: 1px solid #bcb4c5;
+        padding: 0.7rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      a:focus-visible {
+        outline: 3px solid #533485;
+        outline-offset: 3px;
+      }
+      @media (max-width: 600px) {
+        table,
+        tbody,
+        tr,
+        td,
+        th {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          margin-bottom: 1rem;
+        }
+        td {
+          overflow-wrap: anywhere;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Project navigation">
+      <a href="index.html">Storefront</a> ·
+      <a href="styleguide.html">Style guide</a> ·
+      <a href="research.html">Research</a> · <a href="plan.html">Plan</a> ·
+      <a href="version-b.html">Version B</a> ·
+      <a
+        href="https://github.com/mayumizurita/is117brand_studio/blob/main/SPEC.md#build-ab"
+        >T-shirt project record</a
+      >
+    </nav>
+    <main>
+      <h1>Build A/B — Cotton Fold</h1>
+      <p>
+        Built December 6, 2026 (America/New_York) from the
+        <a href="plan.html">Plan</a>.
+        <a href="build.html">Published build record</a>.
+      </p>
+      <p><strong>Build update</strong></p>
+      <ul>
+        <li>
+          <strong>Choice:</strong> Two working versions of the same store,
+          sharing one script, one stylesheet, one product record and one order
+          history. <strong>Launch version:</strong>
+          <em
+            >Not chosen yet. Learner decides after the classmate test below.</em
+          >
+        </li>
+        <li>
+          <strong>Evidence:</strong> Plan user stories US-1 to US-5; automated
+          browser checks below; screenshots in
+          <a
+            href="https://github.com/mayumizurita/is117brand_studio/tree/main/public/evidence/build"
+            >public/evidence/build</a
+          >.
+        </li>
+        <li>
+          <strong>Check:</strong> Same task in both versions: choose size M,
+          quantity 2, check the $56.00 total, place a demo order, reload, find
+          the reference and total in order history.
+        </li>
+        <li>
+          <strong>Result and next step:</strong> Both versions pass the
+          automated checks locally. Next: learner runs the published
+          save-and-reload check, then a classmate tries both versions without
+          coaching.
+        </li>
+      </ul>
+      <h2>Links</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Version A: one page</td>
+            <td>
+              <a href="https://mayumizurita.github.io/is117brand_studio/"
+                >mayumizurita.github.io/is117brand_studio/</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Version B: step by step</td>
+            <td>
+              <a
+                href="https://mayumizurita.github.io/is117brand_studio/version-b.html"
+                >mayumizurita.github.io/is117brand_studio/version-b.html</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Repository</td>
+            <td>
+              <a href="https://github.com/mayumizurita/is117brand_studio"
+                >github.com/mayumizurita/is117brand_studio</a
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Setup</td>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio#start-here"
+                >README → Start here</a
+              >: <code>npm ci</code>, then <code>npm run dev</code>, then open
+              <code>http://127.0.0.1:5173</code>.
+              <code>npm run check</code> runs every check.
+            </td>
+          </tr>
+          <tr>
+            <td>Shared code</td>
+            <td>
+              <a href="store.js">store.js</a> (state, total, validation, saving,
+              history), <a href="styles.css">styles.css</a>; Version B adds only
+              <a href="version-b.css">version-b.css</a>
+            </td>
+          </tr>
+          <tr>
+            <td>Tests</td>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/blob/main/tests/browser/store.spec.js"
+                >store.spec.js</a
+              >,
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/blob/main/tests/browser/studio.spec.js"
+                >studio.spec.js</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>What stays the same and what changes</h2>
+      <ul>
+        <li>
+          <strong>Same in both:</strong> the white tee, headline, copy, $28
+          fictional price, sizes S–XL, quantity 1–10, fit and care notes,
+          delivery choices, demo checkbox, confirmation, help section, and the
+          <code>cottonfold:orders</code> history. An order placed in A also
+          appears in B&#39;s history, because both read the same saved data.
+        </li>
+        <li>
+          <strong>Changes:</strong> Version A shows size, fit notes, quantity,
+          live total and checkout on one page, in the postmodern pastel look.
+          Version B splits the same fields into three steps (size and quantity →
+          review → checkout) with a step indicator, in the modernist look from
+          the <a href="explorations/modernist.html">modernist exploration</a>.
+          It hides the fit notes behind a toggle to keep step 1 short.
+        </li>
+        <li>
+          <strong>Limit:</strong> layout and look both change, so this is a
+          combined design comparison, not an isolated experiment. A preference
+          does not prove sales.
+        </li>
+      </ul>
+      <h2>How it works</h2>
+      <p>
+        When the shopper picks a size or types a quantity,
+        <code>store.js</code> updates its <code>state</code> object and
+        re-renders the order summary, so the total changes right away (2 × $28 =
+        $56.00). A quantity outside 1–10, or one that is not a whole number,
+        shows “Enter a whole number from 1 to 10” and the total keeps its last
+        valid value. Placing the order checks four required inputs: size,
+        quantity, delivery and the demo box. The first missing one gets focus
+        and an error message, and nothing is saved. A valid order gets a
+        reference such as <code>CF-20261207-6DV9</code> and is added to the
+        <code>cottonfold:orders</code> array with
+        <code>localStorage.setItem</code>. On every page load, the script reads
+        that array back with <code>JSON.parse</code> and lists each reference
+        and total under “Your demo orders.” Broken saved data shows an empty
+        list instead of an error. “Clear demo history” runs
+        <code>localStorage.removeItem</code>.
+      </p>
+      <p>
+        <strong>Saved per order:</strong> reference, size, quantity, unit price,
+        total, delivery choice, version (A or B) and time. No name, email,
+        address or card. This is three more fields than the plan listed (unit
+        price, delivery and version). They were added so the history can show
+        which version placed each order.
+      </p>
+      <h2>Design revisions (December 6–7)</h2>
+      <ol>
+        <li>
+          <strong>“Very plain” → soft look (Dec. 6):</strong> the learner shared
+          two reference photos and chose to soften both versions and use the
+          photos (decision card).
+        </li>
+        <li>
+          <strong
+            >Full redesign around the photos and research (Dec. 7):</strong
+          >
+          the learner asked for a website built from the reference images and
+          research, then chose the defaults offered: mood “soft morning light,
+          clean cotton,” a full-width photo hero, and the Fraunces font. The
+          learner supplied a realistic shirt image to replace the illustration.
+        </li>
+      </ol>
+      <p>What changed:</p>
+      <ul>
+        <li>
+          <strong>Hero (both):</strong> a full-width morning-light photo with
+          the headline “Plain white, made for every day.” Version A uses one
+          slow light sweep on load (turned off for reduced-motion settings).
+          Version B shows the same light as a framed panel beside a bold
+          sans-serif headline.
+        </li>
+        <li>
+          <strong>Product image:</strong> a realistic white tee on a wooden
+          hanger replaces the cartoon SVG, labeled on the page as an
+          AI-generated concept image.
+        </li>
+        <li>
+          <strong>Type and color:</strong> Fraunces (soft axis) for headings
+          with Trebuchet MS for body text in A; Arial throughout in B. The
+          palette moved to cotton white, sunlit sand and dusty pastels via the
+          shared <code>--color-*</code> tokens, so the live style guide updates
+          too.
+        </li>
+        <li>
+          <strong>Research cues kept:</strong> fit and care notes next to the
+          sizes, a labeled fictional price, demo-only checkout and fictional
+          policies.
+        </li>
+        <li>
+          <strong>Removed:</strong> hard offset shadows, tilted cards,
+          decorative 01/02/03 numbers on non-sequential points, and arrow glyphs
+          on buttons.
+        </li>
+      </ul>
+      <p><strong>Image and font permissions</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Source</th>
+            <th>Permission / label</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a href="assets/photos/morning-light.webp">morning-light.webp</a>
+            </td>
+            <td>
+              Unsplash, photo ID
+              <code>photo-1529047033375-f402d3da24ca</code> (learner confirmed
+              Unsplash)
+            </td>
+            <td>Unsplash License: free use, attribution not required</td>
+          </tr>
+          <tr>
+            <td>
+              <a href="assets/photos/satin.webp">satin.webp</a> (confirmation
+              background)
+            </td>
+            <td>
+              Unsplash, photo ID
+              <code>photo-1594734415578-00fc9540929b</code> (learner confirmed
+              Unsplash)
+            </td>
+            <td>Unsplash License: free use, attribution not required</td>
+          </tr>
+          <tr>
+            <td><a href="assets/photos/white-tee.webp">white-tee.webp</a></td>
+            <td>Generated by the learner with ChatGPT</td>
+            <td>
+              Labeled on the page as “AI-generated concept image, not a photo of
+              real stock”
+            </td>
+          </tr>
+          <tr>
+            <td>Fraunces font</td>
+            <td>Google Fonts</td>
+            <td>SIL Open Font License</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Known limit:</strong> the shirt image is concept art, and
+        fabric, measurements and policies are classroom assumptions.
+      </p>
+      <h2>Check results</h2>
+      <p>
+        Automated checks run by the AI on December 6 against the local server
+        (<code>node server.mjs</code>) in Chromium. CI repeats them on every
+        push.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Story / check</th>
+            <th>Input</th>
+            <th>Expected</th>
+            <th>Version A</th>
+            <th>Version B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>US-1 no size</td>
+            <td>Place order (A) or Continue (B) with no size</td>
+            <td>“Choose a size” error, focus on S, nothing saved</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-2 total</td>
+            <td>M, quantity 2, then 3</td>
+            <td>$56.00, then $84.00</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-2 invalid quantity</td>
+            <td>0, 11, empty</td>
+            <td>Error shown; total stays $84.00</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-3 checkout inputs</td>
+            <td>M × 2, no delivery, demo box unticked</td>
+            <td>Two errors; no confirmation; nothing saved</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-3 + US-4 order and reload</td>
+            <td>M × 2, standard delivery, demo box, place order, reload</td>
+            <td>
+              Reference <code>CF-YYYYMMDD-XXXX</code> and $56.00 in history
+              after reload; clear empties it
+            </td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-4 broken data</td>
+            <td><code>cottonfold:orders</code> set to invalid JSON, reload</td>
+            <td>Empty history, no page error</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-5 help</td>
+            <td>Header → Help</td>
+            <td>Contact, delivery and returns shown</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>Keyboard</td>
+            <td>
+              Space/arrows for size, ArrowUp for quantity, Enter for buttons
+            </td>
+            <td>Order placed; focus moves to confirmation</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>Phone width</td>
+            <td>375px</td>
+            <td>No sideways scrolling</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>Automated accessibility</td>
+            <td>axe WCAG 2.1 AA scan</td>
+            <td>No violations</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>Shared history</td>
+            <td>Order in A, open B</td>
+            <td>B lists the Version A order</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Full run: format, lint and 7 server tests passed; 26 browser tests
+        passed (both store versions plus page checks for every store page and
+        this build record). A passing axe scan is not full accessibility proof.
+      </p>
+      <p>
+        <strong
+          >Local save-and-reload example (AI run, local server, not the
+          published site):</strong
+        >
+        Version B, size M × 2, reference <code>CF-20261207-6DV9</code>, total
+        $56.00, still listed after reload (<a
+          href="evidence/build/version-b-history-after-reload.png"
+          >screenshot</a
+        >).
+      </p>
+      <p>
+        <strong
+          >Published save-and-reload check (learner to run on GitHub
+          Pages):</strong
+        >
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Published link</th>
+            <th>Reference</th>
+            <th>Total</th>
+            <th>After reload in the same browser</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A</td>
+            <td><em>Not run yet</em></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>B</td>
+            <td><em>Not run yet</em></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Manual checks (learner):</strong> phone, real device:
+        <em>Not run yet</em> · keyboard only (Tab, Shift+Tab, Enter, Space):
+        <em>Not run yet</em>
+      </p>
+      <h2>Screenshots</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Version A: one page</th>
+            <th>Version B: step by step</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <img
+                src="evidence/build/version-a-desktop.png"
+                alt="Version A desktop: pastel one-page store with size, quantity, order summary and checkout together"
+              />
+            </td>
+            <td>
+              <img
+                src="evidence/build/version-b-desktop.png"
+                alt="Version B desktop: modernist store showing step 1 of 3, size and quantity"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img
+                src="evidence/build/version-a-phone.png"
+                alt="Version A at phone width"
+              />
+            </td>
+            <td>
+              <img
+                src="evidence/build/version-b-phone.png"
+                alt="Version B at phone width"
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Classmate test (no coaching)</h2>
+      <p>
+        Requested in
+        <a href="https://github.com/mayumizurita/is117brand_studio/issues/6"
+          >issue #6</a
+        >.
+      </p>
+      <p>
+        <strong>Task given:</strong> “Buy one white tee in size M, quantity 2,
+        using the demo checkout. Then tell me the order reference.” Same task in
+        both versions; record observations before explaining anything.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Version A</th>
+            <th>Version B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reviewer and date</td>
+            <td><em>Not run yet</em></td>
+            <td><em>Not run yet</em></td>
+          </tr>
+          <tr>
+            <td>Reached confirmation without help?</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Quantity and total they ended with</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Where they hesitated or got stuck</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>What they said</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Launch choice:</strong> <em>Not chosen yet.</em> Learner picks A
+        or B after the classmate test and explains why, using what the classmate
+        did.
+      </p>
+      <h2>GitHub feedback log</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feedback (issue, reviewer)</th>
+            <th>Decision: fix / investigate / save for later / decline</th>
+            <th>Why</th>
+            <th>Commit or PR</th>
+            <th>Reviewer retried?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>None received yet</em></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
