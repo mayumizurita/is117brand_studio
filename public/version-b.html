@@ -96,17 +96,143 @@
       </section>
 
       <section class="product-section wrap" aria-labelledby="product-title">
-        <figure class="product-visual">
-          <img
-            class="shirt-image"
-            src="assets/photos/white-tee.webp"
-            alt="Plain white crew-neck T-shirt on a wooden hanger"
-            width="819"
-            height="1024"
-            fetchpriority="high"
-          />
+        <figure class="product-visual gallery" aria-label="Product photos">
+          <div class="gallery-frame">
+            <ul
+              class="gallery-track"
+              tabindex="0"
+              aria-label="Product photos, scroll sideways to see all 3"
+              data-gallery-track
+            >
+              <li class="gallery-slide" id="photo-1">
+                <img
+                  class="shirt-image"
+                  src="assets/photos/white-tee.webp"
+                  alt="Plain white crew-neck T-shirt on a wooden hanger"
+                  width="819"
+                  height="1024"
+                  fetchpriority="high"
+                />
+              </li>
+              <li class="gallery-slide" id="photo-2">
+                <img
+                  class="shirt-image"
+                  src="assets/photos/tee-worn.webp"
+                  alt="Model wearing the plain white crew-neck T-shirt with light blue jeans"
+                  width="825"
+                  height="1100"
+                  loading="lazy"
+                />
+              </li>
+              <li class="gallery-slide" id="photo-3">
+                <img
+                  class="shirt-image"
+                  src="assets/photos/tee-neckline.webp"
+                  alt="Close-up of the crew neckline and fabric"
+                  width="1100"
+                  height="733"
+                  loading="lazy"
+                />
+              </li>
+            </ul>
+            <button
+              class="gallery-arrow gallery-prev"
+              type="button"
+              data-gallery-step="-1"
+              aria-label="Previous photo"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M15 5l-7 7 7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              class="gallery-arrow gallery-next"
+              type="button"
+              data-gallery-step="1"
+              aria-label="Next photo"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M9 5l7 7-7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="gallery-bar">
+            <div class="gallery-thumbs">
+              <button
+                class="gallery-thumb"
+                type="button"
+                data-gallery-go="0"
+                aria-label="Photo 1 of 3: On a hanger"
+                aria-current="true"
+              >
+                <img
+                  src="assets/photos/white-tee.webp"
+                  alt=""
+                  width="56"
+                  height="70"
+                  loading="lazy"
+                /></button
+              ><button
+                class="gallery-thumb"
+                type="button"
+                data-gallery-go="1"
+                aria-label="Photo 2 of 3: Worn"
+              >
+                <img
+                  src="assets/photos/tee-worn.webp"
+                  alt=""
+                  width="56"
+                  height="70"
+                  loading="lazy"
+                /></button
+              ><button
+                class="gallery-thumb"
+                type="button"
+                data-gallery-go="2"
+                aria-label="Photo 3 of 3: Neckline close-up"
+              >
+                <img
+                  src="assets/photos/tee-neckline.webp"
+                  alt=""
+                  width="56"
+                  height="70"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+            <p class="gallery-count" aria-live="polite" data-gallery-count>
+              Photo 1 of 3
+            </p>
+          </div>
           <figcaption class="image-note">
-            AI-generated concept image, not a photo of real stock.
+            AI-generated concept images, not photos of real stock or a real
+            model.
           </figcaption>
         </figure>
         <div class="product-information">

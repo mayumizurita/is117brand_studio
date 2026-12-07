@@ -258,6 +258,67 @@
     $("#clear-history").disabled = orders.length === 0;
   };
 
+  // Component: product photo gallery. Swipe or scroll sideways, or use the arrows and thumbnails.
+  const setUpGallery = () => {
+    const track = $("[data-gallery-track]");
+    if (!track) return;
+    const slides = Array.from(track.children);
+    const thumbs = $$("[data-gallery-go]");
+    const prev = $('[data-gallery-step="-1"]');
+    const next = $('[data-gallery-step="1"]');
+    const count = $("[data-gallery-count]");
+    let current = 0;
+    // While an arrow or thumbnail scroll is moving, ignore the in-between positions.
+    let pending = null;
+    let pendingTimer;
+
+    const show = (index) => {
+      current = index;
+      thumbs.forEach((thumb, i) => {
+        if (i === index) thumb.setAttribute("aria-current", "true");
+        else thumb.removeAttribute("aria-current");
+      });
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      count.textContent = `Photo ${index + 1} of ${slides.length}`;
+    };
+
+    const goTo = (index) => {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      pending = target;
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => {
+        pending = null;
+      }, 1000);
+      track.scrollTo({ left: target * track.clientWidth });
+      show(target);
+    };
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        if (pending !== null) {
+          if (index === pending) pending = null;
+          return;
+        }
+        if (index !== current) show(index);
+      },
+      { passive: true },
+    );
+    [prev, next].forEach((button) =>
+      button.addEventListener("click", () =>
+        goTo(current + Number(button.dataset.galleryStep)),
+      ),
+    );
+    thumbs.forEach((thumb) =>
+      thumb.addEventListener("click", () =>
+        goTo(Number(thumb.dataset.galleryGo)),
+      ),
+    );
+    show(0);
+  };
+
   // Dialogs: the bag side panel and the size guide.
   const cartDrawer = $("#cart-drawer");
   const sizeGuide = $("#size-guide");
@@ -467,6 +528,7 @@
     else form.querySelector('input[name="size"]').focus();
   });
 
+  setUpGallery();
   renderPick();
   renderBag();
   renderHistory();
