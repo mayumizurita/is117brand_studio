@@ -185,19 +185,33 @@ Built December 6, 2026 (America/New_York) from the [Plan](#plan). [Published bui
 
 ### How it works
 
-When the shopper picks a size or types a quantity, `store.js` updates its `state` object and re-renders the order summary, so the total changes right away (2 × $28 = $56.00). A quantity outside 1–10, or one that is not a whole number, shows “Enter a whole number from 1 to 10” and the total keeps its last valid value. Placing the order checks four required inputs: size, quantity, delivery and the demo box. The first missing one gets focus and an error message, and nothing is saved. A valid order gets a reference such as `CF-20261206-72GH` and is added to the `cottonfold:orders` array with `localStorage.setItem`. On every page load, the script reads that array back with `JSON.parse` and lists each reference and total under “Your demo orders.” Broken saved data shows an empty list instead of an error. “Clear demo history” runs `localStorage.removeItem`.
+When the shopper picks a size or types a quantity, `store.js` updates its `state` object and re-renders the order summary, so the total changes right away (2 × $28 = $56.00). A quantity outside 1–10, or one that is not a whole number, shows “Enter a whole number from 1 to 10” and the total keeps its last valid value. Placing the order checks four required inputs: size, quantity, delivery and the demo box. The first missing one gets focus and an error message, and nothing is saved. A valid order gets a reference such as `CF-20261207-6DV9` and is added to the `cottonfold:orders` array with `localStorage.setItem`. On every page load, the script reads that array back with `JSON.parse` and lists each reference and total under “Your demo orders.” Broken saved data shows an empty list instead of an error. “Clear demo history” runs `localStorage.removeItem`.
 
 **Saved per order:** reference, size, quantity, unit price, total, delivery choice, version (A or B) and time. No name, email, address or card. This is three more fields than the plan listed (unit price, delivery and version). They were added so the history can show which version placed each order.
 
-### Design revision: soft look (December 6)
+### Design revisions (December 6–7)
 
-After the first build, the learner said both versions looked “very plain” and then asked for “more of a soft look,” sharing two reference photos. The learner chose to soften both versions and use the photos (decision card, December 6).
+1. **“Very plain” → soft look (Dec. 6):** the learner shared two reference photos and chose to soften both versions and use the photos (decision card).
+2. **Full redesign around the photos and research (Dec. 7):** the learner asked for a website built from the reference images and research, then chose the defaults offered: mood “soft morning light, clean cotton,” a full-width photo hero, and the Fraunces font. The learner supplied a realistic shirt image to replace the illustration.
 
-- **Version A:** warm cream and sand palette with dustier blush, lilac and sage; blurred soft shadows instead of hard offset ones; no tilted cards; white-satin photo behind the shirt; morning-light photo faded behind the “Why Cotton Fold” section.
-- **Version B:** the same warm palette and photos, kept as a square-edged grid with a muted clay accent instead of red.
-- **Shared tokens changed:** `--color-*` values in [styles.css](public/styles.css), so the live style guide updates too.
-- **Images:** [satin.webp](public/assets/photos/satin.webp) and [morning-light.webp](public/assets/photos/morning-light.webp), supplied by the learner. File names match Unsplash photo IDs `photo-1594734415578-00fc9540929b` and `photo-1529047033375-f402d3da24ca`. **Source and license: pending learner confirmation.** The Unsplash License allows free use without attribution, but the exact source should be confirmed before launch.
-- **Check:** all 26 browser tests, including the axe color-contrast scan, still pass after the change.
+What changed:
+
+- **Hero (both):** a full-width morning-light photo with the headline “Plain white, made for every day.” Version A uses one slow light sweep on load (turned off for reduced-motion settings). Version B shows the same light as a framed panel beside a bold sans-serif headline.
+- **Product image:** a realistic white tee on a wooden hanger replaces the cartoon SVG, labeled on the page as an AI-generated concept image.
+- **Type and color:** Fraunces (soft axis) for headings with Trebuchet MS for body text in A; Arial throughout in B. The palette moved to cotton white, sunlit sand and dusty pastels via the shared `--color-*` tokens, so the live style guide updates too.
+- **Research cues kept:** fit and care notes next to the sizes, a labeled fictional price, demo-only checkout and fictional policies.
+- **Removed:** hard offset shadows, tilted cards, decorative 01/02/03 numbers on non-sequential points, and arrow glyphs on buttons.
+
+**Image and font permissions**
+
+| Asset                                                                   | Source                                                                             | Permission / label                                                             |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [morning-light.webp](public/assets/photos/morning-light.webp)           | Unsplash, photo ID `photo-1529047033375-f402d3da24ca` (learner confirmed Unsplash) | Unsplash License: free use, attribution not required                           |
+| [satin.webp](public/assets/photos/satin.webp) (confirmation background) | Unsplash, photo ID `photo-1594734415578-00fc9540929b` (learner confirmed Unsplash) | Unsplash License: free use, attribution not required                           |
+| [white-tee.webp](public/assets/photos/white-tee.webp)                   | Generated by the learner with ChatGPT                                              | Labeled on the page as “AI-generated concept image, not a photo of real stock” |
+| Fraunces font                                                           | Google Fonts                                                                       | SIL Open Font License                                                          |
+
+**Known limit:** the shirt image is concept art, and fabric, measurements and policies are classroom assumptions.
 
 ### Check results
 
@@ -219,7 +233,7 @@ Automated checks run by the AI on December 6 against the local server (`node ser
 
 Full run: format, lint and 7 server tests passed; 26 browser tests passed (both store versions plus page checks for every store page and this build record). A passing axe scan is not full accessibility proof.
 
-**Local save-and-reload example (AI run, local server, not the published site):** Version B, size M × 2, reference `CF-20261206-72GH`, total $56.00, still listed after reload ([screenshot](public/evidence/build/version-b-history-after-reload.png)).
+**Local save-and-reload example (AI run, local server, not the published site):** Version B, size M × 2, reference `CF-20261207-6DV9`, total $56.00, still listed after reload ([screenshot](public/evidence/build/version-b-history-after-reload.png)).
 
 **Published save-and-reload check (learner to run on GitHub Pages):**
 

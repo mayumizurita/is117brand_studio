@@ -136,8 +136,8 @@
         reference.className = "history-reference";
         reference.textContent = order.reference;
         const details = document.createElement("span");
-        details.textContent = ` · Size ${order.size} × ${order.quantity} · ${money(order.total)} · Version ${order.version ?? "?"} · ${formatDate(order.placedAt)}`;
-        item.append(reference, details);
+        details.textContent = `Size ${order.size}, quantity ${order.quantity}, ${money(order.total)}. Placed in Version ${order.version ?? "?"} on ${formatDate(order.placedAt)}.`;
+        item.append(reference, document.createElement("br"), details);
         list.append(item);
       });
     $("#history-empty").hidden = orders.length > 0;
@@ -219,7 +219,7 @@
     const saved = saveOrders([...loadOrders(), order]);
     $("#confirm-reference").textContent = order.reference;
     $("#confirm-summary").textContent =
-      `Size ${order.size} × ${order.quantity} · ${DELIVERY[order.delivery]}`;
+      `Size ${order.size}, quantity ${order.quantity}. ${DELIVERY[order.delivery]}`;
     $("#confirm-total").textContent = money(order.total);
     $("#confirm-storage").textContent = saved
       ? "Saved in this browser's order history. Reload the page to check that it is still there."

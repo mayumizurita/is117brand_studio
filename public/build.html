@@ -216,7 +216,7 @@
         valid value. Placing the order checks four required inputs: size,
         quantity, delivery and the demo box. The first missing one gets focus
         and an error message, and nothing is saved. A valid order gets a
-        reference such as <code>CF-20261206-72GH</code> and is added to the
+        reference such as <code>CF-20261207-6DV9</code> and is added to the
         <code>cottonfold:orders</code> array with
         <code>localStorage.setItem</code>. On every page load, the script reads
         that array back with <code>JSON.parse</code> and lists each reference
@@ -231,45 +231,107 @@
         price, delivery and version). They were added so the history can show
         which version placed each order.
       </p>
-      <h2>Design revision: soft look (December 6)</h2>
-      <p>
-        After the first build, the learner said both versions looked “very
-        plain” and then asked for “more of a soft look,” sharing two reference
-        photos. The learner chose to soften both versions and use the photos
-        (decision card, December 6).
-      </p>
+      <h2>Design revisions (December 6–7)</h2>
+      <ol>
+        <li>
+          <strong>“Very plain” → soft look (Dec. 6):</strong> the learner shared
+          two reference photos and chose to soften both versions and use the
+          photos (decision card).
+        </li>
+        <li>
+          <strong
+            >Full redesign around the photos and research (Dec. 7):</strong
+          >
+          the learner asked for a website built from the reference images and
+          research, then chose the defaults offered: mood “soft morning light,
+          clean cotton,” a full-width photo hero, and the Fraunces font. The
+          learner supplied a realistic shirt image to replace the illustration.
+        </li>
+      </ol>
+      <p>What changed:</p>
       <ul>
         <li>
-          <strong>Version A:</strong> warm cream and sand palette with dustier
-          blush, lilac and sage; blurred soft shadows instead of hard offset
-          ones; no tilted cards; white-satin photo behind the shirt;
-          morning-light photo faded behind the “Why Cotton Fold” section.
+          <strong>Hero (both):</strong> a full-width morning-light photo with
+          the headline “Plain white, made for every day.” Version A uses one
+          slow light sweep on load (turned off for reduced-motion settings).
+          Version B shows the same light as a framed panel beside a bold
+          sans-serif headline.
         </li>
         <li>
-          <strong>Version B:</strong> the same warm palette and photos, kept as
-          a square-edged grid with a muted clay accent instead of red.
+          <strong>Product image:</strong> a realistic white tee on a wooden
+          hanger replaces the cartoon SVG, labeled on the page as an
+          AI-generated concept image.
         </li>
         <li>
-          <strong>Shared tokens changed:</strong> <code>--color-*</code> values
-          in <a href="styles.css">styles.css</a>, so the live style guide
-          updates too.
+          <strong>Type and color:</strong> Fraunces (soft axis) for headings
+          with Trebuchet MS for body text in A; Arial throughout in B. The
+          palette moved to cotton white, sunlit sand and dusty pastels via the
+          shared <code>--color-*</code> tokens, so the live style guide updates
+          too.
         </li>
         <li>
-          <strong>Images:</strong>
-          <a href="assets/photos/satin.webp">satin.webp</a> and
-          <a href="assets/photos/morning-light.webp">morning-light.webp</a>,
-          supplied by the learner. File names match Unsplash photo IDs
-          <code>photo-1594734415578-00fc9540929b</code> and
-          <code>photo-1529047033375-f402d3da24ca</code>.
-          <strong>Source and license: pending learner confirmation.</strong> The
-          Unsplash License allows free use without attribution, but the exact
-          source should be confirmed before launch.
+          <strong>Research cues kept:</strong> fit and care notes next to the
+          sizes, a labeled fictional price, demo-only checkout and fictional
+          policies.
         </li>
         <li>
-          <strong>Check:</strong> all 26 browser tests, including the axe
-          color-contrast scan, still pass after the change.
+          <strong>Removed:</strong> hard offset shadows, tilted cards,
+          decorative 01/02/03 numbers on non-sequential points, and arrow glyphs
+          on buttons.
         </li>
       </ul>
+      <p><strong>Image and font permissions</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Source</th>
+            <th>Permission / label</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a href="assets/photos/morning-light.webp">morning-light.webp</a>
+            </td>
+            <td>
+              Unsplash, photo ID
+              <code>photo-1529047033375-f402d3da24ca</code> (learner confirmed
+              Unsplash)
+            </td>
+            <td>Unsplash License: free use, attribution not required</td>
+          </tr>
+          <tr>
+            <td>
+              <a href="assets/photos/satin.webp">satin.webp</a> (confirmation
+              background)
+            </td>
+            <td>
+              Unsplash, photo ID
+              <code>photo-1594734415578-00fc9540929b</code> (learner confirmed
+              Unsplash)
+            </td>
+            <td>Unsplash License: free use, attribution not required</td>
+          </tr>
+          <tr>
+            <td><a href="assets/photos/white-tee.webp">white-tee.webp</a></td>
+            <td>Generated by the learner with ChatGPT</td>
+            <td>
+              Labeled on the page as “AI-generated concept image, not a photo of
+              real stock”
+            </td>
+          </tr>
+          <tr>
+            <td>Fraunces font</td>
+            <td>Google Fonts</td>
+            <td>SIL Open Font License</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Known limit:</strong> the shirt image is concept art, and
+        fabric, measurements and policies are classroom assumptions.
+      </p>
       <h2>Check results</h2>
       <p>
         Automated checks run by the AI on December 6 against the local server
@@ -381,7 +443,7 @@
           >Local save-and-reload example (AI run, local server, not the
           published site):</strong
         >
-        Version B, size M × 2, reference <code>CF-20261206-72GH</code>, total
+        Version B, size M × 2, reference <code>CF-20261207-6DV9</code>, total
         $56.00, still listed after reload (<a
           href="evidence/build/version-b-history-after-reload.png"
           >screenshot</a

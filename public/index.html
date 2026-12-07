@@ -9,6 +9,12 @@
     />
     <title>Cotton Fold | Easy everyday white tee for students</title>
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&amp;display=swap"
+    />
     <link rel="stylesheet" href="styles.css" />
     <script src="store.js" defer></script>
   </head>
@@ -16,9 +22,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <aside class="starter-notice" aria-label="Brand note">
       <span><strong>Cotton Fold.</strong> Easy, from the start.</span>
-      <a href="styleguide.html"
-        >Style guide <span aria-hidden="true">↗</span></a
-      >
+      <a href="styleguide.html">Style guide</a>
     </aside>
     <header class="site-header wrap">
       <a
@@ -43,44 +47,46 @@
     </header>
 
     <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy wrap">
+          <h1 id="hero-title">Plain white, made for every day</h1>
+          <p class="hero-intro">
+            Easy, from the start. A soft white tee for slow mornings and quick
+            ones.
+          </p>
+          <a class="button button-primary hero-action" href="#order-form"
+            >Choose your size</a
+          >
+        </div>
+      </section>
+
       <section class="product-section wrap" aria-labelledby="product-title">
-        <div class="product-visual">
-          <div class="visual-label">
-            <span>001 / Cotton Fold</span><span>White tee / demo</span>
-          </div>
+        <figure class="product-visual">
           <img
             class="shirt-image"
-            src="assets/white-shirt.svg"
-            alt="Plain white, unbranded short-sleeved T-shirt"
-            width="800"
-            height="880"
+            src="assets/photos/white-tee.webp"
+            alt="Plain white crew-neck T-shirt on a wooden hanger"
+            width="819"
+            height="1024"
             fetchpriority="high"
           />
-          <div class="image-caption">
-            <span>A white tee for easy days.</span
-            ><span aria-hidden="true">↙</span>
-          </div>
-        </div>
+          <figcaption class="image-note">
+            AI-generated concept image, not a photo of real stock.
+          </figcaption>
+        </figure>
         <div class="product-information">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Cotton Fold /
-            Version A, one page
-          </p>
-          <h1 id="product-title">Plain white,<br />made for every day</h1>
-          <p class="product-intro">Easy, from the start.</p>
-          <p class="muted product-description">
-            A simple white tee for easy days and quick mornings.
+          <p class="version-note">Version A: everything on one page</p>
+          <h2 id="product-title" class="product-name">
+            The everyday white tee
+          </h2>
+          <p class="product-description">
+            One plain white tee for class days and quick mornings. Fit and care
+            notes sit next to the sizes.
           </p>
           <div class="price-row">
             <p class="price">$28 <span>USD</span></p>
             <span class="micro-label">Fictional demo price</span>
           </div>
-          <a
-            class="button button-secondary choose-size-button"
-            href="#order-form"
-          >
-            Choose your size <span aria-hidden="true">&#8595;</span>
-          </a>
           <form id="order-form" class="product-form" novalidate>
             <fieldset aria-describedby="size-help size-error">
               <legend>1. Choose a size</legend>
@@ -212,7 +218,7 @@
             </div>
 
             <button class="button button-primary add-button" type="submit">
-              Place demo order <span aria-hidden="true">↗</span>
+              Place demo order
             </button>
             <ul class="perk-list">
               <li>Free measuring guide, no signup</li>
@@ -275,12 +281,10 @@
 
       <section class="feature-strip wrap" aria-labelledby="why-title">
         <div class="feature-intro">
-          <p class="eyebrow">Why Cotton Fold</p>
-          <h2 id="why-title">A tee that keeps it simple.</h2>
+          <h2 id="why-title">A tee that keeps it simple</h2>
         </div>
         <ul class="feature-cards">
           <li class="feature-card">
-            <span class="feature-number" aria-hidden="true">01</span>
             <h3>Fit notes beside every size</h3>
             <p>
               Measuring steps sit right next to the size buttons, so you can
@@ -288,7 +292,6 @@
             </p>
           </li>
           <li class="feature-card">
-            <span class="feature-number" aria-hidden="true">02</span>
             <h3>Easy, from the start</h3>
             <p>
               One plain white tee. Pick a size and quantity, see the total, and
@@ -296,7 +299,6 @@
             </p>
           </li>
           <li class="feature-card">
-            <span class="feature-number" aria-hidden="true">03</span>
             <h3>An honest demo</h3>
             <p>
               Prices, delivery and returns are fictional and labeled. No payment
@@ -312,8 +314,8 @@
         aria-labelledby="history-title"
       >
         <div>
-          <p class="eyebrow">Saved in this browser</p>
-          <h2 id="history-title">Your demo orders.</h2>
+          <h2 id="history-title">Your demo orders</h2>
+          <p class="section-note">Saved in this browser only.</p>
         </div>
         <div class="bag-details">
           <p id="history-empty" class="bag-message">
@@ -338,8 +340,8 @@
 
       <section id="help" class="bag-section wrap" aria-labelledby="help-title">
         <div>
-          <p class="eyebrow">Fictional business details</p>
-          <h2 id="help-title">Help.</h2>
+          <h2 id="help-title">Help</h2>
+          <p class="section-note">Details for a fictional business.</p>
         </div>
         <dl class="help-list">
           <div>
@@ -371,7 +373,7 @@
       <p>Cotton Fold <span class="footer-separator"> / </span> Brand concept</p>
       <p class="footer-tagline">A gentle start to an everyday look.</p>
       <a href="https://github.com/mayumizurita/is117brand_studio#readme"
-        >Project README <span aria-hidden="true">↗</span></a
+        >Project README</a
       >
     </footer>
   </body>

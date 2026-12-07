@@ -93,7 +93,7 @@ for (const version of versions) {
       const saved = page.locator("#order-history li").first();
       await expect(saved).toContainText(reference);
       await expect(saved).toContainText("$56.00");
-      await expect(saved).toContainText("Size M × 2");
+      await expect(saved).toContainText("Size M, quantity 2");
 
       await page.getByRole("button", { name: "Clear demo history" }).click();
       await expect(page.locator("#order-history li")).toHaveCount(0);

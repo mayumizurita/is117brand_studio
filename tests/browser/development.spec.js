@@ -77,12 +77,13 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       "saved-js",
     );
 
-    await save("assets/white-shirt.svg", (svg) =>
+    await save("assets/cotton-fold-logo.svg", (svg) =>
       svg.replace("<svg ", '<svg width="123" height="123" '),
     );
-    await expect(
-      page.locator('img[src="assets/white-shirt.svg"]'),
-    ).toHaveJSProperty("naturalWidth", 123);
+    await expect(page.locator("img.wordmark")).toHaveJSProperty(
+      "naturalWidth",
+      123,
+    );
 
     await expect(plain).toHaveTitle(originalTitle);
     await expect(plain.locator('script[src="/__dev/reload.js"]')).toHaveCount(
