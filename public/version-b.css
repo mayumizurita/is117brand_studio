@@ -163,3 +163,17 @@
     display: none;
   }
 }
+
+.version-b .cart-button,
+.version-b .cart-close,
+.version-b .stepper,
+.version-b .stepper button,
+.version-b .size-dialog,
+.version-b .cart-image {
+  border-radius: 0;
+}
+
+.version-b .cart-count {
+  border-radius: 0;
+  background: var(--color-rule);
+}

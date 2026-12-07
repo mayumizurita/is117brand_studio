@@ -105,8 +105,9 @@
         </li>
         <li>
           <strong>Check:</strong> Same task in both versions: choose size M,
-          quantity 2, check the $56.00 total, place a demo order, reload, find
-          the reference and total in order history.
+          quantity 2, add it to the bag, check the $56.00 total in the bag
+          panel, place a demo order, reload, find the reference and total in
+          order history.
         </li>
         <li>
           <strong>Result and next step:</strong> Both versions pass the
@@ -187,18 +188,21 @@
       <ul>
         <li>
           <strong>Same in both:</strong> the white tee, headline, copy, $28
-          fictional price, sizes S–XL, quantity 1–10, fit and care notes,
-          delivery choices, demo checkbox, confirmation, help section, and the
-          <code>cottonfold:orders</code> history. An order placed in A also
-          appears in B&#39;s history, because both read the same saved data.
+          fictional price, sizes XS–XL, quantity 1–10 per size, size guide, bag
+          icon and side panel, fit and care notes, delivery choices, demo
+          checkbox, confirmation, help section, and the
+          <code>cottonfold:orders</code> history and
+          <code>cottonfold:bag</code> bag. An order or bag item added in A also
+          appears in B, because both read the same saved data.
         </li>
         <li>
           <strong>Changes:</strong> Version A shows size, fit notes, quantity,
-          live total and checkout on one page, in the postmodern pastel look.
+          add to bag and checkout on one page, in the postmodern pastel look.
           Version B splits the same fields into three steps (size and quantity →
-          review → checkout) with a step indicator, in the modernist look from
-          the <a href="explorations/modernist.html">modernist exploration</a>.
-          It hides the fit notes behind a toggle to keep step 1 short.
+          review bag → checkout) with a step indicator, in the modernist look
+          from the
+          <a href="explorations/modernist.html">modernist exploration</a>. It
+          hides the fit notes behind a toggle to keep step 1 short.
         </li>
         <li>
           <strong>Limit:</strong> layout and look both change, so this is a
@@ -208,28 +212,35 @@
       </ul>
       <h2>How it works</h2>
       <p>
-        When the shopper picks a size or types a quantity,
-        <code>store.js</code> updates its <code>state</code> object and
-        re-renders the order summary, so the total changes right away (2 × $28 =
-        $56.00). A quantity outside 1–10, or one that is not a whole number,
-        shows “Enter a whole number from 1 to 10” and the total keeps its last
-        valid value. Placing the order checks four required inputs: size,
-        quantity, delivery and the demo box. The first missing one gets focus
-        and an error message, and nothing is saved. A valid order gets a
-        reference such as <code>CF-20261207-6DV9</code> and is added to the
+        When the shopper picks a size and quantity, the line under the quantity
+        shows what that pick adds (2 × $28 = $56.00). “Add to bag” checks the
+        size and quantity first: no size shows “Choose a size” and moves focus
+        to XS; a quantity outside 1–10 shows “Enter a whole number from 1 to
+        10”; in both cases nothing is added. A valid pick is merged into the bag
+        (one line per size, at most 10 each), saved to
+        <code>cottonfold:bag</code> in <code>localStorage</code>, and the bag
+        panel slides in from the right. The bag icon at the top right shows the
+        item count. The panel lists each size with the shirt image, “Size M,
+        quantity 2”, a − / + stepper, Remove and the line price, with the bag
+        total at the bottom. Placing the order checks three things: the bag is
+        not empty, a delivery choice, and the demo box. The first missing one
+        gets focus and an error message, and nothing is saved. A valid order
+        gets a reference such as <code>CF-20261207-6DV9</code>, is added to the
         <code>cottonfold:orders</code> array with
-        <code>localStorage.setItem</code>. On every page load, the script reads
-        that array back with <code>JSON.parse</code> and lists each reference
-        and total under “Your demo orders.” Broken saved data shows an empty
-        list instead of an error. “Clear demo history” runs
-        <code>localStorage.removeItem</code>.
+        <code>localStorage.setItem</code>, and the bag is emptied. On every page
+        load, the script reads that array back with <code>JSON.parse</code> and
+        lists each reference and total under “Your demo orders.” Broken saved
+        data in either key shows an empty list or bag instead of an error.
+        “Clear demo history” runs <code>localStorage.removeItem</code>.
       </p>
       <p>
-        <strong>Saved per order:</strong> reference, size, quantity, unit price,
-        total, delivery choice, version (A or B) and time. No name, email,
-        address or card. This is three more fields than the plan listed (unit
-        price, delivery and version). They were added so the history can show
-        which version placed each order.
+        <strong>Saved per order:</strong> reference, items (size and quantity
+        for each line), total quantity, unit price, total, delivery choice,
+        version (A or B) and time. Orders saved before the bag existed (one size
+        each) still show in the history. No name, email, address or card. This
+        is three more fields than the plan listed (unit price, delivery and
+        version). They were added so the history can show which version placed
+        each order.
       </p>
       <h2>Design revisions (December 6–7)</h2>
       <ol>
@@ -278,6 +289,41 @@
           <strong>Removed:</strong> hard offset shadows, tilted cards,
           decorative 01/02/03 numbers on non-sequential points, and arrow glyphs
           on buttons.
+        </li>
+      </ul>
+      <ol start="3">
+        <li>
+          <strong>Size guide and bag panel (Dec. 7):</strong> the learner asked
+          for a size guide like their reference image (up to XL only), a bag
+          icon at the top right with an item count, and a side panel listing
+          each item with its image, the quantity of each size, and a total at
+          the bottom. The competitor reference was used only as a layout
+          pattern, not for its branding.
+        </li>
+      </ol>
+      <p>What changed:</p>
+      <ul>
+        <li>
+          <strong>Sizes:</strong> XS added, so both versions offer XS, S, M, L
+          and XL. The quantity limit is now 1–10 per size.
+        </li>
+        <li>
+          <strong>Size guide popup:</strong> a “Size guide” button next to the
+          sizes opens a chart of chest, waist and hip ranges in inches for
+          XS–XL. <strong>The chart is fictional</strong>, written for a regular
+          unisex fit, and is labeled that way on the page, because Cotton Fold
+          has no real garment measurements.
+        </li>
+        <li>
+          <strong>Bag icon and panel:</strong> see How it works. Version A&#39;s
+          checkout section now shows the bag summary; Version B&#39;s step 2 is
+          “Review your bag.”
+        </li>
+        <li>
+          <strong>Order history:</strong> now lists every size in an order, for
+          example “Sizes S × 1, M × 2, total $84.00.” The order-history link
+          moved from the header to an “Orders” link in the menu, to make room
+          for the bag icon.
         </li>
       </ul>
       <p><strong>Image and font permissions</strong></p>
@@ -334,9 +380,10 @@
       </p>
       <h2>Check results</h2>
       <p>
-        Automated checks run by the AI on December 6 against the local server
-        (<code>node server.mjs</code>) in Chromium. CI repeats them on every
-        push.
+        Automated checks run by the AI on December 6, re-run December 7 after
+        the size guide and bag were added, against the local server (<code
+          >node server.mjs</code
+        >) in Chromium. CI repeats them on every push.
       </p>
       <table>
         <thead>
@@ -351,46 +398,68 @@
         <tbody>
           <tr>
             <td>US-1 no size</td>
-            <td>Place order (A) or Continue (B) with no size</td>
-            <td>“Choose a size” error, focus on S, nothing saved</td>
+            <td>Add to bag with no size</td>
+            <td>“Choose a size” error, focus on XS, bag count stays 0</td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
           <tr>
-            <td>US-2 total</td>
-            <td>M, quantity 2, then 3</td>
-            <td>$56.00, then $84.00</td>
+            <td>US-1 size guide</td>
+            <td>Open Size guide, then Escape</td>
+            <td>
+              Rows XS–XL, “fictional demo chart” label, focus returns to the
+              button
+            </td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-2 bag and total</td>
+            <td>Add M × 2, then L × 1, then + on M, then remove L</td>
+            <td>
+              Count 2 → 3 → 4 → 3; total $56.00 → $84.00 → $112.00 → $84.00;
+              image shown
+            </td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
           <tr>
             <td>US-2 invalid quantity</td>
             <td>0, 11, empty</td>
-            <td>Error shown; total stays $84.00</td>
+            <td>Error shown; bag count stays 0</td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>US-2 bag after reload</td>
+            <td>Add XL × 3, reload</td>
+            <td>Count 3, panel shows “Size XL, quantity 3” and $84.00</td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
           <tr>
             <td>US-3 checkout inputs</td>
-            <td>M × 2, no delivery, demo box unticked</td>
+            <td>Bag M × 2, no delivery, demo box unticked</td>
             <td>Two errors; no confirmation; nothing saved</td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
           <tr>
             <td>US-3 + US-4 order and reload</td>
-            <td>M × 2, standard delivery, demo box, place order, reload</td>
             <td>
-              Reference <code>CF-YYYYMMDD-XXXX</code> and $56.00 in history
-              after reload; clear empties it
+              Bag M × 2 + S × 1, standard delivery, demo box, place, reload
+            </td>
+            <td>
+              Reference <code>CF-YYYYMMDD-XXXX</code>, $84.00 and “S × 1, M × 2”
+              in history; bag emptied
             </td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
           <tr>
             <td>US-4 broken data</td>
-            <td><code>cottonfold:orders</code> set to invalid JSON, reload</td>
-            <td>Empty history, no page error</td>
+            <td>Both saved keys set to broken data, reload</td>
+            <td>Empty history and bag, no page error</td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
@@ -404,9 +473,12 @@
           <tr>
             <td>Keyboard</td>
             <td>
-              Space/arrows for size, ArrowUp for quantity, Enter for buttons
+              Arrows for size, ArrowUp for quantity, Enter/Escape for panel
             </td>
-            <td>Order placed; focus moves to confirmation</td>
+            <td>
+              Bag panel opens and closes, focus returns; order placed; focus on
+              confirmation
+            </td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
@@ -425,18 +497,19 @@
             <td>Pass</td>
           </tr>
           <tr>
-            <td>Shared history</td>
-            <td>Order in A, open B</td>
-            <td>B lists the Version A order</td>
+            <td>Shared bag and history</td>
+            <td>Add in A, check out in B, open A</td>
+            <td>B shows A&#39;s bag; A lists the Version B order</td>
             <td>Pass</td>
             <td>Pass</td>
           </tr>
         </tbody>
       </table>
       <p>
-        Full run: format, lint and 7 server tests passed; 26 browser tests
-        passed (both store versions plus page checks for every store page and
-        this build record). A passing axe scan is not full accessibility proof.
+        Full run (December 7): format, lint and 7 server tests passed; 30
+        browser tests passed (both store versions plus page checks for every
+        store page and this build record). A passing axe scan is not full
+        accessibility proof.
       </p>
       <p>
         <strong
@@ -521,6 +594,34 @@
               <img
                 src="evidence/build/version-b-phone.png"
                 alt="Version B at phone width"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img
+                src="evidence/build/version-a-bag-desktop.png"
+                alt="Version A bag panel with sizes S and M and an $84.00 total"
+              />
+            </td>
+            <td>
+              <img
+                src="evidence/build/version-b-bag-phone.png"
+                alt="Version B bag panel at phone width"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img
+                src="evidence/build/version-a-size-guide-desktop.png"
+                alt="Version A size guide, XS to XL"
+              />
+            </td>
+            <td>
+              <img
+                src="evidence/build/version-b-size-guide-desktop.png"
+                alt="Version B size guide, XS to XL"
               />
             </td>
           </tr>

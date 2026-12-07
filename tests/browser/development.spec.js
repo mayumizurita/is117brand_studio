@@ -43,7 +43,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     const originalTitle = await plain.title();
     await page.locator('input[name="size"][value="M"]').check();
     await page.locator("#quantity").fill("3");
-    await expect(page.locator("[data-summary-total]").first()).toHaveText(
+    await expect(page.locator("[data-pick-total]").first()).toHaveText(
       "$84.00",
     );
 
@@ -51,7 +51,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       html.replace("</title>", " — saved HTML</title>"),
     );
     await expect(page).toHaveTitle(`${originalTitle} — saved HTML`);
-    await expect(page.locator("[data-summary-total]").first()).toHaveText(
+    await expect(page.locator("[data-pick-total]").first()).toHaveText(
       "$28.00",
     );
 

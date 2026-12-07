@@ -163,7 +163,7 @@ Built December 6, 2026 (America/New_York) from the [Plan](#plan). [Published bui
 
 - **Choice:** Two working versions of the same store, sharing one script, one stylesheet, one product record and one order history. **Launch version:** _Not chosen yet. Learner decides after the classmate test below._
 - **Evidence:** Plan user stories US-1 to US-5; automated browser checks below; screenshots in [public/evidence/build](public/evidence/build/).
-- **Check:** Same task in both versions: choose size M, quantity 2, check the $56.00 total, place a demo order, reload, find the reference and total in order history.
+- **Check:** Same task in both versions: choose size M, quantity 2, add it to the bag, check the $56.00 total in the bag panel, place a demo order, reload, find the reference and total in order history.
 - **Result and next step:** Both versions pass the automated checks locally. Next: learner runs the published save-and-reload check, then a classmate tries both versions without coaching.
 
 ### Links
@@ -179,15 +179,15 @@ Built December 6, 2026 (America/New_York) from the [Plan](#plan). [Published bui
 
 ### What stays the same and what changes
 
-- **Same in both:** the white tee, headline, copy, $28 fictional price, sizes S–XL, quantity 1–10, fit and care notes, delivery choices, demo checkbox, confirmation, help section, and the `cottonfold:orders` history. An order placed in A also appears in B's history, because both read the same saved data.
-- **Changes:** Version A shows size, fit notes, quantity, live total and checkout on one page, in the postmodern pastel look. Version B splits the same fields into three steps (size and quantity → review → checkout) with a step indicator, in the modernist look from the [modernist exploration](public/explorations/modernist.html). It hides the fit notes behind a toggle to keep step 1 short.
+- **Same in both:** the white tee, headline, copy, $28 fictional price, sizes XS–XL, quantity 1–10 per size, size guide, bag icon and side panel, fit and care notes, delivery choices, demo checkbox, confirmation, help section, and the `cottonfold:orders` history and `cottonfold:bag` bag. An order or bag item added in A also appears in B, because both read the same saved data.
+- **Changes:** Version A shows size, fit notes, quantity, add to bag and checkout on one page, in the postmodern pastel look. Version B splits the same fields into three steps (size and quantity → review bag → checkout) with a step indicator, in the modernist look from the [modernist exploration](public/explorations/modernist.html). It hides the fit notes behind a toggle to keep step 1 short.
 - **Limit:** layout and look both change, so this is a combined design comparison, not an isolated experiment. A preference does not prove sales.
 
 ### How it works
 
-When the shopper picks a size or types a quantity, `store.js` updates its `state` object and re-renders the order summary, so the total changes right away (2 × $28 = $56.00). A quantity outside 1–10, or one that is not a whole number, shows “Enter a whole number from 1 to 10” and the total keeps its last valid value. Placing the order checks four required inputs: size, quantity, delivery and the demo box. The first missing one gets focus and an error message, and nothing is saved. A valid order gets a reference such as `CF-20261207-6DV9` and is added to the `cottonfold:orders` array with `localStorage.setItem`. On every page load, the script reads that array back with `JSON.parse` and lists each reference and total under “Your demo orders.” Broken saved data shows an empty list instead of an error. “Clear demo history” runs `localStorage.removeItem`.
+When the shopper picks a size and quantity, the line under the quantity shows what that pick adds (2 × $28 = $56.00). “Add to bag” checks the size and quantity first: no size shows “Choose a size” and moves focus to XS; a quantity outside 1–10 shows “Enter a whole number from 1 to 10”; in both cases nothing is added. A valid pick is merged into the bag (one line per size, at most 10 each), saved to `cottonfold:bag` in `localStorage`, and the bag panel slides in from the right. The bag icon at the top right shows the item count. The panel lists each size with the shirt image, “Size M, quantity 2”, a − / + stepper, Remove and the line price, with the bag total at the bottom. Placing the order checks three things: the bag is not empty, a delivery choice, and the demo box. The first missing one gets focus and an error message, and nothing is saved. A valid order gets a reference such as `CF-20261207-6DV9`, is added to the `cottonfold:orders` array with `localStorage.setItem`, and the bag is emptied. On every page load, the script reads that array back with `JSON.parse` and lists each reference and total under “Your demo orders.” Broken saved data in either key shows an empty list or bag instead of an error. “Clear demo history” runs `localStorage.removeItem`.
 
-**Saved per order:** reference, size, quantity, unit price, total, delivery choice, version (A or B) and time. No name, email, address or card. This is three more fields than the plan listed (unit price, delivery and version). They were added so the history can show which version placed each order.
+**Saved per order:** reference, items (size and quantity for each line), total quantity, unit price, total, delivery choice, version (A or B) and time. Orders saved before the bag existed (one size each) still show in the history. No name, email, address or card. This is three more fields than the plan listed (unit price, delivery and version). They were added so the history can show which version placed each order.
 
 ### Design revisions (December 6–7)
 
@@ -202,6 +202,15 @@ What changed:
 - **Research cues kept:** fit and care notes next to the sizes, a labeled fictional price, demo-only checkout and fictional policies.
 - **Removed:** hard offset shadows, tilted cards, decorative 01/02/03 numbers on non-sequential points, and arrow glyphs on buttons.
 
+3. **Size guide and bag panel (Dec. 7):** the learner asked for a size guide like their reference image (up to XL only), a bag icon at the top right with an item count, and a side panel listing each item with its image, the quantity of each size, and a total at the bottom. The competitor reference was used only as a layout pattern, not for its branding.
+
+What changed:
+
+- **Sizes:** XS added, so both versions offer XS, S, M, L and XL. The quantity limit is now 1–10 per size.
+- **Size guide popup:** a “Size guide” button next to the sizes opens a chart of chest, waist and hip ranges in inches for XS–XL. **The chart is fictional**, written for a regular unisex fit, and is labeled that way on the page, because Cotton Fold has no real garment measurements.
+- **Bag icon and panel:** see How it works. Version A's checkout section now shows the bag summary; Version B's step 2 is “Review your bag.”
+- **Order history:** now lists every size in an order, for example “Sizes S × 1, M × 2, total $84.00.” The order-history link moved from the header to an “Orders” link in the menu, to make room for the bag icon.
+
 **Image and font permissions**
 
 | Asset                                                                   | Source                                                                             | Permission / label                                                             |
@@ -215,23 +224,25 @@ What changed:
 
 ### Check results
 
-Automated checks run by the AI on December 6 against the local server (`node server.mjs`) in Chromium. CI repeats them on every push.
+Automated checks run by the AI on December 6, re-run December 7 after the size guide and bag were added, against the local server (`node server.mjs`) in Chromium. CI repeats them on every push.
 
-| Story / check                | Input                                                          | Expected                                                                          | Version A | Version B |
-| ---------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------- | --------- |
-| US-1 no size                 | Place order (A) or Continue (B) with no size                   | “Choose a size” error, focus on S, nothing saved                                  | Pass      | Pass      |
-| US-2 total                   | M, quantity 2, then 3                                          | $56.00, then $84.00                                                               | Pass      | Pass      |
-| US-2 invalid quantity        | 0, 11, empty                                                   | Error shown; total stays $84.00                                                   | Pass      | Pass      |
-| US-3 checkout inputs         | M × 2, no delivery, demo box unticked                          | Two errors; no confirmation; nothing saved                                        | Pass      | Pass      |
-| US-3 + US-4 order and reload | M × 2, standard delivery, demo box, place order, reload        | Reference `CF-YYYYMMDD-XXXX` and $56.00 in history after reload; clear empties it | Pass      | Pass      |
-| US-4 broken data             | `cottonfold:orders` set to invalid JSON, reload                | Empty history, no page error                                                      | Pass      | Pass      |
-| US-5 help                    | Header → Help                                                  | Contact, delivery and returns shown                                               | Pass      | Pass      |
-| Keyboard                     | Space/arrows for size, ArrowUp for quantity, Enter for buttons | Order placed; focus moves to confirmation                                         | Pass      | Pass      |
-| Phone width                  | 375px                                                          | No sideways scrolling                                                             | Pass      | Pass      |
-| Automated accessibility      | axe WCAG 2.1 AA scan                                           | No violations                                                                     | Pass      | Pass      |
-| Shared history               | Order in A, open B                                             | B lists the Version A order                                                       | Pass      | Pass      |
+| Story / check                | Input                                                         | Expected                                                                        | Version A | Version B |
+| ---------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------- | --------- |
+| US-1 no size                 | Add to bag with no size                                       | “Choose a size” error, focus on XS, bag count stays 0                           | Pass      | Pass      |
+| US-1 size guide              | Open Size guide, then Escape                                  | Rows XS–XL, “fictional demo chart” label, focus returns to the button           | Pass      | Pass      |
+| US-2 bag and total           | Add M × 2, then L × 1, then + on M, then remove L             | Count 2 → 3 → 4 → 3; total $56.00 → $84.00 → $112.00 → $84.00; image shown      | Pass      | Pass      |
+| US-2 invalid quantity        | 0, 11, empty                                                  | Error shown; bag count stays 0                                                  | Pass      | Pass      |
+| US-2 bag after reload        | Add XL × 3, reload                                            | Count 3, panel shows “Size XL, quantity 3” and $84.00                           | Pass      | Pass      |
+| US-3 checkout inputs         | Bag M × 2, no delivery, demo box unticked                     | Two errors; no confirmation; nothing saved                                      | Pass      | Pass      |
+| US-3 + US-4 order and reload | Bag M × 2 + S × 1, standard delivery, demo box, place, reload | Reference `CF-YYYYMMDD-XXXX`, $84.00 and “S × 1, M × 2” in history; bag emptied | Pass      | Pass      |
+| US-4 broken data             | Both saved keys set to broken data, reload                    | Empty history and bag, no page error                                            | Pass      | Pass      |
+| US-5 help                    | Header → Help                                                 | Contact, delivery and returns shown                                             | Pass      | Pass      |
+| Keyboard                     | Arrows for size, ArrowUp for quantity, Enter/Escape for panel | Bag panel opens and closes, focus returns; order placed; focus on confirmation  | Pass      | Pass      |
+| Phone width                  | 375px                                                         | No sideways scrolling                                                           | Pass      | Pass      |
+| Automated accessibility      | axe WCAG 2.1 AA scan                                          | No violations                                                                   | Pass      | Pass      |
+| Shared bag and history       | Add in A, check out in B, open A                              | B shows A's bag; A lists the Version B order                                    | Pass      | Pass      |
 
-Full run: format, lint and 7 server tests passed; 26 browser tests passed (both store versions plus page checks for every store page and this build record). A passing axe scan is not full accessibility proof.
+Full run (December 7): format, lint and 7 server tests passed; 30 browser tests passed (both store versions plus page checks for every store page and this build record). A passing axe scan is not full accessibility proof.
 
 **Local save-and-reload example (AI run, local server, not the published site):** Version B, size M × 2, reference `CF-20261207-6DV9`, total $56.00, still listed after reload ([screenshot](public/evidence/build/version-b-history-after-reload.png)).
 
@@ -250,6 +261,8 @@ Full run: format, lint and 7 server tests passed; 26 browser tests passed (both 
 | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | ![Version A desktop: pastel one-page store with size, quantity, order summary and checkout together](public/evidence/build/version-a-desktop.png) | ![Version B desktop: modernist store showing step 1 of 3, size and quantity](public/evidence/build/version-b-desktop.png) |
 | ![Version A at phone width](public/evidence/build/version-a-phone.png)                                                                            | ![Version B at phone width](public/evidence/build/version-b-phone.png)                                                    |
+| ![Version A bag panel with sizes S and M and an $84.00 total](public/evidence/build/version-a-bag-desktop.png)                                    | ![Version B bag panel at phone width](public/evidence/build/version-b-bag-phone.png)                                      |
+| ![Version A size guide, XS to XL](public/evidence/build/version-a-size-guide-desktop.png)                                                         | ![Version B size guide, XS to XL](public/evidence/build/version-b-size-guide-desktop.png)                                 |
 
 ### Classmate test (no coaching)
 
