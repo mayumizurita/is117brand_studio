@@ -8,12 +8,30 @@ const versions = [
 
 const placeButton = (page) =>
   page.getByRole("button", { name: "Place demo order" });
+const badge = (page) => page.locator("#cart-button .cart-count");
+const drawer = (page) => page.locator("#cart-drawer");
+const sizeRadio = (page, size) =>
+  page.getByRole("radio", { name: size, exact: true });
 
-async function chooseSizeAndQuantity(page, version, size, quantity) {
-  await page.getByRole("radio", { name: size, exact: true }).check();
+async function addToBag(page, size, quantity) {
+  await sizeRadio(page, size).check();
   await page.getByRole("spinbutton", { name: "Quantity" }).fill(quantity);
+  await page.locator("#add-to-bag").click();
+  await expect(drawer(page)).toBeVisible();
+}
+
+async function closeBag(page) {
+  await drawer(page).getByRole("button", { name: "Close" }).click();
+  await expect(drawer(page)).toBeHidden();
+}
+
+async function goToCheckout(page, version) {
+  if (!(await drawer(page).isVisible())) {
+    await page.locator("#cart-button").click();
+  }
+  await page.locator("#cart-checkout").click();
+  await expect(drawer(page)).toBeHidden();
   if (version.steps) {
-    await page.getByRole("button", { name: "Continue to review" }).click();
     await page.getByRole("button", { name: "Continue to checkout" }).click();
   }
 }
@@ -26,49 +44,97 @@ async function finishCheckout(page) {
 
 for (const version of versions) {
   test.describe(`Version ${version.name}`, () => {
-    test("US-1 negative: no size shows an error and saves nothing", async ({
+    test("US-1 negative: adding without a size shows an error and adds nothing", async ({
       page,
     }) => {
       await page.goto(version.path);
-      await expect(page.getByText("cannot confirm fit")).toBeAttached();
-      if (version.steps) {
-        await page.getByRole("button", { name: "Continue to review" }).click();
-      } else {
-        await placeButton(page).click();
-      }
-      await expect(page.locator("#size-error")).toBeVisible();
       await expect(
-        page.getByRole("radio", { name: "S", exact: true }),
-      ).toBeFocused();
-      await expect(page.locator("#order-history li")).toHaveCount(0);
+        page
+          .getByText("no real garment measurements", { exact: false })
+          .first(),
+      ).toBeAttached();
+      await page.locator("#add-to-bag").click();
+      await expect(page.locator("#size-error")).toBeVisible();
+      await expect(sizeRadio(page, "XS")).toBeFocused();
+      await expect(badge(page)).toHaveText("0");
+      await expect(drawer(page)).toBeHidden();
     });
 
-    test("US-2: quantity updates the total; invalid quantity is rejected", async ({
+    test("US-1: the size guide lists XS to XL and closes with Escape", async ({
       page,
     }) => {
       await page.goto(version.path);
-      await page.getByRole("radio", { name: "M", exact: true }).check();
-      const quantity = page.getByRole("spinbutton", { name: "Quantity" });
-      const total = page.locator("[data-summary-total]").first();
-      await quantity.fill("2");
+      const opener = page.getByRole("button", { name: "Size guide" });
+      await opener.click();
+      const guide = page.locator("#size-guide");
+      await expect(guide).toBeVisible();
+      const rows = guide.locator("tbody tr th");
+      await expect(rows).toHaveText(["XS", "S", "M", "L", "XL"]);
+      await expect(guide).toContainText("fictional demo chart");
+      await page.keyboard.press("Escape");
+      await expect(guide).toBeHidden();
+      await expect(opener).toBeFocused();
+    });
+
+    test("US-2: the bag icon counts items and the side panel shows each size", async ({
+      page,
+    }) => {
+      await page.goto(version.path);
+      await addToBag(page, "M", "2");
+      await expect(badge(page)).toHaveText("2");
+      const lines = drawer(page).locator(".cart-line");
+      await expect(lines).toHaveCount(1);
+      await expect(lines.first()).toContainText("Size M, quantity 2");
+      await expect(lines.first().locator("img")).toBeVisible();
+      const total = drawer(page).locator("[data-cart-total]");
       await expect(total).toHaveText("$56.00");
-      await quantity.fill("3");
+      await closeBag(page);
+
+      await addToBag(page, "L", "1");
+      await expect(badge(page)).toHaveText("3");
+      await expect(lines).toHaveCount(2);
       await expect(total).toHaveText("$84.00");
+
+      await drawer(page)
+        .getByRole("button", { name: "One more in size M" })
+        .click();
+      await expect(badge(page)).toHaveText("4");
+      await expect(total).toHaveText("$112.00");
+
+      await drawer(page).getByRole("button", { name: "Remove size L" }).click();
+      await expect(lines).toHaveCount(1);
+      await expect(badge(page)).toHaveText("3");
+      await expect(total).toHaveText("$84.00");
+    });
+
+    test("US-2 negative: invalid quantities are rejected; the bag survives a reload", async ({
+      page,
+    }) => {
+      await page.goto(version.path);
+      await sizeRadio(page, "M").check();
+      const quantity = page.getByRole("spinbutton", { name: "Quantity" });
       for (const bad of ["0", "11", ""]) {
         await quantity.fill(bad);
+        await page.locator("#add-to-bag").click();
         await expect(page.locator("#quantity-error")).toBeVisible();
-        await expect(total).toHaveText("$84.00");
+        await expect(badge(page)).toHaveText("0");
       }
-      await quantity.fill("2");
-      await expect(page.locator("#quantity-error")).toBeHidden();
-      await expect(total).toHaveText("$56.00");
+      await addToBag(page, "XL", "3");
+      await page.reload();
+      await expect(badge(page)).toHaveText("3");
+      await page.locator("#cart-button").click();
+      await expect(drawer(page)).toContainText("Size XL, quantity 3");
+      await expect(drawer(page).locator("[data-cart-total]")).toHaveText(
+        "$84.00",
+      );
     });
 
     test("US-3 negative: checkout requires delivery and the demo box", async ({
       page,
     }) => {
       await page.goto(version.path);
-      await chooseSizeAndQuantity(page, version, "M", "2");
+      await addToBag(page, "M", "2");
+      await goToCheckout(page, version);
       await placeButton(page).click();
       await expect(page.locator("#delivery-error")).toBeVisible();
       await expect(page.locator("#demo-error")).toBeVisible();
@@ -80,20 +146,33 @@ for (const version of versions) {
       page,
     }) => {
       await page.goto(version.path);
-      await chooseSizeAndQuantity(page, version, "M", "2");
+      await addToBag(page, "M", "2");
+      await closeBag(page);
+      await addToBag(page, "S", "1");
+      await page.locator("#cart-checkout").click();
+      if (version.steps) {
+        await expect(
+          page.locator("[data-step=review] [data-cart-total]").first(),
+        ).toHaveText("$84.00");
+        await page
+          .getByRole("button", { name: "Continue to checkout" })
+          .click();
+      }
       await finishCheckout(page);
       const confirmation = page.locator("#confirmation");
       await expect(confirmation).toBeVisible();
       await expect(confirmation).toContainText("no payment taken");
       const reference = await page.locator("#confirm-reference").innerText();
       expect(reference).toMatch(/^CF-\d{8}-[A-Z2-9]{4}$/);
-      await expect(page.locator("#confirm-total")).toHaveText("$56.00");
+      await expect(page.locator("#confirm-total")).toHaveText("$84.00");
+      await expect(badge(page)).toHaveText("0");
 
       await page.reload();
       const saved = page.locator("#order-history li").first();
       await expect(saved).toContainText(reference);
-      await expect(saved).toContainText("$56.00");
-      await expect(saved).toContainText("Size M, quantity 2");
+      await expect(saved).toContainText("$84.00");
+      await expect(saved).toContainText("S × 1, M × 2");
+      await expect(badge(page)).toHaveText("0");
 
       await page.getByRole("button", { name: "Clear demo history" }).click();
       await expect(page.locator("#order-history li")).toHaveCount(0);
@@ -101,17 +180,19 @@ for (const version of versions) {
       await expect(page.locator("#order-history li")).toHaveCount(0);
     });
 
-    test("US-4: broken saved data shows an empty history instead of an error", async ({
+    test("US-4: broken saved data shows an empty bag and history instead of an error", async ({
       page,
     }) => {
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto(version.path);
-      await page.evaluate(() =>
-        localStorage.setItem("cottonfold:orders", "{not json"),
-      );
+      await page.evaluate(() => {
+        localStorage.setItem("cottonfold:orders", "{not json");
+        localStorage.setItem("cottonfold:bag", '[{"size":"XXL"}');
+      });
       await page.reload();
       await expect(page.locator("#history-empty")).toBeVisible();
+      await expect(badge(page)).toHaveText("0");
       expect(errors).toEqual([]);
     });
 
@@ -133,19 +214,29 @@ for (const version of versions) {
       page,
     }) => {
       await page.goto(version.path);
-      await page.getByRole("radio", { name: "S", exact: true }).focus();
+      await sizeRadio(page, "XS").focus();
       await page.keyboard.press("Space");
       await page.keyboard.press("ArrowRight");
-      await expect(
-        page.getByRole("radio", { name: "M", exact: true }),
-      ).toBeChecked();
+      await page.keyboard.press("ArrowRight");
+      await expect(sizeRadio(page, "M")).toBeChecked();
       const quantity = page.getByRole("spinbutton", { name: "Quantity" });
       await quantity.focus();
       await page.keyboard.press("ArrowUp");
       await expect(quantity).toHaveValue("2");
+      const add = page.locator("#add-to-bag");
+      await add.focus();
+      await page.keyboard.press("Enter");
+      await expect(drawer(page)).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(drawer(page)).toBeHidden();
+      await expect(add).toBeFocused();
+
+      await page.locator("#cart-button").focus();
+      await page.keyboard.press("Enter");
+      await expect(drawer(page)).toBeVisible();
+      await page.locator("#cart-checkout").focus();
+      await page.keyboard.press("Enter");
       if (version.steps) {
-        await page.getByRole("button", { name: "Continue to review" }).focus();
-        await page.keyboard.press("Enter");
         await expect(
           page.getByRole("heading", { name: /Step 2/ }),
         ).toBeFocused();
@@ -170,13 +261,16 @@ for (const version of versions) {
   });
 }
 
-test("orders from both versions share one history", async ({ page }) => {
+test("the bag and orders are shared by both versions", async ({ page }) => {
   await page.goto("/");
-  await chooseSizeAndQuantity(page, versions[0], "L", "1");
-  await finishCheckout(page);
+  await addToBag(page, "L", "1");
   await page.goto("/version-b.html");
+  await expect(badge(page)).toHaveText("1");
+  await goToCheckout(page, versions[1]);
+  await finishCheckout(page);
+  await page.goto("/");
   await expect(page.locator("#order-history li")).toHaveCount(1);
   await expect(page.locator("#order-history li").first()).toContainText(
-    "Version A",
+    "Version B",
   );
 });

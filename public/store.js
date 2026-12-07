@@ -1,12 +1,13 @@
 "use strict";
 
 // Shared Cotton Fold store logic for Version A (one page) and Version B (step by step).
-// Both pages use the same product data, form fields, element ids and saved order history.
+// Both pages use the same product data, bag, form fields, element ids and saved order history.
 (() => {
   const PRODUCT = Object.freeze({
     name: "Cotton Fold white tee",
+    image: "assets/photos/white-tee.webp",
     unitPrice: 28,
-    sizes: ["S", "M", "L", "XL"],
+    sizes: ["XS", "S", "M", "L", "XL"],
     minQuantity: 1,
     maxQuantity: 10,
   });
@@ -14,19 +15,53 @@
     standard: "Standard delivery (fictional, free)",
     pickup: "Campus pickup (fictional, free)",
   });
-  const STORAGE_KEY = "cottonfold:orders";
+  const ORDERS_KEY = "cottonfold:orders";
+  const BAG_KEY = "cottonfold:bag";
 
   const form = document.querySelector("#order-form");
   if (!form) return;
 
   const version = document.body.dataset.version || "A";
   const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
   const money = (amount) => `$${amount.toFixed(2)}`;
 
-  // State: information that can change while the shopper uses the page.
-  const state = { size: null, quantity: 1 };
+  const readList = (key) => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  };
+  const writeList = (key, list) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(list));
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
-  const totalFor = (quantity) => quantity * PRODUCT.unitPrice;
+  const validLine = (line) =>
+    line &&
+    PRODUCT.sizes.includes(line.size) &&
+    Number.isInteger(line.quantity) &&
+    line.quantity >= PRODUCT.minQuantity &&
+    line.quantity <= PRODUCT.maxQuantity;
+
+  // State: information that can change while the shopper uses the page.
+  const state = {
+    size: null,
+    quantity: 1,
+    bag: readList(BAG_KEY).filter(validLine),
+  };
+
+  const bagCount = () =>
+    state.bag.reduce((sum, line) => sum + line.quantity, 0);
+  const bagTotal = () => bagCount() * PRODUCT.unitPrice;
+  const describeLines = (lines) =>
+    lines.map((line) => `${line.size} × ${line.quantity}`).join(", ");
 
   const makeReference = (date = new Date()) => {
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -44,31 +79,20 @@
   };
 
   // Saved order history: read safely so missing or broken data never stops the page.
-  const loadOrders = () => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-      if (!Array.isArray(saved)) return [];
-      return saved.filter(
-        (order) =>
-          order &&
-          typeof order.reference === "string" &&
-          typeof order.total === "number" &&
-          PRODUCT.sizes.includes(order.size) &&
-          Number.isInteger(order.quantity),
-      );
-    } catch {
-      return [];
-    }
+  const orderLines = (order) => {
+    if (Array.isArray(order.items)) return order.items.filter(validLine);
+    return validLine(order)
+      ? [{ size: order.size, quantity: order.quantity }]
+      : [];
   };
-
-  const saveOrders = (orders) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-      return true;
-    } catch {
-      return false;
-    }
-  };
+  const loadOrders = () =>
+    readList(ORDERS_KEY).filter(
+      (order) =>
+        order &&
+        typeof order.reference === "string" &&
+        typeof order.total === "number" &&
+        orderLines(order).length > 0,
+    );
 
   const showError = (fieldName, errorId, show) => {
     const error = $(`#${errorId}`);
@@ -93,22 +117,109 @@
     size: () => showError("size", "size-error", !state.size),
     quantity: () =>
       showError("quantity", "quantity-error", readQuantity() === null),
+    cart: () => {
+      const ok = state.bag.length > 0;
+      $$("#cart-error").forEach((error) => {
+        error.hidden = ok;
+      });
+      return ok;
+    },
     delivery: () =>
       showError("delivery", "delivery-error", !form.elements.delivery.value),
     demo: () =>
       showError("demo-ack", "demo-error", !form.elements["demo-ack"].checked),
   };
 
-  // Component: the order summary, rendered the same way in both versions.
-  const renderSummary = () => {
-    document.querySelectorAll("[data-summary-size]").forEach((node) => {
-      node.textContent = state.size ?? "Not chosen yet";
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  // Component: one bag line in the side panel (image, size, quantity stepper, price).
+  const renderBagLine = (line) => {
+    const item = make("li", "cart-line");
+    const image = make("img", "cart-image");
+    image.src = PRODUCT.image;
+    image.alt = "";
+    image.width = 72;
+    image.height = 90;
+    const info = make("div", "cart-info");
+    const stepper = make("div", "stepper");
+    const minus = make("button", "", "−");
+    minus.type = "button";
+    minus.dataset.change = "-1";
+    minus.dataset.size = line.size;
+    minus.setAttribute("aria-label", `One fewer in size ${line.size}`);
+    const count = make("span", "stepper-count", String(line.quantity));
+    const plus = make("button", "", "+");
+    plus.type = "button";
+    plus.dataset.change = "1";
+    plus.dataset.size = line.size;
+    plus.disabled = line.quantity >= PRODUCT.maxQuantity;
+    plus.setAttribute("aria-label", `One more in size ${line.size}`);
+    stepper.append(minus, count, plus);
+    info.append(
+      make("p", "cart-name", PRODUCT.name),
+      make("p", "cart-meta", `Size ${line.size}, quantity ${line.quantity}`),
+      stepper,
+    );
+    const remove = make("button", "text-button cart-remove", "Remove");
+    remove.type = "button";
+    remove.dataset.remove = line.size;
+    remove.setAttribute("aria-label", `Remove size ${line.size}`);
+    const side = make("div", "cart-line-side");
+    side.append(
+      make("p", "cart-line-total", money(line.quantity * PRODUCT.unitPrice)),
+      remove,
+    );
+    item.append(image, info, side);
+    return item;
+  };
+
+  // Component: the bag summary, rendered the same way in the side panel and checkout.
+  const sortedBag = () =>
+    PRODUCT.sizes
+      .map((size) => state.bag.find((line) => line.size === size))
+      .filter(Boolean);
+
+  const renderBag = () => {
+    const lines = sortedBag();
+    $("#cart-lines").replaceChildren(...lines.map(renderBagLine));
+    $$("[data-summary-lines]").forEach((list) => {
+      list.replaceChildren(
+        ...lines.map((line) => {
+          const item = make("li");
+          item.append(
+            make("span", "", `Size ${line.size} × ${line.quantity}`),
+            make("span", "", money(line.quantity * PRODUCT.unitPrice)),
+          );
+          return item;
+        }),
+      );
     });
-    document.querySelectorAll("[data-summary-quantity]").forEach((node) => {
-      node.textContent = String(state.quantity);
+    $$("[data-cart-empty], [data-summary-empty]").forEach((node) => {
+      node.hidden = lines.length > 0;
     });
-    document.querySelectorAll("[data-summary-total]").forEach((node) => {
-      node.textContent = money(totalFor(state.quantity));
+    $$("[data-cart-count]").forEach((node) => {
+      node.textContent = String(bagCount());
+    });
+    $$("[data-cart-total]").forEach((node) => {
+      node.textContent = money(bagTotal());
+    });
+    $("#cart-checkout").disabled = lines.length === 0;
+    if (lines.length) validators.cart();
+  };
+
+  const saveBag = () => {
+    writeList(BAG_KEY, state.bag);
+    renderBag();
+  };
+
+  const renderPick = () => {
+    $$("[data-pick-total]").forEach((node) => {
+      node.textContent = money(state.quantity * PRODUCT.unitPrice);
     });
   };
 
@@ -131,30 +242,87 @@
       .slice()
       .reverse()
       .forEach((order) => {
-        const item = document.createElement("li");
-        const reference = document.createElement("strong");
-        reference.className = "history-reference";
-        reference.textContent = order.reference;
-        const details = document.createElement("span");
-        details.textContent = `Size ${order.size}, quantity ${order.quantity}, ${money(order.total)}. Placed in Version ${order.version ?? "?"} on ${formatDate(order.placedAt)}.`;
-        item.append(reference, document.createElement("br"), details);
+        const item = make("li");
+        item.append(
+          make("strong", "history-reference", order.reference),
+          make("br"),
+          make(
+            "span",
+            "",
+            `Sizes ${describeLines(orderLines(order))}, total ${money(order.total)}. Placed in Version ${order.version ?? "?"} on ${formatDate(order.placedAt)}.`,
+          ),
+        );
         list.append(item);
       });
     $("#history-empty").hidden = orders.length > 0;
     $("#clear-history").disabled = orders.length === 0;
-    document.querySelectorAll("[data-history-count]").forEach((node) => {
-      node.textContent = String(orders.length);
-    });
   };
 
+  // Dialogs: the bag side panel and the size guide.
+  const cartDrawer = $("#cart-drawer");
+  const sizeGuide = $("#size-guide");
+  let returnFocus = null;
+  const openDialog = (dialog, opener) => {
+    returnFocus = opener ?? document.activeElement;
+    dialog.showModal();
+  };
+  $$("dialog").forEach((dialog) => {
+    dialog.addEventListener("close", () => {
+      returnFocus?.focus();
+      returnFocus = null;
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+  $$("[data-close-dialog]").forEach((button) => {
+    button.addEventListener("click", () => button.closest("dialog").close());
+  });
+  $("#cart-button").addEventListener("click", (event) =>
+    openDialog(cartDrawer, event.currentTarget),
+  );
+  $$("[data-open-size-guide]").forEach((button) => {
+    button.addEventListener("click", () => openDialog(sizeGuide, button));
+  });
+
+  cartDrawer.addEventListener("click", (event) => {
+    const change = event.target.closest("[data-change]");
+    const remove = event.target.closest("[data-remove]");
+    if (change) {
+      const line = state.bag.find((l) => l.size === change.dataset.size);
+      if (!line) return;
+      line.quantity = Math.min(
+        PRODUCT.maxQuantity,
+        line.quantity + Number(change.dataset.change),
+      );
+      if (line.quantity < PRODUCT.minQuantity)
+        state.bag = state.bag.filter((l) => l !== line);
+      saveBag();
+      const same = cartDrawer.querySelector(
+        `[data-change="${change.dataset.change}"][data-size="${change.dataset.size}"]`,
+      );
+      (same && !same.disabled
+        ? same
+        : cartDrawer.querySelector(".cart-close")
+      ).focus();
+    }
+    if (remove) {
+      const size = remove.dataset.remove;
+      state.bag = state.bag.filter((l) => l.size !== size);
+      saveBag();
+      $("#bag-status").textContent = `Removed size ${size} from your bag.`;
+      cartDrawer.querySelector(".cart-close").focus();
+    }
+  });
+
   // Steps exist only in Version B; Version A shows every group at once.
-  const steps = Array.from(document.querySelectorAll("[data-step]"));
+  const steps = $$("[data-step]");
   const showStep = (name, moveFocus = true) => {
     if (!steps.length) return;
     steps.forEach((step) => {
       step.hidden = step.dataset.step !== name;
     });
-    document.querySelectorAll("[data-step-indicator]").forEach((marker) => {
+    $$("[data-step-indicator]").forEach((marker) => {
       if (marker.dataset.stepIndicator === name)
         marker.setAttribute("aria-current", "step");
       else marker.removeAttribute("aria-current");
@@ -165,9 +333,41 @@
         ?.focus();
   };
 
+  $("#cart-checkout").addEventListener("click", () => {
+    returnFocus = null;
+    cartDrawer.close();
+    if (steps.length) {
+      showStep("review");
+    } else {
+      const heading = $("#checkout-title");
+      heading.scrollIntoView({ block: "start" });
+      heading.focus();
+    }
+  });
+
   const focusFirstInvalid = () => {
     form.querySelector('[aria-invalid="true"]')?.focus();
   };
+
+  $("#add-to-bag").addEventListener("click", (event) => {
+    const okSize = validators.size();
+    const okQuantity = validators.quantity();
+    if (!okSize || !okQuantity) {
+      focusFirstInvalid();
+      return;
+    }
+    const line = state.bag.find((l) => l.size === state.size);
+    const before = line ? line.quantity : 0;
+    const after = Math.min(PRODUCT.maxQuantity, before + state.quantity);
+    if (line) line.quantity = after;
+    else state.bag.push({ size: state.size, quantity: after });
+    saveBag();
+    $("#bag-status").textContent =
+      after - before < state.quantity
+        ? `Size ${state.size} is limited to ${PRODUCT.maxQuantity}. Your bag now has ${after} in size ${state.size}.`
+        : `Added ${state.quantity} × size ${state.size} to your bag.`;
+    openDialog(cartDrawer, event.currentTarget);
+  });
 
   form.addEventListener("change", (event) => {
     const { name, value } = event.target;
@@ -177,53 +377,69 @@
     }
     if (name === "delivery") validators.delivery();
     if (name === "demo-ack") validators.demo();
-    renderSummary();
   });
 
   form.elements.quantity.addEventListener("input", () => {
     const quantity = readQuantity();
     validators.quantity();
     if (quantity !== null) state.quantity = quantity;
-    renderSummary();
+    renderPick();
   });
 
   form.addEventListener("click", (event) => {
     const button = event.target.closest("[data-go]");
     if (!button) return;
     const needs = (button.dataset.validate ?? "").split(" ").filter(Boolean);
-    const results = needs.map((name) => validators[name]());
-    if (results.every(Boolean)) showStep(button.dataset.go);
-    else focusFirstInvalid();
+    if (needs.map((name) => validators[name]()).every(Boolean)) {
+      showStep(button.dataset.go);
+    } else {
+      $("#bag-status").textContent =
+        "Your bag is empty. Choose a size and add a tee first.";
+      showStep("choose", false);
+      form.querySelector('input[name="size"]').focus();
+    }
   });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const results = Object.values(validators).map((validate) => validate());
+    const results = ["cart", "delivery", "demo"].map((name) =>
+      validators[name](),
+    );
     if (!results.every(Boolean)) {
-      const firstBad = form.querySelector('[aria-invalid="true"]');
-      const step = firstBad?.closest("[data-step]")?.dataset.step;
-      if (step) showStep(step, false);
+      if (!results[0]) {
+        $("#bag-status").textContent =
+          "Your bag is empty. Choose a size and add a tee first.";
+        showStep("choose", false);
+        form.querySelector('input[name="size"]').focus();
+        return;
+      }
       focusFirstInvalid();
       return;
     }
+    const items = sortedBag().map((line) => ({
+      size: line.size,
+      quantity: line.quantity,
+    }));
     const order = {
       reference: makeReference(),
-      size: state.size,
-      quantity: state.quantity,
+      items,
+      quantity: bagCount(),
       unitPrice: PRODUCT.unitPrice,
-      total: totalFor(state.quantity),
+      total: bagTotal(),
       delivery: form.elements.delivery.value,
       version,
       placedAt: new Date().toISOString(),
     };
-    const saved = saveOrders([...loadOrders(), order]);
+    const saved = writeList(ORDERS_KEY, [...loadOrders(), order]);
     $("#confirm-reference").textContent = order.reference;
     $("#confirm-summary").textContent =
-      `Size ${order.size}, quantity ${order.quantity}. ${DELIVERY[order.delivery]}`;
+      `Sizes ${describeLines(items)}. ${DELIVERY[order.delivery]}`;
     $("#confirm-total").textContent = money(order.total);
     $("#confirm-storage").textContent = saved
       ? "Saved in this browser's order history. Reload the page to check that it is still there."
       : "This browser blocked saving, so the order will not appear after a reload.";
+    state.bag = [];
+    saveBag();
     renderHistory();
     const confirmation = $("#confirmation");
     confirmation.hidden = false;
@@ -233,7 +449,7 @@
 
   $("#clear-history").addEventListener("click", () => {
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(ORDERS_KEY);
     } catch {
       // Nothing saved to clear.
     }
@@ -246,12 +462,13 @@
     state.size = null;
     state.quantity = 1;
     $("#confirmation").hidden = true;
-    renderSummary();
+    renderPick();
     if (steps.length) showStep("choose");
     else form.querySelector('input[name="size"]').focus();
   });
 
-  renderSummary();
+  renderPick();
+  renderBag();
   renderHistory();
   showStep("choose", false);
 })();

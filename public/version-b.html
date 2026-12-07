@@ -42,11 +42,43 @@
         <a class="nav-link" href="version-b.html" aria-current="page"
           >Shop (Version B)</a
         >
+        <a class="nav-link" href="#history">Orders</a>
         <a class="nav-link" href="#help">Help</a>
       </nav>
-      <a class="bag-link" href="#history"
-        >Order history <span class="bag-count" data-history-count>0</span></a
+      <button
+        id="cart-button"
+        class="cart-button"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="cart-drawer"
       >
+        <svg
+          class="cart-icon"
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M6 8h12l-1 12H7L6 8Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M9 8V7a3 3 0 0 1 6 0v1"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span class="visually-hidden">Open bag,</span>
+        <span class="cart-count" data-cart-count>0</span>
+        <span class="visually-hidden">items</span>
+      </button>
     </header>
 
     <main id="main">
@@ -104,10 +136,15 @@
               <fieldset aria-describedby="size-help size-error">
                 <legend>Choose a size</legend>
                 <p id="size-help" class="field-help">
-                  Demo sizes: S, M, L, and XL. Use the free measuring steps
-                  below to compare with a tee you already own.
+                  Sizes XS to XL. Not sure? Open the size guide or measure a tee
+                  you already own.
                 </p>
                 <div class="size-options">
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="XS" /><span
+                      >XS</span
+                    ></label
+                  >
                   <label class="size-option"
                     ><input type="radio" name="size" value="S" /><span
                       >S</span
@@ -130,9 +167,17 @@
                   >
                 </div>
                 <p id="size-error" class="field-error" hidden>
-                  Choose a size before placing your demo order.
+                  Choose a size before adding the tee to your bag.
                 </p>
               </fieldset>
+              <button
+                class="text-button size-guide-button"
+                type="button"
+                data-open-size-guide
+                aria-haspopup="dialog"
+              >
+                Size guide
+              </button>
               <details class="size-guide">
                 <summary>Fit and care notes</summary>
                 <div class="size-guide-content">
@@ -143,21 +188,20 @@
                       Measure across the chest from underarm seam to underarm
                       seam, then from the top of the shoulder to the bottom hem.
                     </li>
-                    <li>
-                      Compare those measurements with the product size chart
-                      when one is published.
-                    </li>
+                    <li>Compare your body measurements with the size guide.</li>
                   </ol>
                   <p class="size-guide-note">
-                    This demo has no garment measurements or fabric data yet, so
-                    it cannot confirm fit or recommend a size.
+                    The size guide is a fictional demo chart. Cotton Fold has no
+                    real garment measurements or fabric data yet.
                   </p>
                 </div>
               </details>
 
               <div class="field-group">
                 <label class="field-label" for="quantity">Quantity</label>
-                <p id="quantity-help" class="field-help">From 1 to 10.</p>
+                <p id="quantity-help" class="field-help">
+                  From 1 to 10 per size.
+                </p>
                 <input
                   id="quantity"
                   class="quantity-input"
@@ -168,49 +212,58 @@
                   max="10"
                   step="1"
                   value="1"
-                  required
                   aria-describedby="quantity-help quantity-error"
                 />
                 <p id="quantity-error" class="field-error" hidden>
                   Enter a whole number from 1 to 10.
                 </p>
+                <p class="quick-total">
+                  Adds <strong data-pick-total>$28.00</strong> to your bag.
+                </p>
               </div>
 
               <button
+                id="add-to-bag"
                 class="button button-primary add-button"
                 type="button"
-                data-go="review"
-                data-validate="size quantity"
               >
-                Continue to review
+                Add to bag
+              </button>
+              <p
+                id="bag-status"
+                class="field-help bag-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <button
+                class="text-button"
+                type="button"
+                data-go="review"
+                data-validate="cart"
+              >
+                Review your bag
               </button>
             </div>
             <div class="step" data-step="review" hidden>
               <h2 class="step-heading" tabindex="-1" data-step-heading>
-                Step 2 of 3: Review your order
+                Step 2 of 3: Review your bag
               </h2>
               <section class="order-summary" aria-labelledby="summary-title">
                 <h3 id="summary-title" class="summary-title">Order summary</h3>
+                <ul class="summary-lines" data-summary-lines></ul>
+                <p class="summary-empty" data-summary-empty>
+                  Your bag is empty.
+                </p>
                 <dl>
-                  <div>
-                    <dt>Size</dt>
-                    <dd data-summary-size>Not chosen yet</dd>
-                  </div>
-                  <div>
-                    <dt>Quantity</dt>
-                    <dd data-summary-quantity>1</dd>
-                  </div>
-                  <div>
-                    <dt>Price each</dt>
-                    <dd>$28.00</dd>
-                  </div>
                   <div class="summary-total">
                     <dt>Total</dt>
-                    <dd data-summary-total aria-live="polite">$28.00</dd>
+                    <dd data-cart-total aria-live="polite">$0.00</dd>
                   </div>
                 </dl>
+                <p id="cart-error" class="field-error" hidden>
+                  Your bag is empty. Add a tee before checking out.
+                </p>
               </section>
-
               <div class="step-actions">
                 <button class="text-button" type="button" data-go="choose">
                   Back to size and quantity
@@ -219,7 +272,7 @@
                   class="button button-primary"
                   type="button"
                   data-go="checkout"
-                  data-validate="size quantity"
+                  data-validate="cart"
                 >
                   Continue to checkout
                 </button>
@@ -230,9 +283,8 @@
                 Step 3 of 3: Demo checkout
               </h2>
               <p class="field-help">
-                Total: <strong data-summary-total>$28.00</strong> for
-                <span data-summary-quantity>1</span> × size
-                <span data-summary-size>Not chosen yet</span>.
+                Total: <strong data-cart-total>$0.00</strong> for
+                <span data-cart-count>0</span> tees.
               </p>
               <fieldset aria-describedby="delivery-error">
                 <legend>Delivery (fictional)</legend>
@@ -267,7 +319,7 @@
                 </p>
               </div>
 
-              <button class="button button-primary add-button" type="submit">
+              <button class="button button-primary place-button" type="submit">
                 Place demo order
               </button>
               <ul class="perk-list">
@@ -432,5 +484,98 @@
         >Project README</a
       >
     </footer>
+    <dialog id="cart-drawer" class="cart-drawer" aria-labelledby="cart-title">
+      <div class="cart-head">
+        <h2 id="cart-title">Your bag</h2>
+        <button class="cart-close" type="button" data-close-dialog>
+          Close
+        </button>
+      </div>
+      <p class="cart-empty" data-cart-empty>
+        Your bag is empty. Choose a size to add a tee.
+      </p>
+      <ul id="cart-lines" class="cart-lines"></ul>
+      <div class="cart-foot">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong data-cart-total>$0.00</strong>
+        </div>
+        <p class="field-help">Fictional demo price. No payment is taken.</p>
+        <button
+          id="cart-checkout"
+          class="button button-primary cart-checkout"
+          type="button"
+        >
+          Check out
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="size-guide"
+      class="size-dialog"
+      aria-labelledby="size-guide-title"
+    >
+      <div class="cart-head">
+        <h2 id="size-guide-title">Size guide</h2>
+        <button class="cart-close" type="button" data-close-dialog>
+          Close
+        </button>
+      </div>
+      <p class="field-help">
+        Body measurements in inches. This is a fictional demo chart for a
+        regular, unisex fit; real garment measurements are not available yet.
+      </p>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <caption class="visually-hidden">
+            Cotton Fold size guide, body measurements in inches
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Size</th>
+              <th scope="col">Chest</th>
+              <th scope="col">Waist</th>
+              <th scope="col">Hips</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">XS</th>
+              <td>31–33″</td>
+              <td>25–27″</td>
+              <td>33–35″</td>
+            </tr>
+            <tr>
+              <th scope="row">S</th>
+              <td>34–36″</td>
+              <td>28–30″</td>
+              <td>36–38″</td>
+            </tr>
+            <tr>
+              <th scope="row">M</th>
+              <td>38–40″</td>
+              <td>31–33″</td>
+              <td>39–41″</td>
+            </tr>
+            <tr>
+              <th scope="row">L</th>
+              <td>42–44″</td>
+              <td>34–36″</td>
+              <td>42–44″</td>
+            </tr>
+            <tr>
+              <th scope="row">XL</th>
+              <td>46–48″</td>
+              <td>37–39″</td>
+              <td>45–47″</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-help">
+        Between sizes? Size up for a roomier fit, or down for a closer one.
+      </p>
+    </dialog>
   </body>
 </html>
