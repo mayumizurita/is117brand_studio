@@ -508,14 +508,34 @@
     confirmation.querySelector("[data-confirm-heading]")?.focus();
   });
 
+  // Clearing history asks first, so one stray click cannot delete every saved order.
+  const clearConfirm = $("#clear-confirm");
+  const closeClearConfirm = () => {
+    clearConfirm.hidden = true;
+  };
+
   $("#clear-history").addEventListener("click", () => {
+    clearConfirm.hidden = false;
+    $("#history-status").textContent = "";
+    $("#clear-cancel").focus();
+  });
+
+  $("#clear-cancel").addEventListener("click", () => {
+    closeClearConfirm();
+    $("#history-status").textContent = "Your demo orders were kept.";
+    $("#clear-history").focus();
+  });
+
+  $("#clear-yes").addEventListener("click", () => {
     try {
       localStorage.removeItem(ORDERS_KEY);
     } catch {
       // Nothing saved to clear.
     }
+    closeClearConfirm();
     renderHistory();
     $("#history-status").textContent = "Demo order history cleared.";
+    $("#history-title").focus();
   });
 
   $("#new-order").addEventListener("click", () => {

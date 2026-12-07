@@ -504,8 +504,10 @@
         aria-labelledby="history-title"
       >
         <div>
-          <h2 id="history-title">Your demo orders</h2>
-          <p class="section-note">Saved in this browser only.</p>
+          <h2 id="history-title" tabindex="-1">Your demo orders</h2>
+          <p class="section-note">
+            Saved in this browser only. They will not appear on another device.
+          </p>
         </div>
         <div class="bag-details">
           <p id="history-empty" class="bag-message">
@@ -515,6 +517,30 @@
           <button id="clear-history" class="text-button" type="button" disabled>
             Clear demo history
           </button>
+          <div
+            id="clear-confirm"
+            class="clear-confirm"
+            role="group"
+            aria-labelledby="clear-confirm-text"
+            hidden
+          >
+            <p id="clear-confirm-text">
+              Delete every saved demo order from this browser? This cannot be
+              undone.
+            </p>
+            <div class="clear-confirm-actions">
+              <button
+                id="clear-yes"
+                class="button button-secondary"
+                type="button"
+              >
+                Yes, clear history
+              </button>
+              <button id="clear-cancel" class="text-button" type="button">
+                Keep my orders
+              </button>
+            </div>
+          </div>
           <p
             id="history-status"
             class="field-help"
