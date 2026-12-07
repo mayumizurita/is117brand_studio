@@ -164,7 +164,7 @@ Built December 6, 2026 (America/New_York) from the [Plan](#plan). [Published bui
 - **Choice:** Two working versions of the same store, sharing one script, one stylesheet, one product record and one order history. **Launch version:** _Not chosen yet. Learner decides after the classmate test below._
 - **Evidence:** Plan user stories US-1 to US-5; automated browser checks below; screenshots in [public/evidence/build](public/evidence/build/).
 - **Check:** Same task in both versions: choose size M, quantity 2, add it to the bag, check the $56.00 total in the bag panel, place a demo order, reload, find the reference and total in order history.
-- **Result and next step:** Both versions pass the automated checks, and the learner placed a demo order on each published version (A: `CF-20261207-YVG3`, B: `CF-20261207-QHBR`, both $56.00). Next: a classmate tries both versions without coaching, then the learner picks the launch version.
+- **Result and next step:** Both versions pass the automated checks, and the learner placed a demo order on each published version and confirmed it was still listed after a reload (A: `CF-20261207-YVG3`, B: `CF-20261207-QHBR`, both $56.00). Next: a classmate tries both versions without coaching, then the learner picks the launch version.
 
 ### Links
 
@@ -254,10 +254,10 @@ Full run (December 7): format, lint and 7 server tests passed; 32 browser tests 
 
 **Published save-and-reload check (learner, GitHub Pages, December 7):**
 
-| Version | Published link                                                               | Reference          | Total  | After reload in the same browser                                          |
-| ------- | ---------------------------------------------------------------------------- | ------------------ | ------ | ------------------------------------------------------------------------- |
-| A       | [Version A](https://mayumizurita.github.io/is117brand_studio/)               | `CF-20261207-YVG3` | $56.00 | Reference and total reported by the learner after the reload step (M × 2) |
-| B       | [Version B](https://mayumizurita.github.io/is117brand_studio/version-b.html) | `CF-20261207-QHBR` | $56.00 | Reference and total reported by the learner after the reload step (M × 2) |
+| Version | Published link                                                               | Reference          | Total  | After reload in the same browser                           |
+| ------- | ---------------------------------------------------------------------------- | ------------------ | ------ | ---------------------------------------------------------- |
+| A       | [Version A](https://mayumizurita.github.io/is117brand_studio/)               | `CF-20261207-YVG3` | $56.00 | Pass: still listed after reload (learner confirmed, M × 2) |
+| B       | [Version B](https://mayumizurita.github.io/is117brand_studio/version-b.html) | `CF-20261207-QHBR` | $56.00 | Pass: still listed after reload (learner confirmed, M × 2) |
 
 **Manual checks (learner):** phone, real device: _Not run yet_ · keyboard only (Tab, Shift+Tab, Enter, Space): _Not run yet_
 
