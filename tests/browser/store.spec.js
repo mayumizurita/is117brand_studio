@@ -196,6 +196,48 @@ for (const version of versions) {
       expect(errors).toEqual([]);
     });
 
+    test("product photos: arrows, thumbnails and sideways scrolling show all 3", async ({
+      page,
+    }) => {
+      await page.goto(version.path);
+      const count = page.locator("[data-gallery-count]");
+      const prev = page.getByRole("button", { name: "Previous photo" });
+      const next = page.getByRole("button", { name: "Next photo" });
+      const track = page.locator("[data-gallery-track]");
+      await expect(track.locator("img")).toHaveCount(3);
+      await expect(count).toHaveText("Photo 1 of 3");
+      await expect(prev).toBeDisabled();
+
+      await next.click();
+      await expect(count).toHaveText("Photo 2 of 3");
+      await expect(
+        page.getByRole("button", { name: "Photo 2 of 3: Worn" }),
+      ).toHaveAttribute("aria-current", "true");
+      await next.click();
+      await expect(count).toHaveText("Photo 3 of 3");
+      await expect(next).toBeDisabled();
+      await expect(track.locator("img").nth(2)).toBeInViewport();
+
+      await page
+        .getByRole("button", { name: "Photo 1 of 3: On a hanger" })
+        .click();
+      await expect(count).toHaveText("Photo 1 of 3");
+
+      await expect
+        .poll(() => track.evaluate((element) => element.scrollLeft))
+        .toBe(0);
+
+      // Sideways scrolling (a swipe on a phone) updates the counter too.
+      await track.evaluate((element) => {
+        element.style.scrollBehavior = "auto";
+        element.scrollLeft = element.clientWidth;
+      });
+      await expect(count).toHaveText("Photo 2 of 3");
+      await expect(page.locator(".product-visual")).toContainText(
+        "AI-generated concept images",
+      );
+    });
+
     test("US-5: contact, delivery and returns are reachable from the header", async ({
       page,
     }) => {
