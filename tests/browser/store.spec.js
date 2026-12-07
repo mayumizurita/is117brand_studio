@@ -174,7 +174,23 @@ for (const version of versions) {
       await expect(saved).toContainText("S × 1, M × 2");
       await expect(badge(page)).toHaveText("0");
 
+      // Clearing asks first: "Keep my orders" leaves history alone.
       await page.getByRole("button", { name: "Clear demo history" }).click();
+      await expect(page.locator("#clear-confirm")).toContainText(
+        "cannot be undone",
+      );
+      await expect(
+        page.getByRole("button", { name: "Keep my orders" }),
+      ).toBeFocused();
+      await page.getByRole("button", { name: "Keep my orders" }).click();
+      await expect(page.locator("#clear-confirm")).toBeHidden();
+      await expect(page.locator("#order-history li")).toHaveCount(1);
+      await expect(page.locator("#history-status")).toHaveText(
+        "Your demo orders were kept.",
+      );
+
+      await page.getByRole("button", { name: "Clear demo history" }).click();
+      await page.getByRole("button", { name: "Yes, clear history" }).click();
       await expect(page.locator("#order-history li")).toHaveCount(0);
       await page.reload();
       await expect(page.locator("#order-history li")).toHaveCount(0);
@@ -192,6 +208,9 @@ for (const version of versions) {
       });
       await page.reload();
       await expect(page.locator("#history-empty")).toBeVisible();
+      await expect(
+        page.getByText("will not appear on another device"),
+      ).toBeVisible();
       await expect(badge(page)).toHaveText("0");
       expect(errors).toEqual([]);
     });

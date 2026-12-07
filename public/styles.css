@@ -1372,6 +1372,26 @@ legend {
   margin-top: 0.6rem;
 }
 
+/* Confirm before clearing demo order history */
+.clear-confirm {
+  margin-top: 0.8rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: var(--color-paper);
+}
+
+.clear-confirm p {
+  margin: 0 0 0.8rem;
+}
+
+.clear-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
 /* Product photo gallery: swipe or scroll sideways, arrows and thumbnails */
 .gallery-frame {
   position: relative;
