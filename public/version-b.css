@@ -135,7 +135,7 @@
 .version-b .hero::before {
   position: absolute;
   inset: 2.5rem 3rem 2.5rem 56%;
-  background: url("assets/photos/morning-light.webp") center 35% / cover;
+  background: url("assets/photos/window-plants.webp") 55% 40% / cover;
   content: "";
 }
 
@@ -159,8 +159,14 @@
 }
 
 @media (width <= 760px) {
+  .version-b .hero {
+    padding-top: 13rem;
+  }
+
   .version-b .hero::before {
-    display: none;
+    inset: 1.25rem 1.25rem auto;
+    height: 11rem;
+    background-position: 55% 45%;
   }
 }
 
