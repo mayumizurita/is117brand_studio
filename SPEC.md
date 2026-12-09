@@ -215,6 +215,8 @@ What changed:
 
 4. **Product photo slides (Dec. 7):** the learner supplied two more ChatGPT images (the tee worn with jeans, and a neckline close-up) and asked for slides the shopper can scroll through. Both versions now show three photos in a sideways-scrolling gallery: swipe on a phone, or use the Previous and Next arrows, the three thumbnails, or the keyboard arrow keys on the focused gallery. A "Photo 2 of 3" counter updates as the photos move. The caption says all three are AI-generated concept images, not real stock or a real model.
 
+5. **Classmate fixes (Dec. 9):** from [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), [#14](https://github.com/mayumizurita/is117brand_studio/issues/14) and [#16](https://github.com/mayumizurita/is117brand_studio/issues/16). All five sizes now sit on one row. A visible “Fit and care” panel replaces the collapsed notes. It says the fit is regular and unisex, the size chart is fictional, and fabric and care details are not supplied yet. Product photos are square on wider screens, so the size and bag controls start higher on the page.
+
 **Image and font permissions**
 
 | Asset                                                                                                               | Source                                                                             | Permission / label                                                                             |
@@ -232,24 +234,25 @@ What changed:
 
 Automated checks run by the AI on December 6, re-run December 7 after the size guide and bag were added, against the local server (`node server.mjs`) in Chromium. CI repeats them on every push.
 
-| Story / check                | Input                                                         | Expected                                                                        | Version A | Version B |
-| ---------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------- | --------- |
-| US-1 no size                 | Add to bag with no size                                       | “Choose a size” error, focus on XS, bag count stays 0                           | Pass      | Pass      |
-| US-1 size guide              | Open Size guide, then Escape                                  | Rows XS–XL, “fictional demo chart” label, focus returns to the button           | Pass      | Pass      |
-| US-2 bag and total           | Add M × 2, then L × 1, then + on M, then remove L             | Count 2 → 3 → 4 → 3; total $56.00 → $84.00 → $112.00 → $84.00; image shown      | Pass      | Pass      |
-| US-2 invalid quantity        | 0, 11, empty                                                  | Error shown; bag count stays 0                                                  | Pass      | Pass      |
-| US-2 bag after reload        | Add XL × 3, reload                                            | Count 3, panel shows “Size XL, quantity 3” and $84.00                           | Pass      | Pass      |
-| US-3 checkout inputs         | Bag M × 2, no delivery, demo box unticked                     | Two errors; no confirmation; nothing saved                                      | Pass      | Pass      |
-| US-3 + US-4 order and reload | Bag M × 2 + S × 1, standard delivery, demo box, place, reload | Reference `CF-YYYYMMDD-XXXX`, $84.00 and “S × 1, M × 2” in history; bag emptied | Pass      | Pass      |
-| US-4 broken data             | Both saved keys set to broken data, reload                    | Empty history and bag, no page error                                            | Pass      | Pass      |
-| US-5 help                    | Header → Help                                                 | Contact, delivery and returns shown                                             | Pass      | Pass      |
-| Keyboard                     | Arrows for size, ArrowUp for quantity, Enter/Escape for panel | Bag panel opens and closes, focus returns; order placed; focus on confirmation  | Pass      | Pass      |
-| Phone width                  | 375px                                                         | No sideways scrolling                                                           | Pass      | Pass      |
-| Automated accessibility      | axe WCAG 2.1 AA scan                                          | No violations                                                                   | Pass      | Pass      |
-| Product photos               | Next, Next, thumbnail 1, then scroll sideways                 | Counter 2 → 3 → 1 → 2 of 3; arrows disable at the ends; AI label shown          | Pass      | Pass      |
-| Shared bag and history       | Add in A, check out in B, open A                              | B shows A's bag; A lists the Version B order                                    | Pass      | Pass      |
+| Story / check                | Input                                                         | Expected                                                                                       | Version A | Version B |
+| ---------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------- | --------- |
+| US-1 no size                 | Add to bag with no size                                       | “Choose a size” error, focus on XS, bag count stays 0                                          | Pass      | Pass      |
+| US-1 size guide              | Open Size guide, then Escape                                  | Rows XS–XL, “fictional demo chart” label, focus returns to the button                          | Pass      | Pass      |
+| US-2 bag and total           | Add M × 2, then L × 1, then + on M, then remove L             | Count 2 → 3 → 4 → 3; total $56.00 → $84.00 → $112.00 → $84.00; image shown                     | Pass      | Pass      |
+| US-2 invalid quantity        | 0, 11, empty                                                  | Error shown; bag count stays 0                                                                 | Pass      | Pass      |
+| US-2 bag after reload        | Add XL × 3, reload                                            | Count 3, panel shows “Size XL, quantity 3” and $84.00                                          | Pass      | Pass      |
+| US-3 checkout inputs         | Bag M × 2, no delivery, demo box unticked                     | Two errors; no confirmation; nothing saved                                                     | Pass      | Pass      |
+| US-3 + US-4 order and reload | Bag M × 2 + S × 1, standard delivery, demo box, place, reload | Reference `CF-YYYYMMDD-XXXX`, $84.00 and “S × 1, M × 2” in history; bag emptied                | Pass      | Pass      |
+| US-4 broken data             | Both saved keys set to broken data, reload                    | Empty history and bag, no page error                                                           | Pass      | Pass      |
+| US-5 help                    | Header → Help                                                 | Contact, delivery and returns shown                                                            | Pass      | Pass      |
+| Keyboard                     | Arrows for size, ArrowUp for quantity, Enter/Escape for panel | Bag panel opens and closes, focus returns; order placed; focus on confirmation                 | Pass      | Pass      |
+| US-1 sizes and fit notes     | 1280px wide, load the page                                    | XS–XL on one row; Fit and care panel visible with the fictional-chart and no-fabric-data notes | Pass      | Pass      |
+| Phone width                  | 375px                                                         | No sideways scrolling                                                                          | Pass      | Pass      |
+| Automated accessibility      | axe WCAG 2.1 AA scan                                          | No violations                                                                                  | Pass      | Pass      |
+| Product photos               | Next, Next, thumbnail 1, then scroll sideways                 | Counter 2 → 3 → 1 → 2 of 3; arrows disable at the ends; AI label shown                         | Pass      | Pass      |
+| Shared bag and history       | Add in A, check out in B, open A                              | B shows A's bag; A lists the Version B order                                                   | Pass      | Pass      |
 
-Full run (December 7): format, lint and 7 server tests passed; 32 browser tests passed (both store versions plus page checks for every store page and this build record). A passing axe scan is not full accessibility proof.
+Full run (December 9): format, lint and 7 server tests passed; 34 browser tests passed (both store versions plus page checks for every store page and this build record). A passing axe scan is not full accessibility proof.
 
 **Local save-and-reload example (AI run, local server, not the published site):** Version B, size M × 2, reference `CF-20261207-6DV9`, total $56.00, still listed after reload ([screenshot](public/evidence/build/version-b-history-after-reload.png)).
 
@@ -278,21 +281,27 @@ Requested in [issue #6](https://github.com/mayumizurita/is117brand_studio/issues
 
 **Task given:** “Buy one white tee in size M, quantity 2, using the demo checkout. Then tell me the order reference.” Same task in both versions; record observations before explaining anything.
 
-| Field                              | Version A     | Version B     |
-| ---------------------------------- | ------------- | ------------- |
-| Reviewer and date                  | _Not run yet_ | _Not run yet_ |
-| Reached confirmation without help? |               |               |
-| Quantity and total they ended with |               |               |
-| Where they hesitated or got stuck  |               |               |
-| What they said                     |               |               |
+| Field                              | Version A                                                                                                                                          | Version B                                                                                                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reviewer and date                  | Jit380, Dec. 7 ([#14](https://github.com/mayumizurita/is117brand_studio/issues/14))                                                                | Jit380, Dec. 7 ([#13](https://github.com/mayumizurita/is117brand_studio/issues/13), [#14](https://github.com/mayumizurita/is117brand_studio/issues/14))           |
+| Reached confirmation without help? | Not stated. Described checkout as “very clean and sufficied”                                                                                       | Not stated. Same checkout comment in #14                                                                                                                          |
+| Quantity and total they ended with | Not reported                                                                                                                                       | Not reported                                                                                                                                                      |
+| Where they hesitated or got stuck  | Not reported. Noted XL sat alone on a second row                                                                                                   | Not reported. Noted XL on a second row, fit and care notes hidden in a collapsed section, and a tall photo that meant more scrolling                              |
+| What they said                     | Prefers A: “its warmer design gives Cotton Fold more personality and makes the brand feel more welcoming”; prefers “having everything on one page” | “Clean, professional and easy to understand”; “a more structured shopping experience”; suggestions were “usability improvements rather than functionality errors” |
+
+**Limits:** the classmate wrote feedback in new issues instead of answering the scripted task on #6, so the order reference, final total and hesitation points were not recorded. The observations above are quoted from their issues, not from watching them.
 
 **Launch choice:** _Not chosen yet._ Learner picks A or B after the classmate test and explains why, using what the classmate did.
 
 ### GitHub feedback log
 
-| Feedback (issue, reviewer) | Decision: fix / investigate / save for later / decline | Why | Commit or PR | Reviewer retried? |
-| -------------------------- | ------------------------------------------------------ | --- | ------------ | ----------------- |
-| _None received yet_        |                                                        |     |              |                   |
+| Feedback (issue, reviewer)                                                                                                                                                                                                   | Decision: fix / investigate / save for later / decline | Why                                                                                             | Commit or PR                                                                                                                              | Reviewer retried? |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), Jit380: XL wraps to its own row on desktop (also [#14](https://github.com/mayumizurita/is117brand_studio/issues/14))                                     | Fix                                                    | Inconsistent layout with room to spare                                                          | All five sizes share one row at every width (classmate-fixes PR)                                                                          | Not yet           |
+| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13) and [#16](https://github.com/mayumizurita/is117brand_studio/issues/16), Jit380: show fit and care information instead of hiding it in a collapsed section | Fix                                                    | US-1 says fit notes should be visible beside the sizes; the collapsed section did not meet that | Visible “Fit and care” panel beside the sizes: regular unisex fit, fictional chart, fabric and care not supplied yet (classmate-fixes PR) | Not yet           |
+| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), Jit380: reduce product image height so buying controls need less scrolling                                                                               | Fix                                                    | Photo was about 825px tall at desktop width                                                     | Product photos are square on screens wider than 760px, capped at 72% of the window height (classmate-fixes PR)                            | Not yet           |
+| [#17](https://github.com/mayumizurita/is117brand_studio/issues/17), Jit380: recheck competitor prices, shipping and returns                                                                                                  | Investigate                                            | November prices were not reverified                                                             | See Research → Price and policy recheck (classmate-fixes PR)                                                                              | Not yet           |
+| [#15](https://github.com/mayumizurita/is117brand_studio/issues/15), Jit380: explain how Cotton Fold differs from UNIQLO, H&M and Hanes                                                                                       | Save for later                                         | Needs the learner's own reasoning first                                                         | Waiting on the learner                                                                                                                    | Not yet           |
 
 ## Product boundary
 
