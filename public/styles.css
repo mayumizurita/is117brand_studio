@@ -396,50 +396,64 @@ legend {
   font-size: 0.74rem;
 }
 
-.size-guide {
+.fit-notes {
   margin-top: 1rem;
-  border-block: 1px solid var(--color-line);
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-paper);
 }
 
-.size-guide summary {
-  padding-block: 0.85rem;
-  font-size: 0.78rem;
+.fit-notes-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
   font-weight: 650;
-  cursor: pointer;
+  letter-spacing: 0;
 }
 
-.size-guide summary:focus-visible {
-  outline: 3px solid var(--color-ink);
-  outline-offset: 3px;
+.fit-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
 }
 
-.size-guide-content {
-  max-width: 34rem;
-  padding: 0 0 0.85rem;
+.fit-facts div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+}
+
+.fit-facts dt {
+  font-weight: 650;
+}
+
+.fit-facts dd {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.fit-measure {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
   color: var(--color-muted);
   font-size: 0.74rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
-.size-guide-content p {
-  margin: 0.25rem 0 0.65rem;
-}
-
-.size-guide-content ol {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0;
-  padding-left: 1.25rem;
-}
-
-.size-guide-content .size-guide-note {
-  margin-top: 0.8rem;
-  color: var(--color-ink);
+@media (width <= 480px) {
+  .fit-facts div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
 }
 
 .size-options {
   display: grid;
-  grid-template-columns: repeat(4, minmax(2.8rem, 3.5rem));
+  grid-template-columns: repeat(5, minmax(2.6rem, 3.5rem));
   gap: 0.6rem;
   margin-top: 1rem;
 }
@@ -1370,6 +1384,18 @@ legend {
 
 .section-note {
   margin-top: 0.6rem;
+}
+
+/* Shorter product photos on wider screens, so the size and bag controls are closer */
+@media (width >= 761px) {
+  .gallery .shirt-image {
+    aspect-ratio: 1;
+    max-height: 72vh;
+  }
+
+  .gallery-slide:nth-child(2) .shirt-image {
+    object-position: 50% 20%;
+  }
 }
 
 /* Confirm before clearing demo order history */
