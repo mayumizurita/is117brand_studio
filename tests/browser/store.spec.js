@@ -60,6 +60,25 @@ for (const version of versions) {
       await expect(drawer(page)).toBeHidden();
     });
 
+    test("US-1: all five sizes share one row and fit notes are visible without opening anything", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(version.path);
+      const tops = await page
+        .locator(".size-option")
+        .evaluateAll((labels) =>
+          labels.map((label) => Math.round(label.getBoundingClientRect().top)),
+        );
+      expect(tops).toHaveLength(5);
+      expect(new Set(tops).size).toBe(1);
+      const notes = page.locator(".fit-notes");
+      await expect(notes).toBeVisible();
+      await expect(notes).toContainText("Regular, unisex");
+      await expect(notes).toContainText("no real garment measurements");
+      await expect(notes).toContainText("Fabric and care");
+    });
+
     test("US-1: the size guide lists XS to XL and closes with Escape", async ({
       page,
     }) => {
