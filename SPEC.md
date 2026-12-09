@@ -387,14 +387,14 @@ Requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) 
 
 Run by the AI on December 9 against the local server in Chromium; CI repeats them on every push.
 
-| Check                                                                                      | Result                                                                                                                  |
-| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Format, lint, 7 server tests                                                               | Pass                                                                                                                    |
-| 34 browser tests (both versions, US-1 to US-5, keyboard, axe scan, shared bag and history) | Pass                                                                                                                    |
-| Phone layout, Version A at 375px                                                           | No sideways scrolling; sizes on one row; Fit and care box readable; checkout, order history and help reachable          |
-| Links on Version A                                                                         | All in-page and site links resolve locally (styleguide, Version B, Orders, Help, README); no failed requests            |
-| User stories US-1 to US-5                                                                  | Still pass in the browser tests                                                                                         |
-| Saved reference and total                                                                  | Learner's published Dec. 7 orders matched after reload (Build A/B); the classmate's retry will be the post-change check |
+| Check                                                                                                                                   | Result                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Format, lint, 7 server tests                                                                                                            | Pass                                                                                                                    |
+| 36 browser tests (both versions, US-1 to US-5, keyboard, axe scans of every page including this Improve record, shared bag and history) | Pass                                                                                                                    |
+| Phone layout, Version A at 375px                                                                                                        | No sideways scrolling; sizes on one row; Fit and care box readable; checkout, order history and help reachable          |
+| Links on Version A                                                                                                                      | All in-page and site links resolve locally (styleguide, Version B, Orders, Help, README); no failed requests            |
+| User stories US-1 to US-5                                                                                                               | Still pass in the browser tests                                                                                         |
+| Saved reference and total                                                                                                               | Learner's published Dec. 7 orders matched after reload (Build A/B); the classmate's retry will be the post-change check |
 
 **Learner checks still to do:** try Version A on a real phone; place one more demo order on the live site and confirm the reference and total still match after reload.
 
