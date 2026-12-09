@@ -39,6 +39,15 @@ Classmate feedback asked for current prices, shipping and returns, with affordab
 
 **What this means for Cotton Fold:** the fictional $28 demo price is above the H&M and Hanes prices found, so “affordable for students” is **not supported** by this check and stays a hypothesis. These are different products with different fabrics and fits, so the comparison is about positioning, not value. If affordability matters to the audience, a future version would need a real price, delivery cost and return policy, disclosed beside the product as UNIQLO, H&M and Hanes do. Cotton Fold's delivery and size swap remain labeled fictional.
 
+### How Cotton Fold could stand out (December 9, refs [#15](https://github.com/mayumizurita/is117brand_studio/issues/15))
+
+A classmate asked what makes Cotton Fold different from UNIQLO, H&M and Hanes without unsupported product claims. The AI offered four options; **the learner chose two (December 9):**
+
+1. **Fit help before you buy.** UNIQLO and H&M describe fabric and show a model's size. Cotton Fold keeps the measuring steps, the size guide and a plain note about what is not known yet (real measurements, fabric and care) right beside the sizes, so a student can choose a size without guessing. _Already on the site:_ the Fit and care panel and size guide.
+2. **No surprises at checkout.** Hanes ties free shipping to a membership, and UNIQLO and H&M charge for mail returns (see the price and policy recheck above). Cotton Fold would show the full price, delivery and return terms on the product page before checkout. _Today:_ the price, delivery and size swap are shown up front but are fictional, and are labeled that way.
+
+**Why these two:** the AI suggested this pair because the classmate's own feedback pointed at fit ([#16](https://github.com/mayumizurita/is117brand_studio/issues/16)) and price transparency ([#17](https://github.com/mayumizurita/is117brand_studio/issues/17)). The learner agreed and chose them; the reason is AI-suggested, not yet in the learner's own words. Both are positioning ideas, not proof that students prefer Cotton Fold. A real launch would need real measurements, fabric and care facts and policies.
+
 ### Two possible brand positions
 
 - **A — Easy everyday student essential (recommended checkpoint position):** approachable, low-pressure help choosing a plain tee for repeated everyday use. UNIQLO and H&M show how concrete fit/care details support that decision. Keep Cotton Fold's existing gentle, effortless, youthful voice; affordability, softness and durability remain unverified rather than promises.
