@@ -383,7 +383,12 @@ Requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) 
 
 **New suggestion from the retry:** add a direct link from the order confirmation to the order history, so customers do not have to scroll to find it. **Decision:** save for later; noted as the next improvement. Not built in this round.
 
-**Swap roles:** the learner tests the classmate's store with the same task. _Not recorded yet._
+**Swap roles:** the learner tested the classmate's store on December 7 and posted feedback on their repository:
+
+- [Jit380/is117-brand-studio #9](https://github.com/Jit380/is117-brand-studio/issues/9): “Tested A and B on the live site — M × 2 = $40 and receipts survive refresh”
+- [Jit380/is117-brand-studio #10](https://github.com/Jit380/is117-brand-studio/issues/10): “Mobile walkthrough for #3 — navigation, size selection and sizing note”
+
+(Titles quoted from the learner's issues; details are in each issue.)
 
 ### 4. Checks after the change
 
