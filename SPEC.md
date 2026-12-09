@@ -8,8 +8,8 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 - Stage: BRAND-001 merged in [PR #2](https://github.com/mayumizurita/is117brand_studio/pull/2) on November 3, 2026; research checkpoint updated November 15.
 - Current feature: Improve (December 9) on the launch version, Version A. Build A/B finished December 9 with Version A chosen.
-- Status: classmate feedback (#13, #14, #16) fixed in PR #18; research issues #15 and #17 answered. Peer retry requested in issue #19.
-- Next small action: classmate completes the retry in issue #19; learner tests the classmate's store in return.
+- Status: classmate feedback (#13, #14, #16) fixed in PR #18; research issues #15 and #17 answered. Classmate retry completed December 9 in issue #19 (reference and total matched).
+- Next small action: submit the Improve link; optional next improvement is a link from the confirmation to order history.
 
 ## Research
 
@@ -334,7 +334,7 @@ Started December 9, 2026 (America/New_York). **Launch version: Version A** (see 
 - **Choice:** improve Version A using what a real classmate saw, then have the same classmate repeat the task.
 - **Evidence:** peer issues [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), [#14](https://github.com/mayumizurita/is117brand_studio/issues/14) and [#16](https://github.com/mayumizurita/is117brand_studio/issues/16); fix in [PR #18](https://github.com/mayumizurita/is117brand_studio/pull/18); retry requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19).
 - **Check:** the same classmate explains the offer, picks a size and quantity, places a demo order, reloads, and finds the same reference and total.
-- **Result and next step:** the fix is live. **The retry has not happened yet.** Next: the classmate completes [#19](https://github.com/mayumizurita/is117brand_studio/issues/19), and the learner tests the classmate's store in return (swap roles).
+- **Result and next step:** the fix is live, and the same classmate retried on December 9 ([#19](https://github.com/mayumizurita/is117brand_studio/issues/19)): they explained the offer, ordered L × 1, and found the same reference `CF-20261209-PTGY` and total $28.00 after reloading. They said the changes addressed their earlier concerns. Next: their new suggestion (a link from the confirmation to order history) is saved for later.
 
 ### Links
 
@@ -369,19 +369,21 @@ Before and after: the [December 7 screenshot](public/evidence/build/version-a-de
 
 ### 3. The same classmate tries again
 
-Requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) on December 9.
+Requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) on December 9; Jit380 replied the same day ([comment](https://github.com/mayumizurita/is117brand_studio/issues/19#issuecomment-7566492738)). Results below are quoted or copied from their reply; the AI did not watch the session.
 
-| Field                                     | Result        |
-| ----------------------------------------- | ------------- |
-| Reviewer and date                         | _Not run yet_ |
-| Their explanation of the offer            |               |
-| Size and quantity                         |               |
-| Reference and total on confirmation       |               |
-| Reference and total after reload (match?) |               |
-| Where they hesitated                      |               |
-| Did the #13/#16 changes help?             |               |
+| Field                                     | Result                                                                                                                                                                           |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reviewer and date                         | Jit380, December 9, 2026, desktop                                                                                                                                                |
+| Their explanation of the offer            | “Cotton Fold offers a simple white T-shirt designed for comfortable everyday wear, with an emphasis on simplicity and versatility.”                                              |
+| Size and quantity                         | L × 1                                                                                                                                                                            |
+| Reference and total on confirmation       | `CF-20261209-PTGY`, $28.00                                                                                                                                                       |
+| Reference and total after reload (match?) | `CF-20261209-PTGY`, $28.00. **Match** (“Both the order reference and total matched in the ‘Your demo orders’ section”)                                                           |
+| Where they hesitated                      | None reported. “The order confirmation was clear and provided all the necessary information.”                                                                                    |
+| Did the #13/#16 changes help?             | Yes: sizes on one row, fit and care beside the sizes and the shorter image “make the layout more organized and efficient”; “the updated version addresses my previous concerns.” |
 
-**Swap roles:** the learner tests the classmate's store with the same task. _Not done yet._ Link to the learner's issue on their repository: _pending_.
+**New suggestion from the retry:** add a direct link from the order confirmation to the order history, so customers do not have to scroll to find it. **Decision:** save for later; noted as the next improvement. Not built in this round.
+
+**Swap roles:** the learner tests the classmate's store with the same task. _Not recorded yet._
 
 ### 4. Checks after the change
 
