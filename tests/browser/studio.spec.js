@@ -5,6 +5,7 @@ for (const route of [
   "/",
   "/version-b.html",
   "/build.html",
+  "/improve.html",
   "/styleguide.html",
   "/studio.html",
 ]) {
