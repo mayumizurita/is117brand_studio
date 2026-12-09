@@ -90,10 +90,8 @@
         <li>
           <strong>Choice:</strong> Two working versions of the same store,
           sharing one script, one stylesheet, one product record and one order
-          history. <strong>Launch version:</strong>
-          <em
-            >Not chosen yet. Learner decides after the classmate test below.</em
-          >
+          history. <strong>Launch version:</strong> Version A, chosen by the
+          learner on December 9 after the classmate test (see below).
         </li>
         <li>
           <strong>Evidence:</strong> Plan user stories US-1 to US-5; automated
@@ -114,8 +112,10 @@
           automated checks, and the learner placed a demo order on each
           published version and confirmed it was still listed after a reload (A:
           <code>CF-20261207-YVG3</code>, B: <code>CF-20261207-QHBR</code>, both
-          $56.00). Next: a classmate tries both versions without coaching, then
-          the learner picks the launch version.
+          $56.00). A classmate reviewed both versions (#13, #14) and their
+          layout feedback was fixed on December 9. The learner chose Version A
+          to launch. Next: ask the classmate to recheck the fixes, then the
+          Improve section.
         </li>
       </ul>
       <h2>Links</h2>
@@ -337,14 +337,39 @@
       </ul>
       <ol start="4">
         <li>
-          <strong>Product photo slides (Dec. 7):</strong> the learner supplied
-          two more ChatGPT images (the tee worn with jeans, and a neckline
-          close-up) and asked for slides the shopper can scroll through. Both
-          versions now show three photos in a sideways-scrolling gallery: swipe
-          on a phone, or use the Previous and Next arrows, the three thumbnails,
-          or the keyboard arrow keys on the focused gallery. A &quot;Photo 2 of
-          3&quot; counter updates as the photos move. The caption says all three
-          are AI-generated concept images, not real stock or a real model.
+          <p>
+            <strong>Product photo slides (Dec. 7):</strong> the learner supplied
+            two more ChatGPT images (the tee worn with jeans, and a neckline
+            close-up) and asked for slides the shopper can scroll through. Both
+            versions now show three photos in a sideways-scrolling gallery:
+            swipe on a phone, or use the Previous and Next arrows, the three
+            thumbnails, or the keyboard arrow keys on the focused gallery. A
+            &quot;Photo 2 of 3&quot; counter updates as the photos move. The
+            caption says all three are AI-generated concept images, not real
+            stock or a real model.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Classmate fixes (Dec. 9):</strong> from
+            <a
+              href="https://github.com/mayumizurita/is117brand_studio/issues/13"
+              >#13</a
+            >,
+            <a
+              href="https://github.com/mayumizurita/is117brand_studio/issues/14"
+              >#14</a
+            >
+            and
+            <a
+              href="https://github.com/mayumizurita/is117brand_studio/issues/16"
+              >#16</a
+            >. All five sizes now sit on one row. A visible “Fit and care” panel
+            replaces the collapsed notes. It says the fit is regular and unisex,
+            the size chart is fictional, and fabric and care details are not
+            supplied yet. Product photos are square on wider screens, so the
+            size and bag controls start higher on the page.
+          </p>
         </li>
       </ol>
       <p><strong>Image and font permissions</strong></p>
@@ -525,6 +550,16 @@
             <td>Pass</td>
           </tr>
           <tr>
+            <td>US-1 sizes and fit notes</td>
+            <td>1280px wide, load the page</td>
+            <td>
+              XS–XL on one row; Fit and care panel visible with the
+              fictional-chart and no-fabric-data notes
+            </td>
+            <td>Pass</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
             <td>Phone width</td>
             <td>375px</td>
             <td>No sideways scrolling</td>
@@ -558,7 +593,7 @@
         </tbody>
       </table>
       <p>
-        Full run (December 7): format, lint and 7 server tests passed; 32
+        Full run (December 9): format, lint and 7 server tests passed; 34
         browser tests passed (both store versions plus page checks for every
         store page and this build record). A passing axe scan is not full
         accessibility proof.
@@ -689,6 +724,20 @@
           <tr>
             <td>
               <img
+                src="evidence/build/version-a-product-fit-desktop.png"
+                alt="Version A product area after the Dec. 9 fixes: five sizes on one row and the visible Fit and care panel"
+              />
+            </td>
+            <td>
+              <img
+                src="evidence/build/version-b-product-fit-desktop.png"
+                alt="Version B product area after the Dec. 9 fixes"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img
                 src="evidence/build/version-a-size-guide-desktop.png"
                 alt="Version A size guide, XS to XL"
               />
@@ -725,35 +774,73 @@
         <tbody>
           <tr>
             <td>Reviewer and date</td>
-            <td><em>Not run yet</em></td>
-            <td><em>Not run yet</em></td>
+            <td>
+              Jit380, Dec. 7 (<a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/14"
+                >#14</a
+              >)
+            </td>
+            <td>
+              Jit380, Dec. 7 (<a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/13"
+                >#13</a
+              >,
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/14"
+                >#14</a
+              >)
+            </td>
           </tr>
           <tr>
             <td>Reached confirmation without help?</td>
-            <td></td>
-            <td></td>
+            <td>
+              Not stated. Described checkout as “very clean and sufficied”
+            </td>
+            <td>Not stated. Same checkout comment in #14</td>
           </tr>
           <tr>
             <td>Quantity and total they ended with</td>
-            <td></td>
-            <td></td>
+            <td>Not reported</td>
+            <td>Not reported</td>
           </tr>
           <tr>
             <td>Where they hesitated or got stuck</td>
-            <td></td>
-            <td></td>
+            <td>Not reported. Noted XL sat alone on a second row</td>
+            <td>
+              Not reported. Noted XL on a second row, fit and care notes hidden
+              in a collapsed section, and a tall photo that meant more scrolling
+            </td>
           </tr>
           <tr>
             <td>What they said</td>
-            <td></td>
-            <td></td>
+            <td>
+              Prefers A: “its warmer design gives Cotton Fold more personality
+              and makes the brand feel more welcoming”; prefers “having
+              everything on one page”
+            </td>
+            <td>
+              “Clean, professional and easy to understand”; “a more structured
+              shopping experience”; suggestions were “usability improvements
+              rather than functionality errors”
+            </td>
           </tr>
         </tbody>
       </table>
       <p>
-        <strong>Launch choice:</strong> <em>Not chosen yet.</em> Learner picks A
-        or B after the classmate test and explains why, using what the classmate
-        did.
+        <strong>Limits:</strong> the classmate wrote feedback in new issues
+        instead of answering the scripted task on #6, so the order reference,
+        final total and hesitation points were not recorded. The observations
+        above are quoted from their issues, not from watching them.
+      </p>
+      <p>
+        <strong>Launch choice (learner, December 9): Version A.</strong> In the
+        learner&#39;s words: “lets also go with version A. I like it too.” The
+        learner agreed with the classmate&#39;s preference in
+        <a href="https://github.com/mayumizurita/is117brand_studio/issues/14"
+          >#14</a
+        >: a warmer design with more personality and everything on one page. The
+        AI had suggested A for the same reason before the learner chose. This is
+        one classmate&#39;s preference, not proof that A sells better.
       </p>
       <h2>GitHub feedback log</h2>
       <table>
@@ -768,11 +855,90 @@
         </thead>
         <tbody>
           <tr>
-            <td><em>None received yet</em></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/13"
+                >#13</a
+              >, Jit380: XL wraps to its own row on desktop (also
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/14"
+                >#14</a
+              >)
+            </td>
+            <td>Fix</td>
+            <td>Inconsistent layout with room to spare</td>
+            <td>
+              All five sizes share one row at every width (classmate-fixes PR)
+            </td>
+            <td>Not yet</td>
+          </tr>
+          <tr>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/13"
+                >#13</a
+              >
+              and
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/16"
+                >#16</a
+              >, Jit380: show fit and care information instead of hiding it in a
+              collapsed section
+            </td>
+            <td>Fix</td>
+            <td>
+              US-1 says fit notes should be visible beside the sizes; the
+              collapsed section did not meet that
+            </td>
+            <td>
+              Visible “Fit and care” panel beside the sizes: regular unisex fit,
+              fictional chart, fabric and care not supplied yet (classmate-fixes
+              PR)
+            </td>
+            <td>Not yet</td>
+          </tr>
+          <tr>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/13"
+                >#13</a
+              >, Jit380: reduce product image height so buying controls need
+              less scrolling
+            </td>
+            <td>Fix</td>
+            <td>Photo was about 825px tall at desktop width</td>
+            <td>
+              Product photos are square on screens wider than 760px, capped at
+              72% of the window height (classmate-fixes PR)
+            </td>
+            <td>Not yet</td>
+          </tr>
+          <tr>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/17"
+                >#17</a
+              >, Jit380: recheck competitor prices, shipping and returns
+            </td>
+            <td>Investigate</td>
+            <td>November prices were not reverified</td>
+            <td>
+              See Research → Price and policy recheck (classmate-fixes PR)
+            </td>
+            <td>Not yet</td>
+          </tr>
+          <tr>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/issues/15"
+                >#15</a
+              >, Jit380: explain how Cotton Fold differs from UNIQLO, H&amp;M
+              and Hanes
+            </td>
+            <td>Save for later</td>
+            <td>Needs the learner&#39;s own reasoning first</td>
+            <td>Waiting on the learner</td>
+            <td>Not yet</td>
           </tr>
         </tbody>
       </table>

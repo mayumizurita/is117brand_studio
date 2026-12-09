@@ -27,6 +27,18 @@ Original US product pages opened November 15, 2026; prior project screenshots/au
 
 Existing November 11 audits add context: UNIQLO's corrected E07/E08 log supersedes its wrong-item cart observation; H&M stopped at an email gate; Hanes reached checkout without submitting personal data. Their estimates are historical, not current checkout results. Relevant audit logs and screenshots are preserved under this repository's [research evidence](public/evidence/research/) for inspection.
 
+### Price and policy recheck (December 9, refs [#17](https://github.com/mayumizurita/is117brand_studio/issues/17))
+
+Classmate feedback asked for current prices, shipping and returns, with affordability kept as a hypothesis. The AI reread the same three product pages on December 9, 2026 using an automated page reader, not a browser checkout. Prices change with sales; recheck in a browser before relying on them.
+
+| Brand and product                                                                                                  | Price shown                                                                          | Shipping                                                                             | Returns                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| [UNIQLO Crew Neck T-Shirt](https://www.uniqlo.com/us/en/products/E424873-000/00)                                   | Not shown in the text the reader retrieved; check in a browser                       | $7.99 standard; free over $99 or with in-store pickup                                | Within 30 days including the shipping date; customer usually pays return shipping by mail |
+| [H&M Regular Fit T-shirt](https://www2.hm.com/en_us/productpage.0685816001.html)                                   | $7.99                                                                                | US address required; terms beyond that not shown on the product page                 | $5.99 by mail; free in store                                                              |
+| [Hanes Perfect-T, OSL04](https://www.hanes.com/products/hanes-perfect-t-women-s-short-sleeve-cotton-t-shirt/osl04) | “$14 $11” with no labels (likely $14 regular, $11 sale); “Buy 3+ get 20% off” banner | Free standard shipping over $50 for Hanes Rewards members; standard rates for guests | “Returns are always free for members and guests”                                          |
+
+**What this means for Cotton Fold:** the fictional $28 demo price is above the H&M and Hanes prices found, so “affordable for students” is **not supported** by this check and stays a hypothesis. These are different products with different fabrics and fits, so the comparison is about positioning, not value. If affordability matters to the audience, a future version would need a real price, delivery cost and return policy, disclosed beside the product as UNIQLO, H&M and Hanes do. Cotton Fold's delivery and size swap remain labeled fictional.
+
 ### Two possible brand positions
 
 - **A — Easy everyday student essential (recommended checkpoint position):** approachable, low-pressure help choosing a plain tee for repeated everyday use. UNIQLO and H&M show how concrete fit/care details support that decision. Keep Cotton Fold's existing gentle, effortless, youthful voice; affordability, softness and durability remain unverified rather than promises.
@@ -162,10 +174,10 @@ Built December 6, 2026 (America/New_York) from the [Plan](#plan). [Published bui
 
 **Build update**
 
-- **Choice:** Two working versions of the same store, sharing one script, one stylesheet, one product record and one order history. **Launch version:** _Not chosen yet. Learner decides after the classmate test below._
+- **Choice:** Two working versions of the same store, sharing one script, one stylesheet, one product record and one order history. **Launch version:** Version A, chosen by the learner on December 9 after the classmate test (see below).
 - **Evidence:** Plan user stories US-1 to US-5; automated browser checks below; screenshots in [public/evidence/build](public/evidence/build/).
 - **Check:** Same task in both versions: choose size M, quantity 2, add it to the bag, check the $56.00 total in the bag panel, place a demo order, reload, find the reference and total in order history.
-- **Result and next step:** Both versions pass the automated checks, and the learner placed a demo order on each published version and confirmed it was still listed after a reload (A: `CF-20261207-YVG3`, B: `CF-20261207-QHBR`, both $56.00). Next: a classmate tries both versions without coaching, then the learner picks the launch version.
+- **Result and next step:** Both versions pass the automated checks, and the learner placed a demo order on each published version and confirmed it was still listed after a reload (A: `CF-20261207-YVG3`, B: `CF-20261207-QHBR`, both $56.00). A classmate reviewed both versions (#13, #14) and their layout feedback was fixed on December 9. The learner chose Version A to launch. Next: ask the classmate to recheck the fixes, then the Improve section.
 
 ### Links
 
@@ -267,13 +279,14 @@ Full run (December 9): format, lint and 7 server tests passed; 34 browser tests 
 
 ### Screenshots
 
-| Version A: one page                                                                                                                               | Version B: step by step                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| ![Version A desktop: pastel one-page store with size, quantity, order summary and checkout together](public/evidence/build/version-a-desktop.png) | ![Version B desktop: modernist store showing step 1 of 3, size and quantity](public/evidence/build/version-b-desktop.png)    |
-| ![Version A at phone width](public/evidence/build/version-a-phone.png)                                                                            | ![Version B at phone width](public/evidence/build/version-b-phone.png)                                                       |
-| ![Version A bag panel with sizes S and M and an $84.00 total](public/evidence/build/version-a-bag-desktop.png)                                    | ![Version B bag panel at phone width](public/evidence/build/version-b-bag-phone.png)                                         |
-| ![Version A product photos, showing photo 2 of 3: the tee worn with jeans](public/evidence/build/version-a-gallery-desktop.png)                   | ![Version B product photos at phone width, showing the neckline close-up](public/evidence/build/version-b-gallery-phone.png) |
-| ![Version A size guide, XS to XL](public/evidence/build/version-a-size-guide-desktop.png)                                                         | ![Version B size guide, XS to XL](public/evidence/build/version-b-size-guide-desktop.png)                                    |
+| Version A: one page                                                                                                                                                 | Version B: step by step                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| ![Version A desktop: pastel one-page store with size, quantity, order summary and checkout together](public/evidence/build/version-a-desktop.png)                   | ![Version B desktop: modernist store showing step 1 of 3, size and quantity](public/evidence/build/version-b-desktop.png)    |
+| ![Version A at phone width](public/evidence/build/version-a-phone.png)                                                                                              | ![Version B at phone width](public/evidence/build/version-b-phone.png)                                                       |
+| ![Version A bag panel with sizes S and M and an $84.00 total](public/evidence/build/version-a-bag-desktop.png)                                                      | ![Version B bag panel at phone width](public/evidence/build/version-b-bag-phone.png)                                         |
+| ![Version A product photos, showing photo 2 of 3: the tee worn with jeans](public/evidence/build/version-a-gallery-desktop.png)                                     | ![Version B product photos at phone width, showing the neckline close-up](public/evidence/build/version-b-gallery-phone.png) |
+| ![Version A product area after the Dec. 9 fixes: five sizes on one row and the visible Fit and care panel](public/evidence/build/version-a-product-fit-desktop.png) | ![Version B product area after the Dec. 9 fixes](public/evidence/build/version-b-product-fit-desktop.png)                    |
+| ![Version A size guide, XS to XL](public/evidence/build/version-a-size-guide-desktop.png)                                                                           | ![Version B size guide, XS to XL](public/evidence/build/version-b-size-guide-desktop.png)                                    |
 
 ### Classmate test (no coaching)
 
@@ -291,7 +304,7 @@ Requested in [issue #6](https://github.com/mayumizurita/is117brand_studio/issues
 
 **Limits:** the classmate wrote feedback in new issues instead of answering the scripted task on #6, so the order reference, final total and hesitation points were not recorded. The observations above are quoted from their issues, not from watching them.
 
-**Launch choice:** _Not chosen yet._ Learner picks A or B after the classmate test and explains why, using what the classmate did.
+**Launch choice (learner, December 9): Version A.** In the learner's words: “lets also go with version A. I like it too.” The learner agreed with the classmate's preference in [#14](https://github.com/mayumizurita/is117brand_studio/issues/14): a warmer design with more personality and everything on one page. The AI had suggested A for the same reason before the learner chose. This is one classmate's preference, not proof that A sells better.
 
 ### GitHub feedback log
 
