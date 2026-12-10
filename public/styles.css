@@ -1453,6 +1453,15 @@ legend {
   object-position: 70% 40%;
 }
 
+/* Show the whole hanger shirt instead of cropping it; the frame matches the photo's grey */
+.gallery-slide:first-child {
+  background: rgb(225 225 225);
+}
+
+.gallery-slide:first-child .shirt-image {
+  object-fit: contain;
+}
+
 .gallery-arrow {
   position: absolute;
   top: 50%;
