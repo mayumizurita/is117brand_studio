@@ -7,9 +7,9 @@ This is the durable agreement between the learner and agent. Keep it concise and
 ## Current stage
 
 - Stage: BRAND-001 merged in [PR #2](https://github.com/mayumizurita/is117brand_studio/pull/2) on November 3, 2026; research checkpoint updated November 15.
-- Current feature: Build A/B (two working store versions, December 6); plan documentation (drafted December 6, learner review pending); existing storefront behavior retained.
-- Status: source comparison and audience rationale documented; class-peer feedback outstanding in [issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3). PR #2 has no submitted reviews; merge is not evidence of peer approval.
-- Next small action: obtain class-peer feedback on the plan (issue #4) and research (issue #3); plan items reviewed December 6.
+- Current feature: Improve (December 9) on the launch version, Version A. Build A/B finished December 9 with Version A chosen.
+- Status: classmate feedback (#13, #14, #16) fixed in PR #18; research issues #15 and #17 answered. Classmate retry completed December 9 in issue #19 (reference and total matched).
+- Next small action: submit the Improve link; optional next improvement is a link from the confirmation to order history.
 
 ## Research
 
@@ -68,7 +68,7 @@ The **Innocent** is the brand's gentle, effortless, youthful character, not a cl
 
 ### Feedback, revision and planned checks
 
-[Existing feedback/work issue #1](https://github.com/mayumizurita/is117brand_studio/issues/1) contains the owner's implementation plan, not class-peer feedback. No actual peer feedback was available there or in its comments when checked November 15. [Research feedback issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3) tracks this missing step. **Outstanding:** obtain a class review, record the actual question/comment, the student's response, and either the revision or a reason to keep the approach. No reviewer approval is claimed.
+[Existing feedback/work issue #1](https://github.com/mayumizurita/is117brand_studio/issues/1) contains the owner's implementation plan, not class-peer feedback. **Class-peer research feedback received December 7:** classmate Jit380 posted [#15](https://github.com/mayumizurita/is117brand_studio/issues/15) (brand differentiation), [#16](https://github.com/mayumizurita/is117brand_studio/issues/16) (fit and material transparency) and [#17](https://github.com/mayumizurita/is117brand_studio/issues/17) (competitive pricing). Each was answered on December 9; see the price and policy recheck and “How Cotton Fold could stand out” above, and the Build A/B feedback log. [Research feedback issue #3](https://github.com/mayumizurita/is117brand_studio/issues/3) tracked this step and was closed December 9.
 
 **Revision in this checkpoint:** connected three original sources to proposed features; compared everyday and premium positions; retained the existing student/postmodern direction provisionally; made product and persona uncertainties explicit. This is an AI-assisted research/documentation revision, not a response to invented peer feedback.
 
@@ -170,10 +170,10 @@ Drafted December 6, 2026 (America/New_York) following the [Project Plan Guide](h
 
 **GitHub feedback log** (each comment gets one decision, with a reason)
 
-| Feedback (issue, reviewer)                                                                                        | Decision: fix / investigate / save for later / decline | Why                                                                                                                                                                                                                                | Commit or PR (links the issue)                                     | Reviewer retried? |
-| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------- |
-| #9, Jit380: say that order history is saved only in this browser, so customers do not expect it on another device | Fix                                                    | Both versions already said "Saved in this browser only" and explained local storage under the history. The note now also says orders will not appear on another device.                                                            | [PR 12](https://github.com/mayumizurita/is117brand_studio/pull/12) | Not yet           |
-| #9, Jit380: ask for confirmation before clearing order history                                                    | Fix                                                    | One click deleted every saved order. "Clear demo history" now opens a confirmation ("This cannot be undone") with "Yes, clear history" and "Keep my orders"; focus starts on "Keep my orders". A browser test checks both choices. | [PR 12](https://github.com/mayumizurita/is117brand_studio/pull/12) | Not yet           |
+| Feedback (issue, reviewer)                                                                                        | Decision: fix / investigate / save for later / decline | Why                                                                                                                                                                                                                                | Commit or PR (links the issue)                                     | Reviewer retried?                                     |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------- |
+| #9, Jit380: say that order history is saved only in this browser, so customers do not expect it on another device | Fix                                                    | Both versions already said "Saved in this browser only" and explained local storage under the history. The note now also says orders will not appear on another device.                                                            | [PR 12](https://github.com/mayumizurita/is117brand_studio/pull/12) | No. Learner closed the issue Dec. 9 without a recheck |
+| #9, Jit380: ask for confirmation before clearing order history                                                    | Fix                                                    | One click deleted every saved order. "Clear demo history" now opens a confirmation ("This cannot be undone") with "Yes, clear history" and "Keep my orders"; focus starts on "Keep my orders". A browser test checks both choices. | [PR 12](https://github.com/mayumizurita/is117brand_studio/pull/12) | No. Learner closed the issue Dec. 9 without a recheck |
 
 Process: review each comment with the AI assistant, decide, and explain why. Reference the issue number in the commit or pull request (for example, “Revise US-4 check, refs #4”). Ask the reviewer to retry before closing the issue. If waiting on a reviewer, record the request date here and contact Professor Williams.
 
@@ -186,7 +186,7 @@ Built December 6, 2026 (America/New_York) from the [Plan](#plan). [Published bui
 - **Choice:** Two working versions of the same store, sharing one script, one stylesheet, one product record and one order history. **Launch version:** Version A, chosen by the learner on December 9 after the classmate test (see below).
 - **Evidence:** Plan user stories US-1 to US-5; automated browser checks below; screenshots in [public/evidence/build](public/evidence/build/).
 - **Check:** Same task in both versions: choose size M, quantity 2, add it to the bag, check the $56.00 total in the bag panel, place a demo order, reload, find the reference and total in order history.
-- **Result and next step:** Both versions pass the automated checks, and the learner placed a demo order on each published version and confirmed it was still listed after a reload (A: `CF-20261207-YVG3`, B: `CF-20261207-QHBR`, both $56.00). A classmate reviewed both versions (#13, #14) and their layout feedback was fixed on December 9. The learner chose Version A to launch. Next: ask the classmate to recheck the fixes, then the Improve section.
+- **Result and next step:** Both versions pass the automated checks, and the learner placed a demo order on each published version and confirmed it was still listed after a reload (A: `CF-20261207-YVG3`, B: `CF-20261207-QHBR`, both $56.00). A classmate reviewed both versions (#13, #14) and their layout feedback was fixed on December 9. The learner chose Version A to launch. Next: the Improve section below.
 
 ### Links
 
@@ -317,13 +317,93 @@ Requested in [issue #6](https://github.com/mayumizurita/is117brand_studio/issues
 
 ### GitHub feedback log
 
-| Feedback (issue, reviewer)                                                                                                                                                                                                   | Decision: fix / investigate / save for later / decline | Why                                                                                             | Commit or PR                                                                                                                              | Reviewer retried? |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), Jit380: XL wraps to its own row on desktop (also [#14](https://github.com/mayumizurita/is117brand_studio/issues/14))                                     | Fix                                                    | Inconsistent layout with room to spare                                                          | All five sizes share one row at every width (classmate-fixes PR)                                                                          | Not yet           |
-| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13) and [#16](https://github.com/mayumizurita/is117brand_studio/issues/16), Jit380: show fit and care information instead of hiding it in a collapsed section | Fix                                                    | US-1 says fit notes should be visible beside the sizes; the collapsed section did not meet that | Visible “Fit and care” panel beside the sizes: regular unisex fit, fictional chart, fabric and care not supplied yet (classmate-fixes PR) | Not yet           |
-| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), Jit380: reduce product image height so buying controls need less scrolling                                                                               | Fix                                                    | Photo was about 825px tall at desktop width                                                     | Product photos are square on screens wider than 760px, capped at 72% of the window height (classmate-fixes PR)                            | Not yet           |
-| [#17](https://github.com/mayumizurita/is117brand_studio/issues/17), Jit380: recheck competitor prices, shipping and returns                                                                                                  | Investigate                                            | November prices were not reverified                                                             | See Research → Price and policy recheck (classmate-fixes PR)                                                                              | Not yet           |
-| [#15](https://github.com/mayumizurita/is117brand_studio/issues/15), Jit380: explain how Cotton Fold differs from UNIQLO, H&M and Hanes                                                                                       | Save for later                                         | Needs the learner's own reasoning first                                                         | Waiting on the learner                                                                                                                    | Not yet           |
+| Feedback (issue, reviewer)                                                                                                                                                                                                   | Decision: fix / investigate / save for later / decline | Why                                                                                             | Commit or PR                                                                                                                              | Reviewer retried?                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), Jit380: XL wraps to its own row on desktop (also [#14](https://github.com/mayumizurita/is117brand_studio/issues/14))                                     | Fix                                                    | Inconsistent layout with room to spare                                                          | All five sizes share one row at every width (classmate-fixes PR)                                                                          | Retry requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) (Improve); issue closed Dec. 9 |
+| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13) and [#16](https://github.com/mayumizurita/is117brand_studio/issues/16), Jit380: show fit and care information instead of hiding it in a collapsed section | Fix                                                    | US-1 says fit notes should be visible beside the sizes; the collapsed section did not meet that | Visible “Fit and care” panel beside the sizes: regular unisex fit, fictional chart, fabric and care not supplied yet (classmate-fixes PR) | Retry requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) (Improve); issue closed Dec. 9 |
+| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), Jit380: reduce product image height so buying controls need less scrolling                                                                               | Fix                                                    | Photo was about 825px tall at desktop width                                                     | Product photos are square on screens wider than 760px, capped at 72% of the window height (classmate-fixes PR)                            | Retry requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) (Improve); issue closed Dec. 9 |
+| [#17](https://github.com/mayumizurita/is117brand_studio/issues/17), Jit380: recheck competitor prices, shipping and returns                                                                                                  | Investigate                                            | November prices were not reverified                                                             | See Research → Price and policy recheck (classmate-fixes PR)                                                                              | No. Learner closed the issue Dec. 9 without a recheck                                                                |
+| [#15](https://github.com/mayumizurita/is117brand_studio/issues/15), Jit380: explain how Cotton Fold differs from UNIQLO, H&M and Hanes                                                                                       | Save for later                                         | Needs the learner's own reasoning first                                                         | Waiting on the learner                                                                                                                    | No. Learner closed the issue Dec. 9 without a recheck                                                                |
+
+## Improve
+
+Started December 9, 2026 (America/New_York). **Launch version: Version A** (see [Build A/B → launch choice](#build-ab)). [Published Improve record](https://mayumizurita.github.io/is117brand_studio/improve.html).
+
+**Improve update**
+
+- **Choice:** improve Version A using what a real classmate saw, then have the same classmate repeat the task.
+- **Evidence:** peer issues [#13](https://github.com/mayumizurita/is117brand_studio/issues/13), [#14](https://github.com/mayumizurita/is117brand_studio/issues/14) and [#16](https://github.com/mayumizurita/is117brand_studio/issues/16); fix in [PR #18](https://github.com/mayumizurita/is117brand_studio/pull/18); retry requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19).
+- **Check:** the same classmate explains the offer, picks a size and quantity, places a demo order, reloads, and finds the same reference and total.
+- **Result and next step:** the fix is live, and the same classmate retried on December 9 ([#19](https://github.com/mayumizurita/is117brand_studio/issues/19)): they explained the offer, ordered L × 1, and found the same reference `CF-20261209-PTGY` and total $28.00 after reloading. They said the changes addressed their earlier concerns. Next: their new suggestion (a link from the confirmation to order history) is saved for later.
+
+### Links
+
+| What                 | Link                                                                                                                                         |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Version A (launch)   | [mayumizurita.github.io/is117brand_studio/](https://mayumizurita.github.io/is117brand_studio/)                                               |
+| Version B            | [mayumizurita.github.io/is117brand_studio/version-b.html](https://mayumizurita.github.io/is117brand_studio/version-b.html)                   |
+| Repository and setup | [github.com/mayumizurita/is117brand_studio](https://github.com/mayumizurita/is117brand_studio) · [README → Start here](README.md#start-here) |
+
+### 1. What the classmate saw (first try, no coaching)
+
+Classmate Jit380 reviewed both versions on December 7 and posted feedback as GitHub issues. Quotes are from their issues; the AI did not watch the session.
+
+| Peer issue                                                         | What they reported                                                                                                                                        |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [#14](https://github.com/mayumizurita/is117brand_studio/issues/14) | Prefers Version A for its “warmer design” and having “everything on one page.” Checkout was “very clean.” XL sat alone on a second row.                   |
+| [#13](https://github.com/mayumizurita/is117brand_studio/issues/13) | XL on a separate row; fit and care information hidden “inside a collapsed section”; tall product image meant more scrolling to reach the buying controls. |
+| [#16](https://github.com/mayumizurita/is117brand_studio/issues/16) | Make fit and care information “more prominent near the size selector” and say clearly that real measurements are unavailable.                             |
+
+**Not reported in the first try:** their explanation of the offer, the order reference, the total, and whether it was still there after reloading. The retry in #19 asks for all of these.
+
+### 2. The change made (December 9)
+
+[PR #18](https://github.com/mayumizurita/is117brand_studio/pull/18), commit `ab94059` (refs #13, #14, #16):
+
+- All five sizes (XS–XL) share one row on desktop and phones.
+- The collapsed notes became a visible **Fit and care** box beside the sizes: regular unisex fit; the size guide is a fictional demo chart because there are no real garment measurements; fabric and care not supplied yet; measure-a-tee steps.
+- Product photos are square on screens wider than 760px (capped at 72% of the window height), so the size and Add to bag controls start higher.
+- A new browser test checks that the five sizes share one row and that the Fit and care box is visible.
+
+Before and after: the [December 7 screenshot](public/evidence/build/version-a-desktop.png) and the [December 9 product area](public/evidence/build/version-a-product-fit-desktop.png).
+
+### 3. The same classmate tries again
+
+Requested in [#19](https://github.com/mayumizurita/is117brand_studio/issues/19) on December 9; Jit380 replied the same day ([comment](https://github.com/mayumizurita/is117brand_studio/issues/19#issuecomment-7566492738)). Results below are quoted or copied from their reply; the AI did not watch the session.
+
+| Field                                     | Result                                                                                                                                                                           |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reviewer and date                         | Jit380, December 9, 2026, desktop                                                                                                                                                |
+| Their explanation of the offer            | “Cotton Fold offers a simple white T-shirt designed for comfortable everyday wear, with an emphasis on simplicity and versatility.”                                              |
+| Size and quantity                         | L × 1                                                                                                                                                                            |
+| Reference and total on confirmation       | `CF-20261209-PTGY`, $28.00                                                                                                                                                       |
+| Reference and total after reload (match?) | `CF-20261209-PTGY`, $28.00. **Match** (“Both the order reference and total matched in the ‘Your demo orders’ section”)                                                           |
+| Where they hesitated                      | None reported. “The order confirmation was clear and provided all the necessary information.”                                                                                    |
+| Did the #13/#16 changes help?             | Yes: sizes on one row, fit and care beside the sizes and the shorter image “make the layout more organized and efficient”; “the updated version addresses my previous concerns.” |
+
+**New suggestion from the retry:** add a direct link from the order confirmation to the order history, so customers do not have to scroll to find it. **Decision:** save for later; noted as the next improvement. Not built in this round.
+
+**Swap roles:** the learner tested the classmate's store on December 7 and posted feedback on their repository:
+
+- [Jit380/is117-brand-studio #9](https://github.com/Jit380/is117-brand-studio/issues/9): “Tested A and B on the live site — M × 2 = $40 and receipts survive refresh”
+- [Jit380/is117-brand-studio #10](https://github.com/Jit380/is117-brand-studio/issues/10): “Mobile walkthrough for #3 — navigation, size selection and sizing note”
+
+(Titles quoted from the learner's issues; details are in each issue.)
+
+### 4. Checks after the change
+
+Run by the AI on December 9 against the local server in Chromium; CI repeats them on every push.
+
+| Check                                                                                                                                   | Result                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Format, lint, 7 server tests                                                                                                            | Pass                                                                                                                    |
+| 36 browser tests (both versions, US-1 to US-5, keyboard, axe scans of every page including this Improve record, shared bag and history) | Pass                                                                                                                    |
+| Phone layout, Version A at 375px                                                                                                        | No sideways scrolling; sizes on one row; Fit and care box readable; checkout, order history and help reachable          |
+| Links on Version A                                                                                                                      | All in-page and site links resolve locally (styleguide, Version B, Orders, Help, README); no failed requests            |
+| User stories US-1 to US-5                                                                                                               | Still pass in the browser tests                                                                                         |
+| Saved reference and total                                                                                                               | Learner's published Dec. 7 orders matched after reload (Build A/B); the classmate's retry will be the post-change check |
+
+**Learner checks still to do:** try Version A on a real phone; place one more demo order on the live site and confirm the reference and total still match after reload.
 
 ## Product boundary
 

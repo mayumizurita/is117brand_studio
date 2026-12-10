@@ -87,7 +87,9 @@
           suggestion on December 6 (see the review table below); nothing here is
           built yet.</strong
         >
-        <a href="plan.html">Published plan</a>.
+        <a href="https://mayumizurita.github.io/is117brand_studio/plan.html"
+          >Published plan</a
+        >.
       </p>
       <p>
         <strong>Links:</strong>
@@ -98,8 +100,11 @@
         <a href="https://mayumizurita.github.io/is117brand_studio/"
           >live store</a
         >
-        · <a href="plan.html">published plan page</a> ·
-        <a href="research.html">research</a> · peer feedback:
+        ·
+        <a href="https://mayumizurita.github.io/is117brand_studio/plan.html"
+          >published plan page</a
+        >
+        · <a href="research.html">research</a> · peer feedback:
         <a href="https://github.com/mayumizurita/is117brand_studio/issues/3"
           >research issue #3</a
         >
@@ -507,11 +512,17 @@
         </tbody>
       </table>
       <p>
-        <strong>Classmate feedback:</strong> <em>Pending.</em> Requested in
+        <strong>Classmate feedback:</strong> Received December 7 in
+        <a href="https://github.com/mayumizurita/is117brand_studio/issues/9"
+          >issue #9</a
+        >
+        (classmate Jit380, responding to the request in
         <a href="https://github.com/mayumizurita/is117brand_studio/issues/4"
-          >plan feedback issue #4</a
-        >: a classmate explains US-4 and how they would test it. Record their
-        explanation, what was unclear, and the plan revision.
+          >issue #4</a
+        >). Their US-4 explanation: customers want their order information after
+        a refresh. Their test: order two medium shirts, refresh, and check that
+        the same reference and the $56 total appear. That matches the plan&#39;s
+        check. Their two suggestions and the decisions are in the log below.
       </p>
       <p>
         <strong>GitHub feedback log</strong> (each comment gets one decision,
@@ -529,11 +540,43 @@
         </thead>
         <tbody>
           <tr>
-            <td><em>None received yet</em></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td>
+              #9, Jit380: say that order history is saved only in this browser,
+              so customers do not expect it on another device
+            </td>
+            <td>Fix</td>
+            <td>
+              Both versions already said &quot;Saved in this browser only&quot;
+              and explained local storage under the history. The note now also
+              says orders will not appear on another device.
+            </td>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/pull/12"
+                >PR 12</a
+              >
+            </td>
+            <td>No. Learner closed the issue Dec. 9 without a recheck</td>
+          </tr>
+          <tr>
+            <td>
+              #9, Jit380: ask for confirmation before clearing order history
+            </td>
+            <td>Fix</td>
+            <td>
+              One click deleted every saved order. &quot;Clear demo
+              history&quot; now opens a confirmation (&quot;This cannot be
+              undone&quot;) with &quot;Yes, clear history&quot; and &quot;Keep
+              my orders&quot;; focus starts on &quot;Keep my orders&quot;. A
+              browser test checks both choices.
+            </td>
+            <td>
+              <a
+                href="https://github.com/mayumizurita/is117brand_studio/pull/12"
+                >PR 12</a
+              >
+            </td>
+            <td>No. Learner closed the issue Dec. 9 without a recheck</td>
           </tr>
         </tbody>
       </table>
